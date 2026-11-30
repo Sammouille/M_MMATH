@@ -9,6 +9,7 @@
 [ext_resource type="ArrayMesh" uid="uid://nkf0x04sampo" path="res://Tunnel/assets/mesh/grass_haut/grass_haut_1.tres" id="7_25f8a"]
 [ext_resource type="ArrayMesh" uid="uid://dqnd1po7041q7" path="res://Tunnel/assets/mesh/grass_haut/grass_haut_3.tres" id="8_nc8tg"]
 [ext_resource type="ArrayMesh" uid="uid://stkldcwejctg" path="res://Tunnel/assets/mesh/grass_haut/grass_haut_2.tres" id="9_4g5sx"]
+[ext_resource type="PackedScene" uid="uid://bpyeii0y3bfmf" path="res://Tunnel/assets/mesh/iles/ile_haute.glb" id="10_nc8tg"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ec05f"]
 _surfaces = [{
@@ -151,3 +152,6 @@ shape = SubResource("CylinderShape3D_h1bao")
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Area3D" unique_id=56047882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14996976, 0.12176588, 0)
 shape = SubResource("CylinderShape3D_h1bao")
+
+[node name="ile_haute" parent="." unique_id=1157431905 instance=ExtResource("10_nc8tg")]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, -0.007825486, 0.06981665, -0.001637578)
