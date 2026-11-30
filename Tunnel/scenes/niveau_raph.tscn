@@ -2845,6 +2845,7 @@ material_override = SubResource("StandardMaterial3D_4nqf8")
 skeleton = NodePath("../..")
 script = ExtResource("24_koss4")
 cible = NodePath("../../Player/plane_mesh/marker_trail_l")
+resolution_cylindre = 4
 trail_width_start = 0.01
 trail_width_end = 0.1
 trail_lifetime = 0.5
@@ -2855,6 +2856,7 @@ material_override = SubResource("StandardMaterial3D_4nqf8")
 skeleton = NodePath("../..")
 script = ExtResource("24_koss4")
 cible = NodePath("../../Player/plane_mesh/marker_trail_r")
+resolution_cylindre = 4
 trail_width_start = 0.01
 trail_width_end = 0.1
 trail_lifetime = 0.5
@@ -2865,6 +2867,7 @@ material_override = SubResource("StandardMaterial3D_oswye")
 skeleton = NodePath("../..")
 script = ExtResource("24_koss4")
 cible = NodePath("../../Player/plane_mesh/marker_boost")
+resolution_cylindre = 4
 trail_width_start = 0.05
 trail_width_end = 0.5
 trail_lifetime = 0.5
@@ -2875,6 +2878,7 @@ material_override = SubResource("StandardMaterial3D_fv56i")
 skeleton = NodePath("../..")
 script = ExtResource("24_koss4")
 cible = NodePath("../../Player/plane_mesh/marker_boost_l")
+resolution_cylindre = 4
 trail_width_start = 0.01
 trail_width_end = 0.1
 trail_lifetime = 0.5
@@ -2885,6 +2889,7 @@ material_override = SubResource("StandardMaterial3D_rpoyg")
 skeleton = NodePath("../..")
 script = ExtResource("24_koss4")
 cible = NodePath("../../Player/plane_mesh/marker_boost_r")
+resolution_cylindre = 4
 trail_width_start = 0.01
 trail_width_end = 0.1
 trail_lifetime = 0.5
@@ -2893,8 +2898,8 @@ trail_precision = 0.5
 [node name="Player" type="Area3D" parent="." unique_id=860940746 node_paths=PackedStringArray("air_trails", "first_boost", "second_boost", "after_image")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
-collision_layer = 2
-collision_mask = 2
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("25_mmp4g")
 vitesse_lat_base = 12.0
 max_vitesse_lat = 48.4
@@ -3888,7 +3893,7 @@ starting_beats = Array[int]([202, 208, 214, 220, 226, 232, 238, 244])
 
 [node name="AfterImageEnnemis" type="Node3D" parent="." unique_id=416968996]
 script = ExtResource("23_nhdow")
-frames_between_ghosts = 10
+frames_between_ghosts = 8
 ghost_lifetime = 0.2
 gradient = SubResource("Gradient_7p2io")
 prog_couleur = 0.8
@@ -3924,7 +3929,13 @@ scene_haut = ExtResource("48_i838n")
 array_sequences = Array[Dictionary]([{
 33: PackedInt64Array(2, 8),
 42: PackedInt64Array(10, 4),
-49: 207
+49: 207,
+91: 1208,
+96: 1009,
+103: 1210,
+107: 1202,
+111: 1205,
+379: 1208
 }])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")
@@ -3965,7 +3976,7 @@ array_sequences = Array[Dictionary]([{
 169: PackedInt64Array(5, 11),
 171: PackedInt64Array(3, 8),
 176: PackedInt64Array(202, 208),
-182: PackedInt64Array(4, 10),
+182: PackedInt64Array(1204, 1210),
 198: 8,
 201: 208,
 202: 9,
@@ -4001,7 +4012,6 @@ array_sequences = Array[Dictionary]([{
 365: 1010,
 370: 1000,
 376: 1008,
-379: 1208,
 383: 1009,
 389: 1010,
 394: 1001,
@@ -4011,16 +4021,23 @@ array_sequences = Array[Dictionary]([{
 412: 1000,
 416: 1200,
 422: 1000,
-424: 1009,
-425: 1209,
-428: 1006,
-430: 1003,
-431: 1203,
+424: 1211,
+428: 1000,
 435: 1000,
-436: 1200,
-440: 1209,
-442: 1006,
-444: 1003
+440: 1211,
+442: 1011,
+444: 1009
+}, {
+148: PackedInt64Array(1006, 1000),
+155: PackedInt64Array(1006, 1000),
+180: PackedInt64Array(1003, 1009),
+186: PackedInt64Array(1006, 1000),
+192: 1007,
+295: 1001,
+427: 1211,
+430: 1201,
+434: 1201,
+437: 1200
 }])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")
@@ -4028,7 +4045,7 @@ starting_beats = Array[int]([1])
 
 [node name="AfterImageAB" type="Node3D" parent="." unique_id=2104395526]
 script = ExtResource("23_nhdow")
-frames_between_ghosts = 15
+frames_between_ghosts = 10
 ghost_lifetime = 0.3
 gradient = SubResource("Gradient_uilal")
 prog_couleur = 0.8

@@ -2,6 +2,9 @@
 
 [resource]
 resource_name = "pillar_color_1"
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.14117648, 0.05490196, 1, 1)
