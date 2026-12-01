@@ -4,4 +4,4 @@
 resource_name = "tree_trunk"
 cull_mode = 2
 shading_mode = 0
-albedo_color = Color(0.70980394, 0.26666668, 0, 1)
+albedo_color = Color(0.4370279, 0.15194088, 4.813075e-08, 1)
