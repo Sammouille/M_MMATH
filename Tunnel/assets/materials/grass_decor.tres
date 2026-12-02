@@ -2,6 +2,9 @@
 
 [resource]
 resource_name = "grass_texture"
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.7741538, 0.48589092, 0.9090269, 1)
