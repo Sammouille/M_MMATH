@@ -8,7 +8,7 @@
 [ext_resource type="Material" uid="uid://wt1ol83o32gx" path="res://Tunnel/assets/materials/tronc.tres" id="6_bgtfm"]
 [ext_resource type="Material" uid="uid://c23sg5fsktfxs" path="res://Tunnel/assets/materials/leaves_haut.tres" id="7_eqkhv"]
 [ext_resource type="Material" uid="uid://bf8cwplqxydf3" path="res://Tunnel/assets/tres/pillar_color_1.tres" id="7_k8gjn"]
-[ext_resource type="Material" uid="uid://comx8wglx1q4o" path="res://Tunnel/assets/tres/pillar_color2.tres" id="8_cdka7"]
+[ext_resource type="Material" uid="uid://carrt5hp1rw15" path="res://Tunnel/assets/materials/pillar2.tres" id="8_bgtfm"]
 [ext_resource type="PackedScene" uid="uid://ck77omtrq6hrg" path="res://Tunnel/assets/mesh/iles/ile_double.glb" id="10_bgtfm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_h1bao"]
@@ -1228,7 +1228,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0ALgAwADEALgAxADIAMgAxADMAMgAzADQANAA1ACwANAAzADUANgA3ADgANgA5ADcA"),
-"material": ExtResource("8_cdka7"),
+"material": ExtResource("8_bgtfm"),
 "name": "pillar_color2.004",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -1284,7 +1284,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0ALgAwADEALgAxADIAMgAxADMAMgAzADQANAA1ACwANAAzADUANgA3ADgANgA5ADcA"),
-"material": ExtResource("8_cdka7"),
+"material": ExtResource("8_bgtfm"),
 "name": "pillar_color2.006",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -1340,7 +1340,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0ALgAwADEALgAxADIAMgAxADMAMgAzADQANAA1ACwANAAzADUANgA3ADgANgA5ADcA"),
-"material": ExtResource("8_cdka7"),
+"material": ExtResource("8_bgtfm"),
 "name": "pillar_color2.007",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -1483,6 +1483,7 @@ shape = SubResource("CylinderShape3D_h1bao")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7683716e-07, 0, 0.005478978)
 
 [node name="base_ile_005" parent="ile_double" index="0" unique_id=436224756]
+visibility_range_end = 12.0
 mesh = SubResource("ArrayMesh_k8gjn")
 
 [node name="cailloux_01_005" parent="ile_double" index="1" unique_id=901013776]

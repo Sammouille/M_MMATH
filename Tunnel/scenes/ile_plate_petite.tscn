@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://dhc26w7wg12v8"]
 
 [ext_resource type="Script" uid="uid://f72xe0gfvufi" path="res://Tunnel/code/base_ennemi.gd" id="1_6kbm0"]
-[ext_resource type="Material" uid="uid://u7p3u71j0c5w" path="res://Tunnel/assets/tres/bottom_color.tres" id="2_7cw4k"]
 [ext_resource type="Material" uid="uid://6fmkdsg31r1c" path="res://Tunnel/assets/materials/caillou_haut.tres" id="3_1152x"]
 [ext_resource type="Material" uid="uid://bpdx3huic38k2" path="res://Tunnel/assets/materials/grass_haut.tres" id="4_6kbm0"]
+[ext_resource type="Material" uid="uid://cbonianrynuo6" path="res://Tunnel/assets/materials/falaise.tres" id="6_1152x"]
 [ext_resource type="PackedScene" uid="uid://ba2t3m4u8xek0" path="res://Tunnel/assets/mesh/iles/ile_plate_haute.glb" id="9_3jtr6"]
 [ext_resource type="Material" uid="uid://5q0e8kol8am5" path="res://Tunnel/assets/materials/sol.tres" id="10_dy83m"]
 
@@ -1062,7 +1062,7 @@ _surfaces = [{
 "format": 34896613407,
 "index_count": 528,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AHgAfACAAIQAiACMAJAAlACYAJwAoACkAKgArACwALQAuAC8AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0AQABBAEIAQABDAEEARABFAEYARABHAEUASABJAEoASABLAEkATABNAE4ATABPAE0AUABRAFIAUABTAFEAVABVAFYAVABXAFUAWABZAFoAWABbAFkAXABdAF4AXABfAF0AYABhAGIAYABjAGEAZABlAGYAZABnAGUAaABpAGoAaABrAGkAbABtAG4AbABvAG0AcABxAHIAcgBxAHMAdAB1AHYAdAB3AHUAeAB5AHoAeAB7AHkAfAB9AH4AfAB/AH0AgACBAIIAgACDAIEAhACFAIYAhACHAIUAiACJAIoAiACLAIkAjACNAI4AjgCNAI8AkACRAJIAkgCRAJMAlACVAJYAlACXAJUAmACZAJoAmACbAJkAnACdAJ4AngCdAJ8AoAChAKIAoACjAKEApAClAKYApACnAKUAqACpAKoAqACrAKkArACtAK4ArgCtAK8AsACxALIAsACzALEAtAC1ALYAtAC3ALUAuAC5ALoAuAC7ALkAvAC9AL4AvAC/AL0AwADBAMIAwADDAMEAxADFAMYAxADHAMUAyADJAMoAyADLAMkAzADNAM4AzADPAM0A0ADRANIA0gDRANMA1ADVANYA1ADXANUA2ADZANoA2ADbANkA3ADdAN4A3ADfAN0A4ADhAOIA4ADjAOEA5ADlAOYA5ADnAOUA6ADpAOoA6ADrAOkA7ADtAO4A7ADvAO0A8ADxAPIA8ADzAPEA9AD1APYA9AD3APUA+AD5APoA+AD7APkA/AD9AP4A/AD/AP0AAAEBAQIBAAEDAQEBBAEFAQYBBAEHAQUBCAEJAQoBCAELAQkBDAENAQ4BDAEPAQ0BEAERARIBEAETAREBFAEVARYBFAEXARUBGAEZARoBGAEbARkBHAEdAR4BHAEfAR0BIAEhASIBIAEjASEBJAElASYBJAEnASUBKAEpASoBKAErASkBLAEtAS4BLAEvAS0BMAExATIBMAEzATEBNAE1ATYBNAE3ATUBOAE5AToBOAE7ATkBPAE9AT4BPAE/AT0BQAFBAUIBQAFDAUEBRAFFAUYBRAFHAUUBSAFJAUoBSAFLAUkBTAFNAU4BTAFPAU0BUAFRAVIBUAFTAVEBVAFVAVYBVAFXAVUBWAFZAVoBWAFbAVkBXAFdAV4BXAFfAV0BYAFhAWIBYAFjAWEBZAFlAWYBZAFnAWUBaAFpAWoBaAFrAWkBbAFtAW4BbAFvAW0B"),
-"material": ExtResource("2_7cw4k"),
+"material": ExtResource("6_1152x"),
 "name": "bottom_color.007",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -1074,7 +1074,7 @@ shadow_mesh = SubResource("ArrayMesh_6776g")
 
 [node name="Ile" type="Node3D" unique_id=34421718 node_paths=PackedStringArray("meshes")]
 script = ExtResource("1_6kbm0")
-meshes = [NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath("")]
+meshes = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1626464253]
 

@@ -8,3 +8,6 @@ alpha_antialiasing_mode = 0
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.851044, 0.674497, 0.54508, 1)
+distance_fade_mode = 2
+distance_fade_min_distance = 15.0
+distance_fade_max_distance = 0.3

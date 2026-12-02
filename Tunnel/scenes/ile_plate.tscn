@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://8wat5l281imw"]
 
 [ext_resource type="Script" uid="uid://f72xe0gfvufi" path="res://Tunnel/code/base_ennemi.gd" id="1_n3ec7"]
+[ext_resource type="Material" uid="uid://carrt5hp1rw15" path="res://Tunnel/assets/materials/pillar2.tres" id="5_o1udu"]
 [ext_resource type="Material" uid="uid://bf8cwplqxydf3" path="res://Tunnel/assets/tres/pillar_color_1.tres" id="6_o1udu"]
-[ext_resource type="Material" uid="uid://comx8wglx1q4o" path="res://Tunnel/assets/tres/pillar_color2.tres" id="7_77tjf"]
 [ext_resource type="PackedScene" uid="uid://b4cpled84iufm" path="res://Tunnel/assets/mesh/iles/ile_plate.glb" id="9_ijhkv"]
 [ext_resource type="Material" uid="uid://buwkrcytufbwv" path="res://Tunnel/assets/materials/grass_bas.tres" id="10_kpmvx"]
 [ext_resource type="Material" uid="uid://5q0e8kol8am5" path="res://Tunnel/assets/materials/sol.tres" id="11_3b3un"]
@@ -637,7 +637,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIwAkACUAJgAnACgAJgApACcAKgArACwAKgAtACsALgAvADAALgAxAC8AMAAyADMAMAAzADQANAAzADUANAA1ADYANgA3AC4ANgA1ADcAOAA5ADoAOAA7ADkA"),
-"material": ExtResource("7_77tjf"),
+"material": ExtResource("5_o1udu"),
 "name": "pillar_color2.005",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -693,7 +693,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0ALgAwADEALgAxADIAMgAxADMAMgAzADQANAA1ACwANAAzADUANgA3ADgANgA5ADcA"),
-"material": ExtResource("7_77tjf"),
+"material": ExtResource("5_o1udu"),
 "name": "pillar_color2.003",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -761,7 +761,7 @@ shadow_mesh = SubResource("ArrayMesh_0pmid")
 
 [node name="Ile" type="Node3D" unique_id=34421718 node_paths=PackedStringArray("meshes")]
 script = ExtResource("1_n3ec7")
-meshes = [NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath("")]
+meshes = [null, null, null, null, null, null, null, null, null, null, null, null, null, null]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1626464253]
 
