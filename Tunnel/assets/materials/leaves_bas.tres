@@ -9,5 +9,5 @@ cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.3389799, 0.5837816, 0.6256527, 1)
 distance_fade_mode = 2
-distance_fade_min_distance = 11.0
-distance_fade_max_distance = 0.3
+distance_fade_min_distance = 14.0
+distance_fade_max_distance = 12.0
