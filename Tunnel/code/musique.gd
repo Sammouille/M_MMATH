@@ -16,10 +16,11 @@ signal on_beat(beat: int)
 
 var last_stream_pos:= 0.0
 
-func _ready() -> void:
-	play(start_at * (60.0 / bpm))
+#func _ready() -> void:
+	#play(start_at * (60.0 / bpm))
 
 func _process(delta: float) -> void:
+	print(total_beats)
 	var stream_pos:= get_playback_position()
 	if last_stream_pos > stream_pos:
 		replay += 1
@@ -31,5 +32,5 @@ func _process(delta: float) -> void:
 		if last_beat != current_beat:
 			last_beat = current_beat
 			on_beat.emit(current_beat)
-			print(current_beat)
+			#print(current_beat)
 	last_stream_pos = stream_pos
