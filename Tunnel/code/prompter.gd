@@ -5,10 +5,9 @@ extends Control
 @export_multiline() var lines: Array[String]
 @export_multiline() var formating:= ""
 
-@export var index_line:= 0
 
 
-func afficher_texte():
+func afficher_texte(index_line: int):
 	if index_line >= lines.size() :
 		index_line = 0
 	label.text = formating + lines[index_line]

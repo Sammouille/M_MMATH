@@ -27,6 +27,7 @@ buses/default_bus_layout="uid://cf3elmjj4njj7"
 
 flowerwall_crt="*uid://cc1fomjf362h5"
 Menu="*uid://d2r12gdu2b5as"
+MemoireCheckpoint="*uid://ck4btlnw3kpc1"
 
 [display]
 

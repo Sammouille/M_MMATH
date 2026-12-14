@@ -138,7 +138,11 @@ func update_score():
 		label.text = "[center][outline_color=black][outline_size=10][font_size=20][color=grey]Score"
 		label.text +=" 
 %0*d" % [5,int(score)]
-		
+	
+	if score >= MemoireCheckpoint.seuil_extra:
+		MemoireCheckpoint.seuil_extra += 10000
+		MemoireCheckpoint.vies += 1
+		%Vies.actualiser_affichage()
 
 func grease():
 	%SonGrease.pitch_scale = 1.0 + 0.1*float(index_grease)

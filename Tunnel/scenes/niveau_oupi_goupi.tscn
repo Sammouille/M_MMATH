@@ -31,8 +31,10 @@
 [ext_resource type="Script" uid="uid://bonnrjd6xoc78" path="res://Tunnel/code/gestionnaire_colonnes.gd" id="19_va7wv"]
 [ext_resource type="Script" uid="uid://banxlhhyaaumw" path="res://Tunnel/code/sequenceur.gd" id="20_0mmpq"]
 [ext_resource type="Animation" uid="uid://f6p08jar87k" path="res://Tunnel/anims/robot_pikmin/RESET.res" id="20_j2mm2"]
+[ext_resource type="Script" uid="uid://jsocw20hsc0k" path="res://Tunnel/code/ui_vies.gd" id="20_v71ka"]
 [ext_resource type="PackedScene" uid="uid://3jmp12d808vw" path="res://Tunnel/scenes/ile.tscn" id="21_81cow"]
 [ext_resource type="Animation" uid="uid://bceepxicjdhra" path="res://Tunnel/anims/robot_pikmin/12/carre_to_trapeze.res" id="21_ugnw2"]
+[ext_resource type="Texture2D" uid="uid://cnjdkr65niwlv" path="res://Tunnel/assets/ui/life.png" id="21_ygeka"]
 [ext_resource type="Script" uid="uid://cnbadoaun8yky" path="res://Tunnel/code/sequenceur_anneau.gd" id="22_nfqlf"]
 [ext_resource type="Animation" uid="uid://q8iihqkre7nw" path="res://Tunnel/anims/robot_pikmin/12/cercle_to_carre.res" id="22_qsgfv"]
 [ext_resource type="Script" uid="uid://cpm6w3tanpljx" path="res://Tunnel/code/input_tel.gd" id="22_vc01e"]
@@ -1918,6 +1920,7 @@ script = ExtResource("1_towaq")
 checkpoints = Array[int]([0, 53, 165, 201, 266])
 sequenceurs_anneau = [NodePath("SequenceurAnneauBonus")]
 anim_terrain = NodePath("AnimationPlayerTerrain")
+index_level = "3"
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
 
@@ -1988,6 +1991,38 @@ volume_db = -4.4
 bus = &"voices"
 script = ExtResource("17_va7wv")
 pistes = Array[AudioStream]([ExtResource("13_vc01e"), ExtResource("14_54hf6"), ExtResource("15_qpaf3"), ExtResource("16_v71ka")])
+
+[node name="Vies" type="Control" parent="." unique_id=651437891]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -748.0
+offset_bottom = 106.0
+grow_horizontal = 0
+script = ExtResource("20_v71ka")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Vies" unique_id=2029732956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="SpriteVie" type="TextureRect" parent="Vies/HBoxContainer" unique_id=1847267440]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("21_ygeka")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="Score" type="Control" parent="." unique_id=130186710 node_paths=PackedStringArray("timer_grease", "label") groups=["Score"]]
 unique_name_in_owner = true
@@ -2960,7 +2995,7 @@ array_sequences = Array[Dictionary]([{
 301: 44
 }])
 
-[node name="EndMenu" type="Control" parent="." unique_id=1925641237 node_paths=PackedStringArray("restart_button")]
+[node name="EndMenu" type="Control" parent="." unique_id=1068790917]
 unique_name_in_owner = true
 visible = false
 z_index = 10
@@ -2978,10 +3013,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("27_vc01e")
 script = ExtResource("28_54hf6")
-restart_button = NodePath("Panel/MarginContainer/VBoxContainer/HBoxContainer/PlayAgain")
 index_level = "3"
 
-[node name="Panel" type="Panel" parent="EndMenu" unique_id=1980569438]
+[node name="Panel" type="Panel" parent="EndMenu" unique_id=1636546897]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2989,7 +3023,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="EndMenu/Panel" unique_id=1142013210]
+[node name="MarginContainer" type="MarginContainer" parent="EndMenu/Panel" unique_id=343268986]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -3001,10 +3035,10 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 
-[node name="VBoxContainer" type="VBoxContainer" parent="EndMenu/Panel/MarginContainer" unique_id=1767058916]
+[node name="VBoxContainer" type="VBoxContainer" parent="EndMenu/Panel/MarginContainer" unique_id=1376593346]
 layout_mode = 2
 
-[node name="ScoreFinal" type="RichTextLabel" parent="EndMenu/Panel/MarginContainer/VBoxContainer" unique_id=758823490]
+[node name="ScoreFinal" type="RichTextLabel" parent="EndMenu/Panel/MarginContainer/VBoxContainer" unique_id=536411237]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -3016,7 +3050,7 @@ text = "[center]Game over !
 Score : 00000"
 vertical_alignment = 1
 
-[node name="Comparator" type="RichTextLabel" parent="EndMenu/Panel/MarginContainer/VBoxContainer" unique_id=1951533080]
+[node name="Comparator" type="RichTextLabel" parent="EndMenu/Panel/MarginContainer/VBoxContainer" unique_id=1839970067]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -3027,13 +3061,13 @@ theme_override_fonts/normal_font = ExtResource("10_ko843")
 bbcode_enabled = true
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="EndMenu/Panel/MarginContainer/VBoxContainer" unique_id=543057669]
+[node name="HBoxContainer" type="HBoxContainer" parent="EndMenu/Panel/MarginContainer/VBoxContainer" unique_id=394187208]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 50
 alignment = 1
 
-[node name="Continue" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1743116820]
+[node name="NextLevel" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=973422708]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
@@ -3041,17 +3075,18 @@ size_flags_horizontal = 4
 theme = ExtResource("27_vc01e")
 theme_override_fonts/font = ExtResource("10_ko843")
 disabled = true
-text = "Continue"
+text = "next level"
 
-[node name="PlayAgain" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1156315734]
+[node name="Continue" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=872729641]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("27_vc01e")
 theme_override_fonts/font = ExtResource("10_ko843")
-text = "PLAY AGAIN"
+text = "continue"
 
-[node name="Quit" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1825365110]
+[node name="Quit" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=28024872]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
@@ -3071,6 +3106,6 @@ text = "Quit"
 [connection signal="area_entered" from="Player" to="Player" method="_on_area_entered"]
 [connection signal="area_entered" from="Player/Grease" to="Player/MeshGrease" method="_on_grease_area_entered"]
 [connection signal="deplacement_colonne" from="GestionnaireColonnes" to="BeatCount" method="_on_gestionnaire_colonnes_deplacement_colonne"]
-[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_on_continue_pressed"]
-[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/PlayAgain" to="EndMenu" method="_restart"]
+[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
+[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Quit" to="EndMenu" method="_on_quit_pressed"]

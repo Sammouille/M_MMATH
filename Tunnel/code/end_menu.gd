@@ -1,6 +1,5 @@
 extends Control
 
-@export var restart_button: Button
 
 @export var index_level: String = "1a"
 
@@ -12,6 +11,7 @@ var config_handler:= ConfigHandler.new()
 
 var finished:= false
 
+var score_checkpoint: int
 
 func show_menu(_finished: bool, final_score: int):
 	finished = _finished
@@ -25,29 +25,47 @@ Score : %0*d" % [5,int(final_score)]
 		else:
 			%Comparator.text = "[center]Highscore : %0*d" % [5,int(config_handler.scores.get(index_level))]
 		%Comparator.show()
-		%Continue.disabled = false
-		%Continue.grab_focus()
+		%NextLevel.disabled = false
+		%NextLevel.grab_focus()
+		%Continue.disabled = true
 	
 	# Cas spécial pour dernier niçveau ?
 	#elif index_level > 4:
 		#%Quit.grab_focus()
-		#%Continue.disabled = true
+		#%NextLevel.disabled = true
+	elif MemoireCheckpoint.vies > 0:
+		%ScoreFinal.text = "[center]Plane crashed !
+Remaining tries :  %d" % int(MemoireCheckpoint.vies)
+		%NextLevel.disabled = true
+		%Continue.disabled = false
+		%Continue.grab_focus()
 	
 	else:
 		%ScoreFinal.text = "[center]Game over !
 Score : %0*d" % [5,int(final_score)]
+		%NextLevel.disabled = true
 		%Continue.disabled = true
-		restart_button.grab_focus()
-	
+		%Quit.grab_focus()
 	
 	show()
 
 
-func _restart():
+func _continue():
+	MemoireCheckpoint.vies -= 1
+	MemoireCheckpoint.retient = true
+	MemoireCheckpoint.niveau_retenu = index_level
+	MemoireCheckpoint.checkpoint_retenu = %GestionnaireColonnes.index_anneau
+	MemoireCheckpoint.score_retenu = score_checkpoint
 	get_tree().reload_current_scene()
 
-func _on_continue_pressed() -> void:
-	pass # Replace with function body.
+func _next_level() -> void:
+	MemoireCheckpoint.retient = false
+	MemoireCheckpoint.niveau_retenu = ""
+	MemoireCheckpoint.checkpoint_retenu = 0
+	MemoireCheckpoint.score_retenu = 0
 
 func _on_quit_pressed() -> void:
-	pass # Replace with function body.
+	MemoireCheckpoint.retient = false
+	MemoireCheckpoint.niveau_retenu = ""
+	MemoireCheckpoint.checkpoint_retenu = 0
+	MemoireCheckpoint.score_retenu = 0

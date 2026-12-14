@@ -160,6 +160,7 @@ func _physics_process(delta: float) -> void:
 
 
 func mort():
+	alive = false
 	%AnimationPlayerInvul.play("hit_death")
 	%Mort.play()
 	%EndMenu.show_menu(false, %Score.score)

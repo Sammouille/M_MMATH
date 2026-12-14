@@ -52,8 +52,9 @@ func get_range_from_center(center: int, _range: int):
 func _on_huge_ring_passed():
 	%Sam.stream = %Sam.pistes[index_anneau]
 	%Sam.play()
+	%Prompter.afficher_texte(index_anneau)
+	%EndMenu.score_checkpoint = %Score.score
 	index_anneau += 1
-	%Prompter.afficher_texte()
 	%Score._on_huge_ring_passed()
 	get_tree().create_tween().tween_property(self, "avancement_vitesse", liste_vitesses[index_anneau], 2.5)
 	get_tree().create_tween().tween_property(%Camera3D, "fov", %Camera3D.fov + 5.0, 0.5)
