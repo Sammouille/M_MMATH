@@ -1483,7 +1483,6 @@ shape = SubResource("CylinderShape3D_h1bao")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7683716e-07, 0, 0.005478978)
 
 [node name="base_ile_005" parent="ile_double" index="0" unique_id=436224756]
-visibility_range_end = 12.0
 mesh = SubResource("ArrayMesh_k8gjn")
 
 [node name="cailloux_01_005" parent="ile_double" index="1" unique_id=901013776]

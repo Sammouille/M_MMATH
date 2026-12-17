@@ -2877,7 +2877,7 @@ colors = PackedColorArray(0.94509804, 0.4509804, 0, 0.39215687, 0.28235295, 0.62
 
 [node name="Node3D" type="Node3D" unique_id=1916558742 node_paths=PackedStringArray("sequenceurs_anneau", "anim_terrain")]
 script = ExtResource("1_hw6w5")
-checkpoints = Array[int]([0, 69, 108, 181, 242, 301])
+checkpoints = Array[int]([0, 69, 108, 159, 242, 301])
 sequenceurs_anneau = [NodePath("SequenceurAnneauBonus"), NodePath("SequenceurAnneauSafe")]
 anim_terrain = NodePath("AnimationPlayerTerrain")
 index_level = "2a"
@@ -4146,7 +4146,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([362, 366, 367, 369, 370, 372, 374, 375, 378, 380])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiHautSpiraleCarre" type="Node" parent="." unique_id=526649318 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("36_a8f3r")
@@ -4173,6 +4173,20 @@ array_sequences = Array[Dictionary]([{
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([436])
+
+[node name="SequenceurEnnemiHaut2SpiraleCarre3" type="Node" parent="." unique_id=1468466107 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("36_a8f3r")
+scene_seq = ExtResource("41_6dmrq")
+scene_haut = ExtResource("42_e2cq8")
+array_sequences = Array[Dictionary]([{
+0: PackedInt64Array(1200, 1206),
+2: PackedInt64Array(1202, 1208),
+4: PackedInt64Array(1203, 1209),
+6: PackedInt64Array(1205, 1211)
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([364, 372, 380, 388, 396])
 
 [node name="SequenceurEnnemiTriangle" type="Node" parent="." unique_id=1990698442 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("36_a8f3r")
@@ -4404,7 +4418,7 @@ prog_couleur = 0.8
 [node name="SequenceurAnneau" type="Node3D" parent="." unique_id=64068312 node_paths=PackedStringArray("after_image")]
 script = ExtResource("45_310pw")
 scene_seq = ExtResource("46_hslt1")
-beat_anneaux = Array[int]([69, 108, 181, 242, 301])
+beat_anneaux = Array[int]([69, 108, 160, 242, 301])
 after_image = NodePath("../AfterImageAnneaux")
 
 [node name="AfterImageAnneaux" type="Node3D" parent="." unique_id=2061930232]
@@ -4427,7 +4441,43 @@ array_sequences = Array[Dictionary]([{
 103: 1210,
 107: 1202,
 111: 1205,
-379: 1208
+127: 1005,
+130: 1206,
+140: 1206,
+151: 1208,
+198: 1008,
+201: 1208,
+202: 1009,
+205: 1008,
+208: 1010,
+213: 1011,
+217: 1000,
+221: 1201,
+355: 1003,
+361: 1203,
+372: 1203,
+379: 1208,
+396: 1200,
+400: 1011,
+406: 1206,
+424: 1003,
+429: 1000
+}, {
+260: 1201,
+264: 1202,
+280: 1005,
+284: 1006,
+290: 1206,
+295: 1209,
+299: 1210,
+310: 1205,
+313: 1206,
+319: 1205,
+322: 1206,
+328: 1205,
+331: 1206,
+337: 1205,
+340: 1206
 }])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")
@@ -4458,8 +4508,6 @@ array_sequences = Array[Dictionary]([{
 115: 5,
 120: 202,
 126: 6,
-127: 5,
-130: 206,
 134: 5,
 139: PackedInt64Array(3, 9),
 143: PackedInt64Array(4, 10),
@@ -4469,14 +4517,6 @@ array_sequences = Array[Dictionary]([{
 171: PackedInt64Array(3, 8),
 176: PackedInt64Array(202, 208),
 182: PackedInt64Array(1204, 1210),
-198: 8,
-201: 208,
-202: 9,
-205: 8,
-208: 10,
-213: 11,
-217: 0,
-221: 201,
 228: 2,
 234: 8,
 240: 2,
@@ -4520,6 +4560,7 @@ array_sequences = Array[Dictionary]([{
 442: 1011,
 444: 1009
 }, {
+127: 1008,
 148: PackedInt64Array(1006, 1000),
 155: PackedInt64Array(1006, 1000),
 180: PackedInt64Array(1003, 1009),
@@ -4530,6 +4571,18 @@ array_sequences = Array[Dictionary]([{
 430: 1201,
 434: 1201,
 437: 1200
+}, {
+196: 1006,
+198: 1005,
+200: 1003,
+202: 1004,
+204: 1002,
+206: 1004,
+209: 1000,
+212: 1002,
+215: 1001,
+220: 1203,
+225: 1003
 }])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")

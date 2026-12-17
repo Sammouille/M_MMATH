@@ -24,6 +24,7 @@ func ouvrir():
 	show()
 	if fait_pause :
 		get_tree().get_first_node_in_group("musique").stream_paused = true
+		RenderingServer.global_shader_parameter_set("TIME_FACTOR", 0.0)
 		pause()
 	
 	
@@ -57,6 +58,7 @@ func continuer():
 	get_parent().layer = -5
 	await anim_player.animation_finished
 	get_tree().paused = false
+	RenderingServer.global_shader_parameter_set("TIME_FACTOR", 1.0)
 	hide()
 
 func pause():
@@ -68,6 +70,7 @@ func _on_continuer_button_up() -> void:
 
 
 func _on_recommencer_button_up() -> void:
+	MemoireCheckpoint._nouvelle_instance()
 	get_tree().reload_current_scene()
 	continuer()
 
