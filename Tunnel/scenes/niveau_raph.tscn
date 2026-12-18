@@ -4172,7 +4172,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([436])
+starting_beats = Array[int]([420, 426, 432])
 
 [node name="SequenceurEnnemiHaut2SpiraleCarre3" type="Node" parent="." unique_id=1468466107 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("36_a8f3r")
@@ -4285,7 +4285,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([391, 399, 405])
+starting_beats = Array[int]([412])
 
 [node name="SequenceurEnnemiCarreAngleH7" type="Node" parent="." unique_id=1838267866 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("36_a8f3r")
@@ -4298,7 +4298,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([387, 403])
+starting_beats = Array[int]([416])
 
 [node name="SequenceurEnnemiCarreAngleH4" type="Node" parent="." unique_id=1309325554 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("36_a8f3r")
@@ -4311,7 +4311,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([392, 399, 404])
+starting_beats = Array[int]([408])
 
 [node name="SequenceurEnnemiCarreAngleH1" type="Node" parent="." unique_id=1848156040 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("36_a8f3r")
@@ -4324,7 +4324,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([407, 382])
+starting_beats = Array[int]([404])
 
 [node name="SequenceurEnnemiSpiraleHaut" type="Node" parent="." unique_id=170319923 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("36_a8f3r")
@@ -4443,8 +4443,8 @@ array_sequences = Array[Dictionary]([{
 111: 1205,
 127: 1005,
 130: 1206,
-140: 1206,
-151: 1208,
+140: PackedInt64Array(1206, 1211),
+151: PackedInt64Array(1208, 1201),
 198: 1008,
 201: 1208,
 202: 1009,
@@ -4455,13 +4455,7 @@ array_sequences = Array[Dictionary]([{
 221: 1201,
 355: 1003,
 361: 1203,
-372: 1203,
-379: 1208,
-396: 1200,
-400: 1011,
-406: 1206,
-424: 1003,
-429: 1000
+372: 1203
 }, {
 260: 1201,
 264: 1202,
@@ -4478,6 +4472,18 @@ array_sequences = Array[Dictionary]([{
 331: 1206,
 337: 1205,
 340: 1206
+}, {
+365: 1002,
+380: 1204,
+383: 1203,
+392: 1203,
+402: 1002,
+405: 1200,
+425: 1209,
+428: 1006,
+431: 1203,
+440: 1209,
+443: 1005
 }])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")
@@ -4508,7 +4514,7 @@ array_sequences = Array[Dictionary]([{
 115: 5,
 120: 202,
 126: 6,
-134: 5,
+134: 6,
 139: PackedInt64Array(3, 9),
 143: PackedInt64Array(4, 10),
 160: PackedInt64Array(8, 2),
@@ -4558,7 +4564,7 @@ array_sequences = Array[Dictionary]([{
 435: 1000,
 440: 1211,
 442: 1011,
-444: 1009
+444: 1211
 }, {
 127: 1008,
 148: PackedInt64Array(1006, 1000),
@@ -4578,11 +4584,12 @@ array_sequences = Array[Dictionary]([{
 202: 1004,
 204: 1002,
 206: 1004,
-209: 1000,
-212: 1002,
-215: 1001,
-220: 1203,
-225: 1003
+209: 1004,
+212: 1204,
+216: 1003,
+219: 1203,
+225: 1003,
+379: 1208
 }])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")
