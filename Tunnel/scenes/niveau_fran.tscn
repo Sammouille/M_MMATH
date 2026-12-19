@@ -345,12 +345,12 @@ sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 energy_multiplier = 0.0
 
-[sub_resource type="Sky" id="Sky_q8wlt"]
+[sub_resource type="Sky" id="Sky_woycb"]
 sky_material = SubResource("ProceduralSkyMaterial_prc5v")
 
 [sub_resource type="Environment" id="Environment_hmxdc"]
 background_mode = 2
-sky = SubResource("Sky_q8wlt")
+sky = SubResource("Sky_woycb")
 tonemap_mode = 2
 glow_enabled = true
 
@@ -386,7 +386,7 @@ shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.51427925, 0.36746824, 0.75897545, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjte1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j86ed"]
 transparency = 3
 alpha_hash_scale = 1.0
 alpha_antialiasing_mode = 0
@@ -394,7 +394,7 @@ shading_mode = 0
 albedo_color = Color(0.7921569, 0, 0.2901961, 0)
 
 [sub_resource type="SphereMesh" id="SphereMesh_t1mb2"]
-material = SubResource("StandardMaterial3D_yjte1")
+material = SubResource("StandardMaterial3D_j86ed")
 radius = 0.35
 height = 1.3
 radial_segments = 16
@@ -451,7 +451,7 @@ diffuse_mode = 3
 specular_mode = 1
 albedo_color = Color(1, 0.8352941, 0.74509805, 0)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_0mmpq"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_jqh4q"]
 _surfaces = [{
 "aabb": AABB(-0.964704, -1, -1.64428, 1.92941, 2, 2.64428),
 "format": 34896613377,
@@ -554,7 +554,7 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_0mmpq")
+shadow_mesh = SubResource("ArrayMesh_jqh4q")
 
 [sub_resource type="Animation" id="Animation_uqj8h"]
 length = 0.001
@@ -2004,28 +2004,28 @@ _data = {
 &"rond_to_carre": SubResource("Animation_vkj6o")
 }
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4m7u4"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15h0x"]
 cull_mode = 2
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 4.14
 
 [sub_resource type="QuadMesh" id="QuadMesh_nauu5"]
-material = SubResource("StandardMaterial3D_4m7u4")
+material = SubResource("StandardMaterial3D_15h0x")
 size = Vector2(0.001, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_prc5v"]
-material = SubResource("StandardMaterial3D_4m7u4")
+material = SubResource("StandardMaterial3D_15h0x")
 size = Vector2(0.01, 12)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7bbab"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u6j8u"]
 cull_mode = 2
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 4.14
 
 [sub_resource type="QuadMesh" id="QuadMesh_t75e8"]
-material = SubResource("StandardMaterial3D_7bbab")
+material = SubResource("StandardMaterial3D_u6j8u")
 size = Vector2(0.01, 12)
 
 [sub_resource type="Gradient" id="Gradient_7p2io"]
@@ -2327,7 +2327,7 @@ text = "[center][outline_color=black][outline_size=10][font_size=20]Score
 scroll_active = false
 vertical_alignment = 1
 
-[node name="Mod" type="RichTextLabel" parent="Score" unique_id=378869538]
+[node name="Mod" type="RichTextLabel" parent="Score" unique_id=2051577856]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -2335,8 +2335,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -20.0
 offset_top = 87.0
-offset_right = 44.0
-offset_bottom = -479.0
+offset_right = 142.0
+offset_bottom = -440.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_separation = 20

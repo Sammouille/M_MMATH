@@ -2191,6 +2191,7 @@ script = ExtResource("1_towaq")
 checkpoints = Array[int]([0, 53, 165, 201, 266])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauBonus")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
+index_checkpoint = 3
 index_level = "3"
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
@@ -2281,6 +2282,7 @@ scaling_3d_scale = 1.0
 size = Vector2i(1152, 648)
 
 [node name="FondKaleo" type="TextureRect" parent="JeuAvecKaleo" unique_id=109424744]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -2346,7 +2348,7 @@ vertical_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1932656610]
 root_node = NodePath("../TextureRect4")
 libraries/ = SubResource("AnimationLibrary_q6e1v")
-autoplay = &"tour_complet"
+autoplay = &"RESET"
 
 [node name="Kaleo" type="TextureRect" parent="." unique_id=605529205]
 material = SubResource("ShaderMaterial_r0wuj")
@@ -2479,8 +2481,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -20.0
 offset_top = 87.0
-offset_right = 44.0
-offset_bottom = -479.0
+offset_right = 142.0
+offset_bottom = -440.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_separation = 20
@@ -3449,8 +3451,9 @@ array_sequences = Array[Dictionary]([{
 233: 1002,
 238: 1007,
 243: 1009,
-253: 1203,
-260: 1207,
+253: 1204,
+260: 1208,
+265: 1207,
 271: 1202,
 280: 1202,
 283: PackedInt64Array(1203, 1209),
