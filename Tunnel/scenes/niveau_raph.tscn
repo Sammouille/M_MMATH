@@ -3780,10 +3780,11 @@ theme = ExtResource("50_5e2mp")
 theme_override_fonts/font = ExtResource("19_hboke")
 text = "Quit"
 
-[node name="Jeu" type="SubViewport" parent="." unique_id=165098902]
+[node name="Jeu" type="SubViewport" parent="." unique_id=2005371214]
 transparent_bg = true
-scaling_3d_scale = 1.0
+scaling_3d_scale = 0.8
 size = Vector2i(1152, 648)
+render_target_update_mode = 4
 
 [node name="AfterImage" type="Node3D" parent="Jeu" unique_id=1683556760 node_paths=PackedStringArray("meshes")]
 script = ExtResource("23_nhdow")
