@@ -24,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://btm5i0iceh467" path="res://Tunnel/assets/sons/sam/3/mmmath3-3.wav" id="15_qpaf3"]
 [ext_resource type="PackedScene" uid="uid://vjtqrhyn2bil" path="res://Tunnel/scenes/plane_mesh.tscn" id="16_7s03i"]
 [ext_resource type="AudioStream" uid="uid://b37fmx0bu0urk" path="res://Tunnel/assets/sons/sam/3/mmmath3-4.wav" id="16_v71ka"]
+[ext_resource type="Shader" uid="uid://dgo1qb0pf4n5i" path="res://Tunnel/assets/shader/fond.gdshader" id="17_eky6i"]
 [ext_resource type="Script" uid="uid://bmyoq7dki11r4" path="res://Tunnel/code/sam.gd" id="17_va7wv"]
 [ext_resource type="Script" uid="uid://cubsqpgebd86l" path="res://Tunnel/code/follow.gd" id="18_byb81"]
 [ext_resource type="Script" uid="uid://5mtn3ouxu6r6" path="res://Tunnel/code/mesh_grease.gd" id="19_7nmlv"]
@@ -32,6 +33,7 @@
 [ext_resource type="Script" uid="uid://banxlhhyaaumw" path="res://Tunnel/code/sequenceur.gd" id="20_0mmpq"]
 [ext_resource type="Animation" uid="uid://f6p08jar87k" path="res://Tunnel/anims/robot_pikmin/RESET.res" id="20_j2mm2"]
 [ext_resource type="Script" uid="uid://jsocw20hsc0k" path="res://Tunnel/code/ui_vies.gd" id="20_v71ka"]
+[ext_resource type="Shader" uid="uid://p67f410j1s0k" path="res://Tunnel/assets/shader/kaleidoscope.gdshader" id="20_ydae1"]
 [ext_resource type="PackedScene" uid="uid://3jmp12d808vw" path="res://Tunnel/scenes/ile.tscn" id="21_81cow"]
 [ext_resource type="Animation" uid="uid://bceepxicjdhra" path="res://Tunnel/anims/robot_pikmin/12/carre_to_trapeze.res" id="21_ugnw2"]
 [ext_resource type="Texture2D" uid="uid://cnjdkr65niwlv" path="res://Tunnel/assets/ui/life.png" id="21_ygeka"]
@@ -57,6 +59,275 @@
 [ext_resource type="PackedScene" uid="uid://c17lh7ye2sb5s" path="res://Tunnel/scenes/ennemi_haut_rapide.tscn" id="36_q1fwo"]
 [ext_resource type="Script" uid="uid://c51pjr8wjf8vl" path="res://Tunnel/scenes/animation_player_terrain.gd" id="37_54hf6"]
 [ext_resource type="PackedScene" uid="uid://ds8vbsxqjaaqb" path="res://Tunnel/scenes/anneau_bonus_haut.tscn" id="51_54hf6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_otr73"]
+shader = ExtResource("17_eky6i")
+shader_parameter/color_speed = 0.3
+shader_parameter/brightness = 0.003
+shader_parameter/complexity = 4.0
+shader_parameter/periodicity = 9.0
+shader_parameter/fractal_force = 0.9
+shader_parameter/a = Vector3(1, 0.832, 0.92)
+shader_parameter/b = Vector3(7, 1, 2)
+shader_parameter/c = Vector3(0.534, 1.034, 1)
+shader_parameter/d = Vector3(3, 1, 1.858)
+shader_parameter/active = false
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_swbp7"]
+viewport_path = NodePath("InstanceFond")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_op1xx"]
+viewport_path = NodePath("Jeu")
+
+[sub_resource type="Animation" id="Animation_woycb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Kaleo:material:shader_parameter/sourceAngle")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Kaleo:material:shader_parameter/polarAngle")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../JeuAvecKaleo/FondKaleo:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../TextureRect8:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../TextureRect8:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jqh4q"]
+resource_name = "autre_tour"
+length = 140.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Kaleo:material:shader_parameter/polarAngle")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 55.237694, 133.31139),
+"transitions": PackedFloat32Array(1, 2.2191396, 1),
+"update": 0,
+"values": [0.0, 0.0, 360.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Kaleo:material:shader_parameter/sourceAngle")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(55.833332, 93.066666, 133.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 30.000001425, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_y5m4l"]
+resource_name = "autre_tour_2"
+length = 140.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Kaleo:material:shader_parameter/polarAngle")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 37.20436, 50.733334),
+"transitions": PackedFloat32Array(1, 2.2191396, 1),
+"update": 0,
+"values": [0.0, 0.0, 360.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Kaleo:material:shader_parameter/sourceAngle")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(37.8, 44.1, 51.021954),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 30.000001425, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_u6j8u"]
+resource_name = "dedoublage"
+length = 120.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(20.133333, 64.26667, 67.26667, 117.433334),
+"transitions": PackedFloat32Array(2.0000007, 0.73204285, 1.8660665, 0.6597541),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(285, -164.00006), Vector2(285, -164.00006), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(20.133333, 64.26667, 67.26667, 117.433334),
+"transitions": PackedFloat32Array(2.0000007, 0.73204285, 1.8660665, 0.6597541),
+"update": 0,
+"values": [0.0, -1.3089969, -1.3089969, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../TextureRect8:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(20.11899, 64.26667, 67.26667, 117.41899),
+"transitions": PackedFloat32Array(2.0000007, 0.73204285, 1.8660665, 0.6597541),
+"update": 0,
+"values": [0.0, 1.3089969, 1.3089969, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../TextureRect8:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(20.11899, 64.26667, 67.26667, 117.41899),
+"transitions": PackedFloat32Array(2.0000007, 0.73204285, 1.8660665, 0.6597541),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-285.00006, -158), Vector2(-285.00006, -158), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_15h0x"]
+resource_name = "fond"
+length = 60.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../JeuAvecKaleo/FondKaleo:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(18.633333, 60),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="Animation" id="Animation_j86ed"]
+resource_name = "tour_complet"
+length = 120.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Kaleo:material:shader_parameter/sourceAngle")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(31.533333, 77.46667, 119.8),
+"transitions": PackedFloat32Array(1.0000025, 1.4142145, 1.0000027),
+"update": 0,
+"values": [0.0, 26.000001235, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q6e1v"]
+_data = {
+&"RESET": SubResource("Animation_woycb"),
+&"autre_tour": SubResource("Animation_jqh4q"),
+&"autre_tour_2": SubResource("Animation_y5m4l"),
+&"dedoublage": SubResource("Animation_u6j8u"),
+&"fond": SubResource("Animation_15h0x"),
+&"tour_complet": SubResource("Animation_j86ed")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r0wuj"]
+shader = ExtResource("20_ydae1")
+shader_parameter/segments = 4.0
+shader_parameter/segmentReflect = true
+shader_parameter/polarOffset = Vector2(-4, 0)
+shader_parameter/polarAngle = 0.0
+shader_parameter/sourceOffset = Vector2(0.5, -0.5)
+shader_parameter/sourceScale = 1.0
+shader_parameter/sourceAngle = 0.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_kmatr"]
+viewport_path = NodePath("JeuAvecKaleo")
 
 [sub_resource type="Gradient" id="Gradient_uilal"]
 offsets = PackedFloat32Array(0, 0.16949153, 0.3457627, 0.62711865, 0.8, 1)
@@ -295,7 +566,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("%plane_mesh:rotation")
+tracks/1/path = NodePath("plane_mesh:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -371,7 +642,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("%plane_mesh:rotation")
+tracks/1/path = NodePath("plane_mesh:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -447,7 +718,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("%plane_mesh:rotation")
+tracks/1/path = NodePath("plane_mesh:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -523,7 +794,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("%plane_mesh:rotation")
+tracks/1/path = NodePath("plane_mesh:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -599,7 +870,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("%plane_mesh:rotation")
+tracks/1/path = NodePath("plane_mesh:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -672,7 +943,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("%plane_mesh:visible")
+tracks/0/path = NodePath("../plane_mesh:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -780,7 +1051,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("%MeshShield:visible")
+tracks/9/path = NodePath("../MeshShield:visible")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -820,7 +1091,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("%plane_mesh:visible")
+tracks/2/path = NodePath("../plane_mesh:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -908,7 +1179,7 @@ length = 1.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("%plane_mesh:visible")
+tracks/0/path = NodePath("../plane_mesh:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -980,7 +1251,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("%MeshShield:visible")
+tracks/6/path = NodePath("../MeshShield:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1003,7 +1274,7 @@ length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7:rotation")
+tracks/0/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1015,7 +1286,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
+tracks/1/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1027,7 +1298,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
+tracks/2/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1039,7 +1310,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
+tracks/3/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1051,7 +1322,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
+tracks/4/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1063,7 +1334,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5:rotation")
+tracks/5/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1075,7 +1346,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
+tracks/6/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1087,7 +1358,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
+tracks/7/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -1099,7 +1370,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
+tracks/8/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -1111,7 +1382,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
+tracks/9/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -1123,7 +1394,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
+tracks/10/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -1135,7 +1406,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("GestionnaireColonnes:tubique")
+tracks/11/path = NodePath("Jeu/GestionnaireColonnes:tubique")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -1151,7 +1422,7 @@ length = 13.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7:rotation")
+tracks/0/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1163,7 +1434,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
+tracks/1/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1175,7 +1446,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
+tracks/2/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1187,7 +1458,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
+tracks/3/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1199,7 +1470,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
+tracks/4/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1211,7 +1482,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5:rotation")
+tracks/5/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1223,7 +1494,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
+tracks/6/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1235,7 +1506,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
+tracks/7/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -1247,7 +1518,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
+tracks/8/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -1259,7 +1530,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
+tracks/9/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -1271,7 +1542,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
+tracks/10/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -1287,7 +1558,7 @@ length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7:rotation")
+tracks/0/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1299,7 +1570,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
+tracks/1/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1311,7 +1582,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
+tracks/2/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1323,7 +1594,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
+tracks/3/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1335,7 +1606,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
+tracks/4/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1347,7 +1618,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5:rotation")
+tracks/5/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1359,7 +1630,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
+tracks/6/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1371,7 +1642,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
+tracks/7/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -1383,7 +1654,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
+tracks/8/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -1395,7 +1666,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
+tracks/9/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -1407,7 +1678,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
+tracks/10/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -1419,7 +1690,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("GestionnaireColonnes:tubique")
+tracks/11/path = NodePath("Jeu/GestionnaireColonnes:tubique")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -1435,7 +1706,7 @@ length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7:rotation")
+tracks/0/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1447,7 +1718,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
+tracks/1/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1459,7 +1730,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
+tracks/2/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1471,7 +1742,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
+tracks/3/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1483,7 +1754,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
+tracks/4/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1495,7 +1766,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5:rotation")
+tracks/5/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1507,7 +1778,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
+tracks/6/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1519,7 +1790,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
+tracks/7/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -1531,7 +1802,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
+tracks/8/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -1543,7 +1814,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
+tracks/9/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -1555,7 +1826,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
+tracks/10/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -1567,7 +1838,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("GestionnaireColonnes:tubique")
+tracks/11/path = NodePath("Jeu/GestionnaireColonnes:tubique")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -1583,7 +1854,7 @@ length = 5.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7:rotation")
+tracks/0/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1595,7 +1866,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
+tracks/1/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1607,7 +1878,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
+tracks/2/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1619,7 +1890,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
+tracks/3/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1631,7 +1902,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
+tracks/4/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1643,7 +1914,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5:rotation")
+tracks/5/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1655,7 +1926,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
+tracks/6/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1667,7 +1938,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
+tracks/7/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -1679,7 +1950,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
+tracks/8/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -1691,7 +1962,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
+tracks/9/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -1703,7 +1974,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
+tracks/10/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -1715,7 +1986,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("GestionnaireColonnes:tubique")
+tracks/11/path = NodePath("Jeu/GestionnaireColonnes:tubique")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -1731,7 +2002,7 @@ length = 5.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7:rotation")
+tracks/0/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1743,7 +2014,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
+tracks/1/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1755,7 +2026,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
+tracks/2/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1767,7 +2038,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
+tracks/3/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1779,7 +2050,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
+tracks/4/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1791,7 +2062,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5:rotation")
+tracks/5/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1803,7 +2074,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
+tracks/6/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1815,7 +2086,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
+tracks/7/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -1827,7 +2098,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
+tracks/8/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -1839,7 +2110,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
+tracks/9/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -1851,7 +2122,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
+tracks/10/path = NodePath("Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -1863,7 +2134,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("GestionnaireColonnes:tubique")
+tracks/11/path = NodePath("Jeu/GestionnaireColonnes:tubique")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -1918,8 +2189,8 @@ colors = PackedColorArray(0.94509804, 0.4509804, 0, 0.39215687, 0.28235295, 0.62
 [node name="Node3D" type="Node3D" unique_id=1916558742 node_paths=PackedStringArray("sequenceurs_anneau", "anim_terrain")]
 script = ExtResource("1_towaq")
 checkpoints = Array[int]([0, 53, 165, 201, 266])
-sequenceurs_anneau = [NodePath("SequenceurAnneauBonus")]
-anim_terrain = NodePath("AnimationPlayerTerrain")
+sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauBonus")]
+anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
 index_level = "3"
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
@@ -1991,6 +2262,149 @@ volume_db = -4.4
 bus = &"voices"
 script = ExtResource("17_va7wv")
 pistes = Array[AudioStream]([ExtResource("13_vc01e"), ExtResource("14_54hf6"), ExtResource("15_qpaf3"), ExtResource("16_v71ka")])
+
+[node name="InstanceFond" type="SubViewport" parent="." unique_id=1592263970]
+size = Vector2i(500, 500)
+
+[node name="TextureRect8" type="ColorRect" parent="InstanceFond" unique_id=1179359503]
+material = SubResource("ShaderMaterial_otr73")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 504.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.27058825)
+
+[node name="JeuAvecKaleo" type="SubViewport" parent="." unique_id=1985892500]
+scaling_3d_scale = 1.0
+size = Vector2i(1152, 648)
+
+[node name="FondKaleo" type="TextureRect" parent="JeuAvecKaleo" unique_id=109424744]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -396.0
+offset_top = -393.0
+offset_right = 404.0
+offset_bottom = 407.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset = Vector2(400, 400)
+texture = SubResource("ViewportTexture_swbp7")
+stretch_mode = 3
+
+[node name="Normal" type="TextureRect" parent="JeuAvecKaleo" unique_id=457541578]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+offset_transform_position = Vector2(324, 0)
+texture = SubResource("ViewportTexture_op1xx")
+
+[node name="Prompter" type="Control" parent="JeuAvecKaleo" unique_id=425015685 node_paths=PackedStringArray("label")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.5
+offset_top = 42.5
+offset_right = 438.5
+offset_bottom = -353.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_orb6k")
+label = NodePath("RichTextLabel")
+lines = Array[String](["THIS LITTLE FELLOW IS A SURVIVOR, BRING THEM TO SAFETY AND SPREAD THE TRUTH", "WAR IS A SLAUGHTER OF PEOPLE NOT KNOWING EACH OTHER SET UP BY INDIVIDUALS KNOWING EACH OTHER", "O DAMNED BE THE WAR, WARMONGERS, DESTRUCTION MACHINES AND KILLER TOOLS !", "LET THE DEATHBRINGERS KNOW THEY'VE FAILED : THEIR TOLLING BELL IS RINGING, OUR DRUMS ARE BEATING"])
+formating = "[center][font_size=30][rainbow freq=5.0 sat=0.5 val=0.9 speed=0.3][outline_color=black][outline_size=25]"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="JeuAvecKaleo/Prompter" unique_id=312777364]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 32.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_separation = 30
+theme_override_fonts/normal_font = ExtResource("10_ko843")
+bbcode_enabled = true
+text = "[center][font_size=35][rainbow freq=5.0 sat=0.5 val=0.9 speed=0.3][outline_color=black][outline_size=25]I FLY WITH NO DIRECTION, SEEKING THE ENDLESS HORIZON"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1932656610]
+root_node = NodePath("../TextureRect4")
+libraries/ = SubResource("AnimationLibrary_q6e1v")
+autoplay = &"tour_complet"
+
+[node name="Kaleo" type="TextureRect" parent="." unique_id=605529205]
+material = SubResource("ShaderMaterial_r0wuj")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 580)
+offset_transform_position = Vector2(324, 0)
+texture = SubResource("ViewportTexture_kmatr")
+
+[node name="NormalKaleo" type="TextureRect" parent="." unique_id=496673853]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+offset_transform_position = Vector2(324, 0)
+texture = SubResource("ViewportTexture_kmatr")
+
+[node name="TextureRect9" type="TextureRect" parent="." unique_id=10039980]
+visible = false
+modulate = Color(1, 0, 1, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+offset_transform_position = Vector2(324, 0)
+texture = SubResource("ViewportTexture_kmatr")
+
+[node name="TextureRect8" type="TextureRect" parent="." unique_id=250154432]
+visible = false
+modulate = Color(1, 1, 0, 0.50980395)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+offset_transform_position = Vector2(324, 0)
+texture = SubResource("ViewportTexture_kmatr")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=1726930349]
+visible = false
+modulate = Color(0, 1, 1, 0.47058824)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+offset_transform_position = Vector2(324, 0)
+texture = SubResource("ViewportTexture_kmatr")
 
 [node name="Vies" type="Control" parent="." unique_id=651437891]
 unique_name_in_owner = true
@@ -2138,42 +2552,6 @@ text = "[center][outline_color=black][outline_size=10]Line
 "
 scroll_active = false
 
-[node name="Prompter" type="Control" parent="." unique_id=425015685 node_paths=PackedStringArray("label")]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -420.5
-offset_top = 42.5
-offset_right = 438.5
-offset_bottom = -353.5
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("10_orb6k")
-label = NodePath("RichTextLabel")
-lines = Array[String](["THIS LITTLE FELLOW IS A SURVIVOR, BRING THEM TO SAFETY AND SPREAD THE TRUTH", "WAR IS A SLAUGHTER OF PEOPLE NOT KNOWING EACH OTHER SET UP BY INDIVIDUALS KNOWING EACH OTHER", "O DAMNED BE THE WAR, WARMONGERS, DESTRUCTION MACHINES AND KILLER TOOLS !", "LET THE DEATHBRINGERS KNOW THEY'VE FAILED : THEIR TOLLING BELL IS RINGING, OUR DRUMS ARE BEATING"])
-formating = "[center][font_size=30][rainbow freq=5.0 sat=0.5 val=0.9 speed=0.3][outline_color=black][outline_size=25]"
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Prompter" unique_id=312777364]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 32.0
-offset_bottom = 33.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/line_separation = 30
-theme_override_fonts/normal_font = ExtResource("10_ko843")
-bbcode_enabled = true
-text = "[center][font_size=35][rainbow freq=5.0 sat=0.5 val=0.9 speed=0.3][outline_color=black][outline_size=25]I FLY WITH NO DIRECTION, SEEKING THE ENDLESS HORIZON"
-scroll_active = false
-vertical_alignment = 1
-
 [node name="InputTel" type="Control" parent="." unique_id=768163489]
 z_index = 5
 layout_mode = 3
@@ -2214,786 +2592,6 @@ offset_left = -190.0
 offset_right = 193.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="AfterImage" type="Node3D" parent="." unique_id=1683556760 node_paths=PackedStringArray("meshes")]
-script = ExtResource("11_j2mm2")
-frames_between_ghosts = 6
-ghost_lifetime = 0.0
-gradient = SubResource("Gradient_uilal")
-prog_couleur = 0.8
-meshes = [NodePath("../Player/plane_mesh")]
-player = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="AfterImage" unique_id=1413591502]
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1631433538]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-light_energy = 0.0
-shadow_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1698487412]
-environment = SubResource("Environment_hmxdc")
-
-[node name="boite_trails" type="Node3D" parent="." unique_id=1220270282]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
-
-[node name="trail_l" type="MeshInstance3D" parent="boite_trails" unique_id=931856344 node_paths=PackedStringArray("cible")]
-material_override = SubResource("StandardMaterial3D_4nqf8")
-skeleton = NodePath("../..")
-script = ExtResource("12_ugnw2")
-cible = NodePath("../../Player/plane_mesh/marker_trail_l")
-trail_width_start = 0.01
-trail_width_end = 0.1
-trail_lifetime = 0.5
-trail_precision = 0.5
-
-[node name="trail_r" type="MeshInstance3D" parent="boite_trails" unique_id=1687691351 node_paths=PackedStringArray("cible")]
-material_override = SubResource("StandardMaterial3D_4nqf8")
-skeleton = NodePath("../..")
-script = ExtResource("12_ugnw2")
-cible = NodePath("../../Player/plane_mesh/marker_trail_r")
-trail_width_start = 0.01
-trail_width_end = 0.1
-trail_lifetime = 0.5
-trail_precision = 0.5
-
-[node name="trail_boost" type="MeshInstance3D" parent="boite_trails" unique_id=1148851857 node_paths=PackedStringArray("cible")]
-material_override = SubResource("StandardMaterial3D_oswye")
-skeleton = NodePath("../..")
-script = ExtResource("12_ugnw2")
-cible = NodePath("../../Player/plane_mesh/marker_boost")
-trail_width_start = 0.05
-trail_width_end = 0.5
-trail_lifetime = 0.5
-trail_precision = 0.5
-
-[node name="trail_boost_l" type="MeshInstance3D" parent="boite_trails" unique_id=903308078 node_paths=PackedStringArray("cible")]
-material_override = SubResource("StandardMaterial3D_fv56i")
-skeleton = NodePath("../..")
-script = ExtResource("12_ugnw2")
-cible = NodePath("../../Player/plane_mesh/marker_boost_l")
-trail_width_start = 0.01
-trail_width_end = 0.1
-trail_lifetime = 0.5
-trail_precision = 0.5
-
-[node name="trail_boost_r" type="MeshInstance3D" parent="boite_trails" unique_id=1163611614 node_paths=PackedStringArray("cible")]
-material_override = SubResource("StandardMaterial3D_rpoyg")
-skeleton = NodePath("../..")
-script = ExtResource("12_ugnw2")
-cible = NodePath("../../Player/plane_mesh/marker_boost_r")
-trail_width_start = 0.01
-trail_width_end = 0.1
-trail_lifetime = 0.5
-trail_precision = 0.5
-
-[node name="Player" type="Area3D" parent="." unique_id=860940746 node_paths=PackedStringArray("air_trails", "first_boost", "second_boost", "after_image")]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
-collision_layer = 3
-collision_mask = 3
-script = ExtResource("13_qsgfv")
-vitesse_lat_base = 12.0
-max_vitesse_lat = 48.4
-gravite = 3.8
-ascension = 5.2
-air_trails = [NodePath("../boite_trails/trail_l"), NodePath("../boite_trails/trail_r")]
-first_boost = [NodePath("../boite_trails/trail_boost")]
-second_boost = [NodePath("../boite_trails/trail_boost_l"), NodePath("../boite_trails/trail_boost_r")]
-after_image = NodePath("../AfterImage")
-
-[node name="MeshShield" type="MeshInstance3D" parent="Player" unique_id=1851644305]
-unique_name_in_owner = true
-transform = Transform3D(2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0, 0, 0, 1, 0, 0.069271564, -0.0319452)
-mesh = SubResource("SphereMesh_t1mb2")
-script = ExtResource("27_yjte1")
-
-[node name="plane_mesh" parent="Player" unique_id=1691899356 instance=ExtResource("16_7s03i")]
-unique_name_in_owner = true
-transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.014875174, 0)
-
-[node name="marker_trail_l" type="Marker3D" parent="Player/plane_mesh" unique_id=1380709197]
-transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, -4.1351624, 2.5019712, 0.20626783)
-
-[node name="marker_trail_r" type="Marker3D" parent="Player/plane_mesh" unique_id=1725466011]
-transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, 4.146924, 2.4940805, 0.20868488)
-
-[node name="marker_boost" type="Marker3D" parent="Player/plane_mesh" unique_id=559022030]
-transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, 0.007989795, -0.032004356, 1.0118346)
-
-[node name="marker_boost_l" type="Marker3D" parent="Player/plane_mesh" unique_id=1302033724]
-transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, -2.9928927, -0.13148785, 1.2216666)
-
-[node name="marker_boost_r" type="Marker3D" parent="Player/plane_mesh" unique_id=888190380]
-transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, 3.030079, -0.14806843, 1.2361379)
-
-[node name="plane_mesh2" parent="Player" unique_id=1229543547 instance=ExtResource("16_7s03i")]
-transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.017863512, 0)
-
-[node name="plane_mesh3" parent="Player" unique_id=1483581810 instance=ExtResource("16_7s03i")]
-transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.01187253, 0)
-
-[node name="plane_mesh4" parent="Player" unique_id=474001434 instance=ExtResource("16_7s03i")]
-transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0.0033038259, -0.014875174, 0)
-
-[node name="plane_mesh5" parent="Player" unique_id=108730496 instance=ExtResource("16_7s03i")]
-transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, -0.0033069253, -0.014875174, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=8308425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.006, 0.002)
-shape = SubResource("SphereShape3D_7nmlv")
-
-[node name="Grease" type="Area3D" parent="Player" unique_id=657926372]
-unique_name_in_owner = true
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Player/Grease" unique_id=848443902]
-transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0, 0, -0.28688228)
-shape = SubResource("CapsuleShape3D_vc01e")
-
-[node name="MeshGrease" type="MeshInstance3D" parent="Player" unique_id=903078955]
-transform = Transform3D(0.15, 0, 0, 0, 0.19, 0, 0, 0, 0.4, 0, 0, -0.00348261)
-mesh = SubResource("ArrayMesh_81cow")
-script = ExtResource("19_7nmlv")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=350355078]
-unique_name_in_owner = true
-libraries/ = SubResource("AnimationLibrary_0mmpq")
-libraries/player_mooves = ExtResource("29_vc01e")
-
-[node name="AnimationPlayerInvul" type="AnimationPlayer" parent="Player" unique_id=70778939]
-unique_name_in_owner = true
-root_node = NodePath("../MeshGrease")
-libraries/ = SubResource("AnimationLibrary_vc01e")
-libraries/player_state = ExtResource("29_t1mb2")
-
-[node name="FollowCam" type="Node3D" parent="." unique_id=2058510983 node_paths=PackedStringArray("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
-script = ExtResource("18_byb81")
-player = NodePath("../Player")
-
-[node name="Camera3D" type="Camera3D" parent="FollowCam" unique_id=294541281]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7958715, 2.4848163)
-fov = 80.0
-near = 0.3
-
-[node name="AnimationPlayerTerrain" type="AnimationPlayer" parent="." unique_id=333131394]
-libraries/ = SubResource("AnimationLibrary_7p2io")
-libraries/topologies = ExtResource("19_orb6k")
-script = ExtResource("37_54hf6")
-transitions = {
-1: "intro oupi_goupi",
-49: "cercle_to_carre",
-81: "carre_to_trapeze",
-142: "trapeze_to_hex",
-176: "hex_to_square",
-209: "carre_to_cercle",
-274: "cercle_to_carre"
-}
-checkpoints_figures = Array[String](["RESET", "carre", "hex", "carre", "cercle"])
-
-[node name="GestionnaireColonnes" type="Node3D" parent="." unique_id=1059692008 node_paths=PackedStringArray("colonnes") groups=["GestionnaireCol"]]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3500293, 0)
-script = ExtResource("19_va7wv")
-colonnes = [NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0/Repere0"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Repere1"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Repere2"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Repere3"), NodePath("Matrice6/Matrice5/Matrice4/Repere4"), NodePath("Matrice6/Matrice5/Repere5"), NodePath("Matrice6/Repere6"), NodePath("Matrice6/Matrice7/Repere7"), NodePath("Matrice6/Matrice7/Matrice8/Repere8"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Repere9"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Repere10"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11/Repere11")]
-tubique = false
-liste_vitesses = Array[float]([4.4, 5.7, 6.6, 7.7, 8.6])
-
-[node name="Matrice6" type="Marker3D" parent="GestionnaireColonnes" unique_id=110031620]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
-
-[node name="Repere6" type="Node3D" parent="GestionnaireColonnes/Matrice6" unique_id=1181955991]
-
-[node name="Colonne6" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6" unique_id=1818472141]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Colonne6" unique_id=1808947130]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice7" type="Marker3D" parent="GestionnaireColonnes/Matrice6" unique_id=1616477552]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0.49923605, -0.00076925755, 0)
-
-[node name="Repere7" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice7" unique_id=1278321643]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
-
-[node name="Colonne7" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7" unique_id=1831336894]
-transform = Transform3D(-8.940697e-08, -1, 0, 1, -8.940697e-08, 0, 0, 0, 1, 0.4986998, -8.332729e-05, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Colonne7" unique_id=1405596930]
-transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice8" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice7" unique_id=2108077082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99646497, -0.002218604, -0.0014617443)
-
-[node name="Repere8" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8" unique_id=1651199880]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
-
-[node name="Colonne8" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8" unique_id=1445632923]
-transform = Transform3D(2.9802322e-08, -0.99999994, 0, 0.99999994, 2.9802322e-08, 0, 0, 0, 1, 0.49987787, -5.6385994e-05, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Colonne8" unique_id=1610266563]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice9" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8" unique_id=1176128719]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.000032, 0.00015640259, 0)
-
-[node name="Repere9" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9" unique_id=1657908786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
-
-[node name="Colonne9" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9" unique_id=2133202008]
-transform = Transform3D(-4.3711395e-08, -1, 0, 1, -4.3711395e-08, 0, 0, 0, 1, 0.49878, 0, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Colonne9" unique_id=1650047989]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, -1.1920929e-07, 0.49999994, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice10" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9" unique_id=1093064815]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0.99948204, -1.3232231e-05, 0)
-
-[node name="Repere10" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10" unique_id=728863260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
-
-[node name="Colonne10" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10" unique_id=1214303026]
-transform = Transform3D(2.9802322e-08, -1.0000001, 0, 1.0000001, 2.9802322e-08, 0, 0, 0, 1, 0.4990253, 8.8214874e-05, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Colonne10" unique_id=357788076]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.4999999, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice11" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10" unique_id=336173682]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0036589, 0.00071024895, 0)
-
-[node name="Repere11" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11" unique_id=514536203]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
-
-[node name="Colonne11" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11" unique_id=1567015586]
-transform = Transform3D(-5.9604645e-08, -1, 0, 1, -5.9604645e-08, 0, 0, 0, 1, 0.4963678, 0.0005931854, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11/Colonne11" unique_id=2074760461]
-transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, -2.3841858e-07, 0.5, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Ligne2" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11/Colonne11" unique_id=1545222006]
-transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, -0.5, -5.986)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice5" type="Marker3D" parent="GestionnaireColonnes/Matrice6" unique_id=747093888]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50124085, 0.00029969215, 0)
-
-[node name="Repere5" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice5" unique_id=408686637]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
-
-[node name="Colonne5" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5" unique_id=745626306]
-transform = Transform3D(-1.1920929e-07, -1.0000002, 0, 1.0000002, -1.1920929e-07, 0, 0, 0, 1, -0.49691427, -0.00035834312, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Colonne5" unique_id=399456000]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, -1.1920929e-07, 0.5000002, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice4" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice5" unique_id=854486002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99519193, 0.00078070164, 0)
-
-[node name="Repere4" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4" unique_id=38941729]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.5, 0, 0)
-
-[node name="Colonne4" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4" unique_id=871322274]
-transform = Transform3D(-2.0861626e-07, -1, 0, 1, -2.0861626e-07, 0, 0, 0, 1, -0.4997036, -0.0014833212, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Colonne4" unique_id=1673236560]
-transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.49999964, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice3" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4" unique_id=1584772449]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.002579, -0.003398776, 0)
-
-[node name="Repere3" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3" unique_id=893311234]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
-
-[node name="Colonne3" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3" unique_id=1921516306]
-transform = Transform3D(-2.1855695e-07, -1, 0, 1, -2.1855695e-07, 0, 0, 0, 1, -0.49826634, 0, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Colonne3" unique_id=957648046]
-transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 4.7683716e-07, 0.49999988, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice2" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3" unique_id=116174173]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0001564, 0.0035729408, 0)
-
-[node name="Repere2" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2" unique_id=1881374868]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
-
-[node name="Colonne2" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2" unique_id=1709381059]
-transform = Transform3D(-2.3841858e-07, -1, 0, 1, -2.3841858e-07, 0, 0, 0, 1, -0.49392503, 0.0013324022, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Colonne2" unique_id=139394744]
-transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice1" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2" unique_id=60793172]
-transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 1, -0.99936867, 0.0022947788, -0.0014617443)
-
-[node name="Repere1" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1" unique_id=1052089040]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
-
-[node name="Colonne1" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1" unique_id=1344164733]
-transform = Transform3D(-5.9604645e-08, -1, 0, 1, -5.9604645e-08, 0, 0, 0, 1, -0.49744743, 0.0007016659, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Colonne1" unique_id=1530711547]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="Matrice0" type="Marker3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1" unique_id=819373747]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99608773, -0.00016856194, 0)
-
-[node name="Repere0" type="Node3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0" unique_id=1308811680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
-
-[node name="Colonne0" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0" unique_id=850489279]
-transform = Transform3D(-4.371138e-08, -1, 0, 1, -4.371138e-08, 0, 0, 0, 1, -0.50170726, 0, 0)
-mesh = SubResource("QuadMesh_nauu5")
-skeleton = NodePath("../../../../../../../../..")
-
-[node name="Ligne" type="MeshInstance3D" parent="GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0/Colonne0" unique_id=1385592362]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
-mesh = SubResource("QuadMesh_prc5v")
-
-[node name="SequenceurIlesIntro" type="Node" parent="." unique_id=728103349]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("28_orb6k")
-scene_haut = ExtResource("28_ugnw2")
-array_sequences = Array[Dictionary]([{
-2: 20,
-4: 24,
-6: 31,
-8: 27,
-10: 22,
-12: 49,
-14: 43,
-16: 444,
-21: -50,
-23: PackedInt64Array(4, 5, 6, 10, 11, 0),
-25: PackedInt64Array(0, 1, 3, 4, 5, 6, 7, 9, 10, 11),
-27: 444,
-28: 444,
-29: 444,
-30: 444
-}, {
-29: PackedInt64Array(208, 202),
-30: PackedInt64Array(209, 203)
-}])
-starting_beats = Array[int]([1])
-
-[node name="SequenceurIlesOG" type="Node" parent="." unique_id=2028814732]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("28_orb6k")
-scene_haut = ExtResource("28_ugnw2")
-array_sequences = Array[Dictionary]([{
-2: 20,
-4: 24,
-6: 31,
-8: 27,
-10: 22,
-12: 49,
-14: 43,
-28: PackedInt64Array(1, 3, 5, 7, 9, 11),
-30: PackedInt64Array(0, 2, 4, 6, 8, 10),
-34: 444
-}])
-starting_beats = Array[int]([92, 114, 136])
-ending_beats = Array[int]([126])
-
-[node name="SequenceurIles3B" type="Node" parent="." unique_id=615403465]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("21_81cow")
-scene_haut = ExtResource("28_j2mm2")
-array_sequences = Array[Dictionary]([{
-0: PackedInt64Array(2, 8),
-1: PackedInt64Array(22, 28),
-5: PackedInt64Array(11, 5),
-6: PackedInt64Array(31, 25)
-}])
-starting_beats = Array[int]([33, 43, 53])
-
-[node name="SequenceurIles3BQ" type="Node" parent="." unique_id=102710174]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("21_81cow")
-scene_haut = ExtResource("28_j2mm2")
-array_sequences = Array[Dictionary]([{
-0: PackedInt64Array(1022, 1028),
-3: PackedInt64Array(1031, 1025)
-}])
-starting_beats = Array[int]([173, 179, 185, 191, 197, 272, 278, 266])
-
-[node name="SequenceurIles3BA" type="Node" parent="." unique_id=1363598890]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("21_81cow")
-scene_haut = ExtResource("28_j2mm2")
-array_sequences = Array[Dictionary]([{
-0: PackedInt64Array(1202, 1208, 1001, 1003, 1007, 1009),
-3: PackedInt64Array(1211, 1205, 1010, 1000, 1004, 1006)
-}])
-starting_beats = Array[int]([284, 290, 296])
-
-[node name="SequenceurIlesDemiCercles" type="Node" parent="." unique_id=1731025050]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("21_81cow")
-scene_haut = ExtResource("28_j2mm2")
-array_sequences = Array[Dictionary]([{
-0: 1026,
-3: 1030,
-6: 1044,
-9: 1040,
-12: 1048,
-15: 1051,
-18: 1066,
-21: 1060,
-23: 1065,
-25: 1071,
-27: 1063,
-29: 1069,
-32: 1060,
-35: 1066
-}])
-starting_beats = Array[int]([206])
-
-[node name="SequenceurIlesDoubleFaille" type="Node" parent="." unique_id=1942690845]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("21_81cow")
-scene_haut = ExtResource("28_j2mm2")
-array_sequences = Array[Dictionary]([{
-0: -29
-}, {
-0: -243
-}, {
-3: -83,
-6: -60,
-9: -69,
-12: -43,
-15: -51,
-18: -25,
-21: -20,
-23: -6
-}])
-starting_beats = Array[int]([244])
-
-[node name="SequenceurEnnemiMur" type="Node" parent="." unique_id=895210650 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("25_pcpd0")
-array_sequences = Array[Dictionary]([{
-0: 444
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([50, 60, 70, 80, 84, 111, 119, 145, 149])
-
-[node name="SequenceurEnnemiMurHaut" type="Node" parent="." unique_id=253167954 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("25_id8nj")
-scene_haut = ExtResource("25_id8nj")
-array_sequences = Array[Dictionary]([{
-0: 644
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([91, 99, 100, 101, 113, 116, 126, 127, 129, 132, 133, 147, 151, 152, 167])
-
-[node name="SequenceurEnnemiRefrain" type="Node" parent="." unique_id=1136119777 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("25_pcpd0")
-scene_haut = ExtResource("25_id8nj")
-array_sequences = Array[Dictionary]([{
-0: PackedInt64Array(1000, 1011, 1005, 1006),
-1: PackedInt64Array(1010, 1009, 1008, 1007, 1004, 1003, 1002, 1001),
-2: PackedInt64Array(1000, 1011, 1005, 1006),
-8: PackedInt64Array(1022, 1004, 1028, 1010),
-9: PackedInt64Array(1024, 1006, 1030, 1000),
-10: PackedInt64Array(1026, 1008, 1020, 1002),
-18: PackedInt64Array(-5)
-}, {
-0: PackedInt64Array(204, 210),
-2: PackedInt64Array(204, 210),
-4: PackedInt64Array(205, 211),
-5: PackedInt64Array(206, 200),
-6: PackedInt64Array(205, 207, 201, 211),
-8: PackedInt64Array(205, 208, 202, 211),
-11: PackedInt64Array(1204, 1207, 1201, 1210),
-12: PackedInt64Array(1203, 1206, 1200, 1209),
-13: PackedInt64Array(1202, 1205, 1211, 1208)
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([153])
-ending_beats = Array[int]([0])
-
-[node name="SequenceurEnnemiCuvette" type="Node" parent="." unique_id=1637164076 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("25_pcpd0")
-array_sequences = Array[Dictionary]([{
-0: 6,
-1: 7,
-2: 8,
-3: 9,
-4: 10,
-5: 11
-}, {
-0: 5,
-1: 4,
-2: 3,
-3: 2,
-4: 1,
-5: 0
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([106, 130])
-
-[node name="SequenceurEnnemiRefrain2" type="Node" parent="." unique_id=1834778549 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("25_pcpd0")
-scene_haut = ExtResource("25_id8nj")
-array_sequences = Array[Dictionary]([{
-0: 1002,
-1: 1008,
-2: 1005,
-3: 10011,
-4: PackedInt64Array(1007, 1009),
-5: PackedInt64Array(1010, 1000),
-6: PackedInt64Array(1001, 1003),
-7: PackedInt64Array(1004, 1006),
-8: 1031,
-9: 1028,
-10: 1022,
-11: 1025
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([174])
-
-[node name="SequenceurEnnemiRefrain2H" type="Node" parent="." unique_id=32150789 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("25_pcpd0")
-scene_haut = ExtResource("25_id8nj")
-array_sequences = Array[Dictionary]([{
-0: 1202,
-1: 1208,
-2: 1205,
-3: 1211,
-4: PackedInt64Array(1207, 1209),
-5: PackedInt64Array(1210, 1220),
-6: PackedInt64Array(1201, 1203),
-7: PackedInt64Array(1204, 1206),
-8: 1231,
-9: 1228,
-10: 1222,
-11: 1225,
-14: PackedInt64Array(1246, 1209, 1040, 1003),
-16: PackedInt64Array(1046, 1009, 1240, 1203)
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([186])
-
-[node name="SequenceurEnnemiChilly" type="Node" parent="." unique_id=108875276 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("35_kymkk")
-scene_haut = ExtResource("36_q1fwo")
-array_sequences = Array[Dictionary]([{
-0: 1020,
-3: 1024,
-6: 1031,
-9: 1027,
-11: 1022,
-13: 1029,
-15: 1026,
-17: 1021,
-18: 1026,
-19: 1031,
-20: 1037,
-21: 1040,
-22: 1024,
-23: 1029,
-24: 1021,
-25: 1026,
-29: 1030,
-30: 1006,
-31: 1005,
-32: 1004
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([212])
-
-[node name="SequenceurEnnemiChilly2" type="Node" parent="." unique_id=339935997 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("35_kymkk")
-scene_haut = ExtResource("36_q1fwo")
-array_sequences = Array[Dictionary]([{
-0: 1220,
-3: 1224,
-6: 1231,
-9: 1227,
-11: 1222,
-13: 1229,
-15: 1226,
-17: 1221,
-18: 1226,
-19: 1231,
-20: 1237,
-21: 1240,
-22: 1224,
-23: 1229,
-24: 1221,
-25: 1226
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([244])
-
-[node name="SequenceurEnnemiFin" type="Node" parent="." unique_id=1336890576 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("35_kymkk")
-scene_haut = ExtResource("36_q1fwo")
-array_sequences = Array[Dictionary]([{
-0: PackedInt64Array(1000, 1006, 1003, 1009),
-1: PackedInt64Array(1011, 1005, 1002, 1008),
-2: PackedInt64Array(1010, 1004, 1007, 1001)
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([286, 290, 294, 298])
-
-[node name="SequenceurEnnemiFin2" type="Node" parent="." unique_id=473370591 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("35_kymkk")
-scene_haut = ExtResource("36_q1fwo")
-array_sequences = Array[Dictionary]([{
-0: PackedInt64Array(1225, 1231),
-2: PackedInt64Array(1228, 1222)
-}])
-after_image_haut = NodePath("../AfterImageEnnemisHaut")
-after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([278, 280, 282, 284])
-
-[node name="AfterImageEnnemis" type="Node3D" parent="." unique_id=416968996]
-script = ExtResource("11_j2mm2")
-frames_between_ghosts = 10
-ghost_lifetime = 0.2
-gradient = SubResource("Gradient_7p2io")
-prog_couleur = 0.8
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="AfterImageEnnemis" unique_id=1759069764]
-
-[node name="AfterImageEnnemisHaut" type="Node3D" parent="." unique_id=655615077]
-script = ExtResource("11_j2mm2")
-frames_between_ghosts = 10
-ghost_lifetime = 0.2
-gradient = SubResource("Gradient_pcpd0")
-prog_couleur = 0.8
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="AfterImageEnnemisHaut" unique_id=196538321]
-
-[node name="SequenceurAnneau" type="Node3D" parent="." unique_id=64068312 node_paths=PackedStringArray("after_image")]
-script = ExtResource("22_nfqlf")
-scene_seq = ExtResource("23_c270b")
-beat_anneaux = Array[int]([54, 165, 201, 266])
-after_image = NodePath("../AfterImageAnneaux")
-
-[node name="AfterImageAnneaux" type="Node3D" parent="." unique_id=2061930232]
-script = ExtResource("11_j2mm2")
-frames_between_ghosts = 6
-gradient = SubResource("Gradient_j2mm2")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="AfterImageAnneaux" unique_id=1190748186]
-
-[node name="SequenceurAnneauBonus" type="Node" parent="." unique_id=1368983467 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("20_0mmpq")
-scene_seq = ExtResource("24_srlbf")
-scene_haut = ExtResource("51_54hf6")
-array_sequences = Array[Dictionary]([{
-29: 1205,
-41: 1011,
-47: 1205,
-54: PackedInt64Array(1002, 1008),
-75: PackedInt64Array(1000, 1011),
-98: 1004,
-100: 1009,
-106: 1203,
-110: 1011,
-117: 1202,
-121: 1010,
-132: PackedInt64Array(1200, 1211),
-146: PackedInt64Array(1000, 1006),
-150: PackedInt64Array(1009, 1003),
-160: PackedInt64Array(1008, 1002),
-167: PackedInt64Array(1005, 1200),
-177: 1011,
-182: PackedInt64Array(1003, 1007),
-189: 1205,
-195: PackedInt64Array(1009, 1003),
-198: 1208,
-210: 1003,
-220: 1007,
-224: 1010,
-233: 1002,
-238: 1007,
-243: 1009,
-253: 1203,
-260: 1207,
-271: 1202,
-280: 1202,
-283: PackedInt64Array(1203, 1209),
-289: PackedInt64Array(1201, 1207),
-295: PackedInt32Array(1207, 1209, 1201, 1203),
-298: PackedInt32Array(1204, 1206, 1200, 1210)
-}])
-after_image_haut = NodePath("../AfterImageAB")
-after_image_bas = NodePath("../AfterImageAB")
-starting_beats = Array[int]([1])
-
-[node name="AfterImageAB" type="Node3D" parent="." unique_id=2104395526]
-script = ExtResource("11_j2mm2")
-frames_between_ghosts = 15
-ghost_lifetime = 0.3
-gradient = SubResource("Gradient_uilal")
-prog_couleur = 0.8
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="AfterImageAB" unique_id=982785119]
-
-[node name="GenerateurDécor" type="Node" parent="." unique_id=153111249]
-script = ExtResource("25_yjte1")
-scene_seq = ExtResource("26_t1mb2")
-bruit_generation = SubResource("FastNoiseLite_rartr")
-pas_gen = 131.2
-array_sequences = Array[Dictionary]([{
-301: 44
-}])
 
 [node name="EndMenu" type="Control" parent="." unique_id=1068790917]
 unique_name_in_owner = true
@@ -3095,17 +2693,803 @@ theme = ExtResource("27_vc01e")
 theme_override_fonts/font = ExtResource("10_ko843")
 text = "Quit"
 
+[node name="Jeu" type="SubViewport" parent="." unique_id=276330656]
+transparent_bg = true
+scaling_3d_scale = 1.0
+size = Vector2i(1152, 648)
+
+[node name="AfterImage" type="Node3D" parent="Jeu" unique_id=1683556760 node_paths=PackedStringArray("meshes")]
+script = ExtResource("11_j2mm2")
+frames_between_ghosts = 6
+ghost_lifetime = 0.0
+gradient = SubResource("Gradient_uilal")
+prog_couleur = 0.8
+meshes = [NodePath("../Player/plane_mesh")]
+player = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImage" unique_id=1413591502]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Jeu" unique_id=1631433538]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Jeu" unique_id=1698487412]
+environment = SubResource("Environment_hmxdc")
+
+[node name="boite_trails" type="Node3D" parent="Jeu" unique_id=1220270282]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
+
+[node name="trail_l" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=931856344 node_paths=PackedStringArray("cible")]
+material_override = SubResource("StandardMaterial3D_4nqf8")
+skeleton = NodePath("../../..")
+script = ExtResource("12_ugnw2")
+cible = NodePath("../../Player/plane_mesh/marker_trail_l")
+trail_width_start = 0.01
+trail_width_end = 0.1
+trail_lifetime = 0.5
+trail_precision = 0.5
+
+[node name="trail_r" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=1687691351 node_paths=PackedStringArray("cible")]
+material_override = SubResource("StandardMaterial3D_4nqf8")
+skeleton = NodePath("../../..")
+script = ExtResource("12_ugnw2")
+cible = NodePath("../../Player/plane_mesh/marker_trail_r")
+trail_width_start = 0.01
+trail_width_end = 0.1
+trail_lifetime = 0.5
+trail_precision = 0.5
+
+[node name="trail_boost" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=1148851857 node_paths=PackedStringArray("cible")]
+material_override = SubResource("StandardMaterial3D_oswye")
+skeleton = NodePath("../../..")
+script = ExtResource("12_ugnw2")
+cible = NodePath("../../Player/plane_mesh/marker_boost")
+trail_width_start = 0.05
+trail_width_end = 0.5
+trail_lifetime = 0.5
+trail_precision = 0.5
+
+[node name="trail_boost_l" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=903308078 node_paths=PackedStringArray("cible")]
+material_override = SubResource("StandardMaterial3D_fv56i")
+skeleton = NodePath("../../..")
+script = ExtResource("12_ugnw2")
+cible = NodePath("../../Player/plane_mesh/marker_boost_l")
+trail_width_start = 0.01
+trail_width_end = 0.1
+trail_lifetime = 0.5
+trail_precision = 0.5
+
+[node name="trail_boost_r" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=1163611614 node_paths=PackedStringArray("cible")]
+material_override = SubResource("StandardMaterial3D_rpoyg")
+skeleton = NodePath("../../..")
+script = ExtResource("12_ugnw2")
+cible = NodePath("../../Player/plane_mesh/marker_boost_r")
+trail_width_start = 0.01
+trail_width_end = 0.1
+trail_lifetime = 0.5
+trail_precision = 0.5
+
+[node name="Player" type="Area3D" parent="Jeu" unique_id=860940746 node_paths=PackedStringArray("air_trails", "first_boost", "second_boost", "after_image")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("13_qsgfv")
+vitesse_lat_base = 12.0
+max_vitesse_lat = 48.4
+gravite = 3.8
+ascension = 5.2
+air_trails = [NodePath("../boite_trails/trail_l"), NodePath("../boite_trails/trail_r")]
+first_boost = [NodePath("../boite_trails/trail_boost")]
+second_boost = [NodePath("../boite_trails/trail_boost_l"), NodePath("../boite_trails/trail_boost_r")]
+after_image = NodePath("../AfterImage")
+
+[node name="MeshShield" type="MeshInstance3D" parent="Jeu/Player" unique_id=1851644305]
+unique_name_in_owner = true
+transform = Transform3D(2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0, 0, 0, 1, 0, 0.069271564, -0.0319452)
+mesh = SubResource("SphereMesh_t1mb2")
+script = ExtResource("27_yjte1")
+
+[node name="plane_mesh" parent="Jeu/Player" unique_id=1691899356 instance=ExtResource("16_7s03i")]
+unique_name_in_owner = true
+transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.014875174, 0)
+
+[node name="marker_trail_l" type="Marker3D" parent="Jeu/Player/plane_mesh" unique_id=1380709197]
+transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, -4.1351624, 2.5019712, 0.20626783)
+
+[node name="marker_trail_r" type="Marker3D" parent="Jeu/Player/plane_mesh" unique_id=1725466011]
+transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, 4.146924, 2.4940805, 0.20868488)
+
+[node name="marker_boost" type="Marker3D" parent="Jeu/Player/plane_mesh" unique_id=559022030]
+transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, 0.007989795, -0.032004356, 1.0118346)
+
+[node name="marker_boost_l" type="Marker3D" parent="Jeu/Player/plane_mesh" unique_id=1302033724]
+transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, -2.9928927, -0.13148785, 1.2216666)
+
+[node name="marker_boost_r" type="Marker3D" parent="Jeu/Player/plane_mesh" unique_id=888190380]
+transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, 3.030079, -0.14806843, 1.2361379)
+
+[node name="plane_mesh2" parent="Jeu/Player" unique_id=1229543547 instance=ExtResource("16_7s03i")]
+transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.017863512, 0)
+
+[node name="plane_mesh3" parent="Jeu/Player" unique_id=1483581810 instance=ExtResource("16_7s03i")]
+transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.01187253, 0)
+
+[node name="plane_mesh4" parent="Jeu/Player" unique_id=474001434 instance=ExtResource("16_7s03i")]
+transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0.0033038259, -0.014875174, 0)
+
+[node name="plane_mesh5" parent="Jeu/Player" unique_id=108730496 instance=ExtResource("16_7s03i")]
+transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, -0.0033069253, -0.014875174, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Jeu/Player" unique_id=8308425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.006, 0.002)
+shape = SubResource("SphereShape3D_7nmlv")
+
+[node name="Grease" type="Area3D" parent="Jeu/Player" unique_id=657926372]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Jeu/Player/Grease" unique_id=848443902]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0, 0, -0.28688228)
+shape = SubResource("CapsuleShape3D_vc01e")
+
+[node name="MeshGrease" type="MeshInstance3D" parent="Jeu/Player" unique_id=903078955]
+transform = Transform3D(0.15, 0, 0, 0, 0.19, 0, 0, 0, 0.4, 0, 0, -0.00348261)
+mesh = SubResource("ArrayMesh_81cow")
+script = ExtResource("19_7nmlv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Jeu/Player" unique_id=350355078]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_0mmpq")
+libraries/player_mooves = ExtResource("29_vc01e")
+
+[node name="AnimationPlayerInvul" type="AnimationPlayer" parent="Jeu/Player" unique_id=70778939]
+unique_name_in_owner = true
+root_node = NodePath("../MeshGrease")
+libraries/ = SubResource("AnimationLibrary_vc01e")
+libraries/player_state = ExtResource("29_t1mb2")
+
+[node name="FollowCam" type="Node3D" parent="Jeu" unique_id=2058510983 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
+script = ExtResource("18_byb81")
+player = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="Jeu/FollowCam" unique_id=294541281]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7958715, 2.4848163)
+fov = 80.0
+near = 0.3
+
+[node name="AnimationPlayerTerrain" type="AnimationPlayer" parent="Jeu" unique_id=333131394]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_7p2io")
+libraries/topologies = ExtResource("19_orb6k")
+script = ExtResource("37_54hf6")
+transitions = {
+1: "intro oupi_goupi",
+49: "cercle_to_carre",
+81: "carre_to_trapeze",
+142: "trapeze_to_hex",
+176: "hex_to_square",
+209: "carre_to_cercle",
+274: "cercle_to_carre"
+}
+checkpoints_figures = Array[String](["RESET", "carre", "hex", "carre", "cercle"])
+
+[node name="GestionnaireColonnes" type="Node3D" parent="Jeu" unique_id=1059692008 node_paths=PackedStringArray("colonnes") groups=["GestionnaireCol"]]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3500293, 0)
+script = ExtResource("19_va7wv")
+colonnes = [NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0/Repere0"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Repere1"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Repere2"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Repere3"), NodePath("Matrice6/Matrice5/Matrice4/Repere4"), NodePath("Matrice6/Matrice5/Repere5"), NodePath("Matrice6/Repere6"), NodePath("Matrice6/Matrice7/Repere7"), NodePath("Matrice6/Matrice7/Matrice8/Repere8"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Repere9"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Repere10"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11/Repere11")]
+tubique = false
+liste_vitesses = Array[float]([4.4, 5.7, 6.6, 7.7, 8.6])
+
+[node name="Matrice6" type="Marker3D" parent="Jeu/GestionnaireColonnes" unique_id=110031620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+
+[node name="Repere6" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6" unique_id=1181955991]
+
+[node name="Colonne6" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6" unique_id=1818472141]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Colonne6" unique_id=1808947130]
+transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice7" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6" unique_id=1616477552]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0.49923605, -0.00076925755, 0)
+
+[node name="Repere7" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7" unique_id=1278321643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Colonne7" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7" unique_id=1831336894]
+transform = Transform3D(-8.940697e-08, -1, 0, 1, -8.940697e-08, 0, 0, 0, 1, 0.4986998, -8.332729e-05, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Colonne7" unique_id=1405596930]
+transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice8" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7" unique_id=2108077082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99646497, -0.002218604, -0.0014617443)
+
+[node name="Repere8" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8" unique_id=1651199880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Colonne8" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8" unique_id=1445632923]
+transform = Transform3D(2.9802322e-08, -0.99999994, 0, 0.99999994, 2.9802322e-08, 0, 0, 0, 1, 0.49987787, -5.6385994e-05, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Colonne8" unique_id=1610266563]
+transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice9" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8" unique_id=1176128719]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.000032, 0.00015640259, 0)
+
+[node name="Repere9" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9" unique_id=1657908786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Colonne9" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9" unique_id=2133202008]
+transform = Transform3D(-4.3711395e-08, -1, 0, 1, -4.3711395e-08, 0, 0, 0, 1, 0.49878, 0, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Colonne9" unique_id=1650047989]
+transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, -1.1920929e-07, 0.49999994, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice10" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9" unique_id=1093064815]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0.99948204, -1.3232231e-05, 0)
+
+[node name="Repere10" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10" unique_id=728863260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Colonne10" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10" unique_id=1214303026]
+transform = Transform3D(2.9802322e-08, -1.0000001, 0, 1.0000001, 2.9802322e-08, 0, 0, 0, 1, 0.4990253, 8.8214874e-05, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Colonne10" unique_id=357788076]
+transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.4999999, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice11" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10" unique_id=336173682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0036589, 0.00071024895, 0)
+
+[node name="Repere11" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11" unique_id=514536203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Colonne11" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11" unique_id=1567015586]
+transform = Transform3D(-5.9604645e-08, -1, 0, 1, -5.9604645e-08, 0, 0, 0, 1, 0.4963678, 0.0005931854, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11/Colonne11" unique_id=2074760461]
+transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, -2.3841858e-07, 0.5, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Ligne2" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11/Colonne11" unique_id=1545222006]
+transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, -0.5, -5.986)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice5" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6" unique_id=747093888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50124085, 0.00029969215, 0)
+
+[node name="Repere5" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5" unique_id=408686637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Colonne5" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5" unique_id=745626306]
+transform = Transform3D(-1.1920929e-07, -1.0000002, 0, 1.0000002, -1.1920929e-07, 0, 0, 0, 1, -0.49691427, -0.00035834312, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Colonne5" unique_id=399456000]
+transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, -1.1920929e-07, 0.5000002, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice4" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5" unique_id=854486002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99519193, 0.00078070164, 0)
+
+[node name="Repere4" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4" unique_id=38941729]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Colonne4" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4" unique_id=871322274]
+transform = Transform3D(-2.0861626e-07, -1, 0, 1, -2.0861626e-07, 0, 0, 0, 1, -0.4997036, -0.0014833212, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Colonne4" unique_id=1673236560]
+transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.49999964, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice3" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4" unique_id=1584772449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.002579, -0.003398776, 0)
+
+[node name="Repere3" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3" unique_id=893311234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Colonne3" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3" unique_id=1921516306]
+transform = Transform3D(-2.1855695e-07, -1, 0, 1, -2.1855695e-07, 0, 0, 0, 1, -0.49826634, 0, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Colonne3" unique_id=957648046]
+transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 4.7683716e-07, 0.49999988, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice2" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3" unique_id=116174173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0001564, 0.0035729408, 0)
+
+[node name="Repere2" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2" unique_id=1881374868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Colonne2" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2" unique_id=1709381059]
+transform = Transform3D(-2.3841858e-07, -1, 0, 1, -2.3841858e-07, 0, 0, 0, 1, -0.49392503, 0.0013324022, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Colonne2" unique_id=139394744]
+transform = Transform3D(1, -4.371139e-08, -4.3711395e-08, -4.3711395e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice1" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2" unique_id=60793172]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 1, -0.99936867, 0.0022947788, -0.0014617443)
+
+[node name="Repere1" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1" unique_id=1052089040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Colonne1" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1" unique_id=1344164733]
+transform = Transform3D(-5.9604645e-08, -1, 0, 1, -5.9604645e-08, 0, 0, 0, 1, -0.49744743, 0.0007016659, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Colonne1" unique_id=1530711547]
+transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="Matrice0" type="Marker3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1" unique_id=819373747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99608773, -0.00016856194, 0)
+
+[node name="Repere0" type="Node3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0" unique_id=1308811680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Colonne0" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0" unique_id=850489279]
+transform = Transform3D(-4.371138e-08, -1, 0, 1, -4.371138e-08, 0, 0, 0, 1, -0.50170726, 0, 0)
+mesh = SubResource("QuadMesh_nauu5")
+skeleton = NodePath("../../../../../../../../../..")
+
+[node name="Ligne" type="MeshInstance3D" parent="Jeu/GestionnaireColonnes/Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0/Colonne0" unique_id=1385592362]
+transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, 0, 0.5, -5.9856205)
+mesh = SubResource("QuadMesh_prc5v")
+
+[node name="SequenceurIlesIntro" type="Node" parent="Jeu" unique_id=728103349]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("28_orb6k")
+scene_haut = ExtResource("28_ugnw2")
+array_sequences = Array[Dictionary]([{
+2: 20,
+4: 24,
+6: 31,
+8: 27,
+10: 22,
+12: 49,
+14: 43,
+16: 444,
+21: -50,
+23: PackedInt64Array(4, 5, 6, 10, 11, 0),
+25: PackedInt64Array(0, 1, 3, 4, 5, 6, 7, 9, 10, 11),
+27: 444,
+28: 444,
+29: 444,
+30: 444
+}, {
+29: PackedInt64Array(208, 202),
+30: PackedInt64Array(209, 203)
+}])
+starting_beats = Array[int]([1])
+
+[node name="SequenceurIlesOG" type="Node" parent="Jeu" unique_id=2028814732]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("28_orb6k")
+scene_haut = ExtResource("28_ugnw2")
+array_sequences = Array[Dictionary]([{
+2: 20,
+4: 24,
+6: 31,
+8: 27,
+10: 22,
+12: 49,
+14: 43,
+28: PackedInt64Array(1, 3, 5, 7, 9, 11),
+30: PackedInt64Array(0, 2, 4, 6, 8, 10),
+34: 444
+}])
+starting_beats = Array[int]([92, 114, 136])
+ending_beats = Array[int]([126])
+
+[node name="SequenceurIles3B" type="Node" parent="Jeu" unique_id=615403465]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("21_81cow")
+scene_haut = ExtResource("28_j2mm2")
+array_sequences = Array[Dictionary]([{
+0: PackedInt64Array(2, 8),
+1: PackedInt64Array(22, 28),
+5: PackedInt64Array(11, 5),
+6: PackedInt64Array(31, 25)
+}])
+starting_beats = Array[int]([33, 43, 53])
+
+[node name="SequenceurIles3BQ" type="Node" parent="Jeu" unique_id=102710174]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("21_81cow")
+scene_haut = ExtResource("28_j2mm2")
+array_sequences = Array[Dictionary]([{
+0: PackedInt64Array(1022, 1028),
+3: PackedInt64Array(1031, 1025)
+}])
+starting_beats = Array[int]([173, 179, 185, 191, 197, 272, 278, 266])
+
+[node name="SequenceurIles3BA" type="Node" parent="Jeu" unique_id=1363598890]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("21_81cow")
+scene_haut = ExtResource("28_j2mm2")
+array_sequences = Array[Dictionary]([{
+0: PackedInt64Array(1202, 1208, 1001, 1003, 1007, 1009),
+3: PackedInt64Array(1211, 1205, 1010, 1000, 1004, 1006)
+}])
+starting_beats = Array[int]([284, 290, 296])
+
+[node name="SequenceurIlesDemiCercles" type="Node" parent="Jeu" unique_id=1731025050]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("21_81cow")
+scene_haut = ExtResource("28_j2mm2")
+array_sequences = Array[Dictionary]([{
+0: 1026,
+3: 1030,
+6: 1044,
+9: 1040,
+12: 1048,
+15: 1051,
+18: 1066,
+21: 1060,
+23: 1065,
+25: 1071,
+27: 1063,
+29: 1069,
+32: 1060,
+35: 1066
+}])
+starting_beats = Array[int]([206])
+
+[node name="SequenceurIlesDoubleFaille" type="Node" parent="Jeu" unique_id=1942690845]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("21_81cow")
+scene_haut = ExtResource("28_j2mm2")
+array_sequences = Array[Dictionary]([{
+0: -29
+}, {
+0: -243
+}, {
+3: -83,
+6: -60,
+9: -69,
+12: -43,
+15: -51,
+18: -25,
+21: -20,
+23: -6
+}])
+starting_beats = Array[int]([244])
+
+[node name="SequenceurEnnemiMur" type="Node" parent="Jeu" unique_id=895210650 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("25_pcpd0")
+array_sequences = Array[Dictionary]([{
+0: 444
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([50, 60, 70, 80, 84, 111, 119, 145, 149])
+
+[node name="SequenceurEnnemiMurHaut" type="Node" parent="Jeu" unique_id=253167954 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("25_id8nj")
+scene_haut = ExtResource("25_id8nj")
+array_sequences = Array[Dictionary]([{
+0: 644
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([91, 99, 100, 101, 113, 116, 126, 127, 129, 132, 133, 147, 151, 152, 167])
+
+[node name="SequenceurEnnemiRefrain" type="Node" parent="Jeu" unique_id=1136119777 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("25_pcpd0")
+scene_haut = ExtResource("25_id8nj")
+array_sequences = Array[Dictionary]([{
+0: PackedInt64Array(1000, 1011, 1005, 1006),
+1: PackedInt64Array(1010, 1009, 1008, 1007, 1004, 1003, 1002, 1001),
+2: PackedInt64Array(1000, 1011, 1005, 1006),
+8: PackedInt64Array(1022, 1004, 1028, 1010),
+9: PackedInt64Array(1024, 1006, 1030, 1000),
+10: PackedInt64Array(1026, 1008, 1020, 1002),
+18: PackedInt64Array(-5)
+}, {
+0: PackedInt64Array(204, 210),
+2: PackedInt64Array(204, 210),
+4: PackedInt64Array(205, 211),
+5: PackedInt64Array(206, 200),
+6: PackedInt64Array(205, 207, 201, 211),
+8: PackedInt64Array(205, 208, 202, 211),
+11: PackedInt64Array(1204, 1207, 1201, 1210),
+12: PackedInt64Array(1203, 1206, 1200, 1209),
+13: PackedInt64Array(1202, 1205, 1211, 1208)
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([153])
+ending_beats = Array[int]([0])
+
+[node name="SequenceurEnnemiCuvette" type="Node" parent="Jeu" unique_id=1637164076 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("25_pcpd0")
+array_sequences = Array[Dictionary]([{
+0: 6,
+1: 7,
+2: 8,
+3: 9,
+4: 10,
+5: 11
+}, {
+0: 5,
+1: 4,
+2: 3,
+3: 2,
+4: 1,
+5: 0
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([106, 130])
+
+[node name="SequenceurEnnemiRefrain2" type="Node" parent="Jeu" unique_id=1834778549 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("25_pcpd0")
+scene_haut = ExtResource("25_id8nj")
+array_sequences = Array[Dictionary]([{
+0: 1002,
+1: 1008,
+2: 1005,
+3: 10011,
+4: PackedInt64Array(1007, 1009),
+5: PackedInt64Array(1010, 1000),
+6: PackedInt64Array(1001, 1003),
+7: PackedInt64Array(1004, 1006),
+8: 1031,
+9: 1028,
+10: 1022,
+11: 1025
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([174])
+
+[node name="SequenceurEnnemiRefrain2H" type="Node" parent="Jeu" unique_id=32150789 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("25_pcpd0")
+scene_haut = ExtResource("25_id8nj")
+array_sequences = Array[Dictionary]([{
+0: 1202,
+1: 1208,
+2: 1205,
+3: 1211,
+4: PackedInt64Array(1207, 1209),
+5: PackedInt64Array(1210, 1220),
+6: PackedInt64Array(1201, 1203),
+7: PackedInt64Array(1204, 1206),
+8: 1231,
+9: 1228,
+10: 1222,
+11: 1225,
+14: PackedInt64Array(1246, 1209, 1040, 1003),
+16: PackedInt64Array(1046, 1009, 1240, 1203)
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([186])
+
+[node name="SequenceurEnnemiChilly" type="Node" parent="Jeu" unique_id=108875276 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("35_kymkk")
+scene_haut = ExtResource("36_q1fwo")
+array_sequences = Array[Dictionary]([{
+0: 1020,
+3: 1024,
+6: 1031,
+9: 1027,
+11: 1022,
+13: 1029,
+15: 1026,
+17: 1021,
+18: 1026,
+19: 1031,
+20: 1037,
+21: 1040,
+22: 1024,
+23: 1029,
+24: 1021,
+25: 1026,
+29: 1030,
+30: 1006,
+31: 1005,
+32: 1004
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([212])
+
+[node name="SequenceurEnnemiChilly2" type="Node" parent="Jeu" unique_id=339935997 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("35_kymkk")
+scene_haut = ExtResource("36_q1fwo")
+array_sequences = Array[Dictionary]([{
+0: 1220,
+3: 1224,
+6: 1231,
+9: 1227,
+11: 1222,
+13: 1229,
+15: 1226,
+17: 1221,
+18: 1226,
+19: 1231,
+20: 1237,
+21: 1240,
+22: 1224,
+23: 1229,
+24: 1221,
+25: 1226
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([244])
+
+[node name="SequenceurEnnemiFin" type="Node" parent="Jeu" unique_id=1336890576 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("35_kymkk")
+scene_haut = ExtResource("36_q1fwo")
+array_sequences = Array[Dictionary]([{
+0: PackedInt64Array(1000, 1006, 1003, 1009),
+1: PackedInt64Array(1011, 1005, 1002, 1008),
+2: PackedInt64Array(1010, 1004, 1007, 1001)
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([286, 290, 294, 298])
+
+[node name="SequenceurEnnemiFin2" type="Node" parent="Jeu" unique_id=473370591 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("35_kymkk")
+scene_haut = ExtResource("36_q1fwo")
+array_sequences = Array[Dictionary]([{
+0: PackedInt64Array(1225, 1231),
+2: PackedInt64Array(1228, 1222)
+}])
+after_image_haut = NodePath("../AfterImageEnnemisHaut")
+after_image_bas = NodePath("../AfterImageEnnemis")
+starting_beats = Array[int]([278, 280, 282, 284])
+
+[node name="AfterImageEnnemis" type="Node3D" parent="Jeu" unique_id=416968996]
+script = ExtResource("11_j2mm2")
+frames_between_ghosts = 10
+ghost_lifetime = 0.2
+gradient = SubResource("Gradient_7p2io")
+prog_couleur = 0.8
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImageEnnemis" unique_id=1759069764]
+
+[node name="AfterImageEnnemisHaut" type="Node3D" parent="Jeu" unique_id=655615077]
+script = ExtResource("11_j2mm2")
+frames_between_ghosts = 10
+ghost_lifetime = 0.2
+gradient = SubResource("Gradient_pcpd0")
+prog_couleur = 0.8
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImageEnnemisHaut" unique_id=196538321]
+
+[node name="SequenceurAnneau" type="Node3D" parent="Jeu" unique_id=64068312 node_paths=PackedStringArray("after_image")]
+script = ExtResource("22_nfqlf")
+scene_seq = ExtResource("23_c270b")
+beat_anneaux = Array[int]([54, 165, 201, 266])
+after_image = NodePath("../AfterImageAnneaux")
+
+[node name="AfterImageAnneaux" type="Node3D" parent="Jeu" unique_id=2061930232]
+script = ExtResource("11_j2mm2")
+frames_between_ghosts = 6
+gradient = SubResource("Gradient_j2mm2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImageAnneaux" unique_id=1190748186]
+
+[node name="SequenceurAnneauBonus" type="Node" parent="Jeu" unique_id=1368983467 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
+script = ExtResource("20_0mmpq")
+scene_seq = ExtResource("24_srlbf")
+scene_haut = ExtResource("51_54hf6")
+array_sequences = Array[Dictionary]([{
+29: 1205,
+41: 1011,
+47: 1205,
+54: PackedInt64Array(1002, 1008),
+75: PackedInt64Array(1000, 1011),
+98: 1004,
+100: 1009,
+106: 1203,
+110: 1011,
+117: 1202,
+121: 1010,
+132: PackedInt64Array(1200, 1211),
+146: PackedInt64Array(1000, 1006),
+150: PackedInt64Array(1009, 1003),
+160: PackedInt64Array(1008, 1002),
+167: PackedInt64Array(1005, 1200),
+177: 1011,
+182: PackedInt64Array(1003, 1007),
+189: 1205,
+195: PackedInt64Array(1009, 1003),
+198: 1208,
+210: 1003,
+220: 1007,
+224: 1010,
+233: 1002,
+238: 1007,
+243: 1009,
+253: 1203,
+260: 1207,
+271: 1202,
+280: 1202,
+283: PackedInt64Array(1203, 1209),
+289: PackedInt64Array(1201, 1207),
+295: PackedInt32Array(1207, 1209, 1201, 1203),
+298: PackedInt32Array(1204, 1206, 1200, 1210)
+}])
+after_image_haut = NodePath("../AfterImageAB")
+after_image_bas = NodePath("../AfterImageAB")
+starting_beats = Array[int]([1])
+
+[node name="AfterImageAB" type="Node3D" parent="Jeu" unique_id=2104395526]
+script = ExtResource("11_j2mm2")
+frames_between_ghosts = 15
+ghost_lifetime = 0.3
+gradient = SubResource("Gradient_uilal")
+prog_couleur = 0.8
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImageAB" unique_id=982785119]
+
+[node name="GenerateurDécor" type="Node" parent="Jeu" unique_id=153111249]
+script = ExtResource("25_yjte1")
+scene_seq = ExtResource("26_t1mb2")
+bruit_generation = SubResource("FastNoiseLite_rartr")
+pas_gen = 131.2
+array_sequences = Array[Dictionary]([{
+301: 44
+}])
+
 [connection signal="on_beat" from="Son/Musique" to="Score" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="BeatCount" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="InputTel" method="_on_musique_on_beat"]
-[connection signal="on_beat" from="Son/Musique" to="AnimationPlayerTerrain" method="_on_musique_on_beat"]
+[connection signal="on_beat" from="Son/Musique" to="Jeu/AnimationPlayerTerrain" method="_on_musique_on_beat"]
 [connection signal="timeout" from="Score/TimerGrease" to="Score" method="_on_timer_grease_timeout"]
 [connection signal="gui_input" from="InputTel/DepG" to="InputTel" method="_on_dep_g_gui_input"]
 [connection signal="gui_input" from="InputTel/DepD" to="InputTel" method="_on_dep_d_gui_input"]
 [connection signal="gui_input" from="InputTel/Saut" to="InputTel" method="_on_saut_gui_input"]
-[connection signal="area_entered" from="Player" to="Player" method="_on_area_entered"]
-[connection signal="area_entered" from="Player/Grease" to="Player/MeshGrease" method="_on_grease_area_entered"]
-[connection signal="deplacement_colonne" from="GestionnaireColonnes" to="BeatCount" method="_on_gestionnaire_colonnes_deplacement_colonne"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Quit" to="EndMenu" method="_on_quit_pressed"]
+[connection signal="area_entered" from="Jeu/Player" to="Jeu/Player" method="_on_area_entered"]
+[connection signal="area_entered" from="Jeu/Player/Grease" to="Jeu/Player/MeshGrease" method="_on_grease_area_entered"]
+[connection signal="deplacement_colonne" from="Jeu/GestionnaireColonnes" to="BeatCount" method="_on_gestionnaire_colonnes_deplacement_colonne"]
