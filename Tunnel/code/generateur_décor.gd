@@ -8,6 +8,8 @@ extends Node
 var index_gen:= 0.0
 @export var pas_gen:= 100.0
 
+@export var seuil_beat:= 3
+
 var index_beat:= 0
 
 @export var array_sequences: Array[Dictionary]
@@ -27,7 +29,7 @@ func instanciation(colonne: Node3D, mod_hauteur:= 0.0, _scale:= Vector3(0.05,0.0
 
 func _on_musique_on_beat(beat: int) -> void:
 	index_beat += 1
-	if index_beat >= 3:
+	if index_beat >= seuil_beat:
 		index_beat = 0
 		index_gen += pas_gen
 		var hauteur:= -0.6 - (bruit_generation.get_noise_1d(index_gen) + 1.0) * 5.0

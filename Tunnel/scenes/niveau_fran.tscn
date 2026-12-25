@@ -3450,10 +3450,10 @@ array_sequences = Array[Dictionary]([{
 428: 44
 }])
 
-[connection signal="on_beat" from="Son/Musique" to="Jeu/AnimationPlayerTerrain" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="Score" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="BeatCount" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="InputTel" method="_on_musique_on_beat"]
+[connection signal="on_beat" from="Son/Musique" to="Jeu/AnimationPlayerTerrain" method="_on_musique_on_beat"]
 [connection signal="timeout" from="Score/TimerGrease" to="Score" method="_on_timer_grease_timeout"]
 [connection signal="gui_input" from="InputTel/DepG" to="InputTel" method="_on_dep_g_gui_input"]
 [connection signal="gui_input" from="InputTel/DepD" to="InputTel" method="_on_dep_d_gui_input"]

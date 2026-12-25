@@ -33,7 +33,8 @@ func _physics_process(delta: float) -> void:
 			
 	if position.z > latence:
 		var score = get_tree().get_first_node_in_group("Score")
-		score.score += 0.1 * score.modificateur
+		if score:
+			score.score += 0.1 * score.modificateur
 		#if trail:
 			#trail.queue_free()
 		#get_tree().create_timer(1.0).timeout.connect(Callable(trail, "queue_free"))
