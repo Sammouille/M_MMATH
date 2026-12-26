@@ -13,6 +13,8 @@ var sfx_volume: float = 0.0
 var music_volume: float = 0.0
 
 var scores:= {"1a": 0, "2a": 0, "3": 0, "2b": 0, "1b": 0}
+var scores_facile:= {"1a": 0, "2a": 0, "3": 0, "2b": 0, "1b": 0}
+var score_one_go:= 0
 
 func init_all():
 	config.set_value("VIDEO", "max_fps", max_fps)
@@ -23,6 +25,8 @@ func init_all():
 	config.set_value("AUDIO", "sfx", sfx_volume)
 	config.set_value("AUDIO", "music", music_volume)
 	config.set_value("GAME", "highscores", scores)
+	config.set_value("GAME", "easy_highscores", scores_facile)
+	config.set_value("GAME", "one_go_highscore", score_one_go)
 	config.save(path)
 
 func save_config():
@@ -37,6 +41,8 @@ func save_config():
 
 func save_score():
 	config.set_value("GAME", "highscores", scores)
+	config.set_value("GAME", "easy_highscores", scores_facile)
+	config.set_value("GAME", "one_go_highscore", score_one_go)
 	config.save(path)
 
 func load_all():
@@ -51,6 +57,8 @@ func load_all():
 		sfx_volume = config.get_value("AUDIO", "sfx")
 		music_volume = config.get_value("AUDIO", "music")
 		scores = config.get_value("GAME", "highscores")
+		scores_facile = config.get_value("GAME", "easy_highscores")
+		score_one_go = config.get_value("GAME", "one_go_highscore")
 
 func apply_config():
 	Engine.max_fps = max_fps
@@ -80,13 +88,28 @@ func apply_config():
 		2:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 
-func new_score(level: String, score: int):
-	if scores.has(level):
-		if scores.get(level) < score:
-			scores.set(level, score)
-			save_score()
-			return true
-		else:
-			return false
-		
-		
+func new_score(level: String, score: int, easy:= false):
+	if !easy:
+		if scores.has(level):
+			if scores.get(level) < score:
+				scores.set(level, score)
+				save_score()
+				return true
+			else:
+				return false
+	else:
+		if scores_facile.has(level):
+			if scores_facile.get(level) < score:
+				scores_facile.set(level, score)
+				save_score()
+				return true
+			else:
+				return false
+
+func new_one_go_score(score: int):
+	if score_one_go < score:
+		score_one_go = score
+		save_score()
+		return true
+	else:
+		return false

@@ -143,6 +143,7 @@ func update_score():
 		MemoireCheckpoint.seuil_extra += 10000
 		MemoireCheckpoint.vies += 1
 		%Vies.actualiser_affichage()
+		%AnimationPlayerVie.play("one_more")
 
 func grease():
 	%SonGrease.pitch_scale = 1.0 + 0.1*float(index_grease)

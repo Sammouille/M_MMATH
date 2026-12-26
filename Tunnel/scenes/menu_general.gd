@@ -16,12 +16,21 @@ func options():
 	pass
 
 func quit():
+	get_tree().create_tween().tween_property(%GestionnaireColonnes, "avancement_vitesse", 0, 2.0)
+	await get_tree().create_tween().tween_property(%Musique, "pitch_scale", 0, 2.0).finished
 	get_tree().quit()
 
 func play():
-	pass
+	%AnimationPlayerTerrain.play("menu_to_level")
+	menu_out()
+	await menu_outed
+	var starting_beat = %Musique.last_beat + 4 - (%Musique.last_beat % 4)
+	%MenuNiveaux.active = true
+	%MenuNiveaux.show()
+	%MenuNiveaux.beat_draw = starting_beat
 
 func intro():
+	%Player.menuing = false
 	menu_out()
 	await menu_outed
 	var starting_beat = %Musique.last_beat + 4 - (%Musique.last_beat % 4)
@@ -29,7 +38,6 @@ func intro():
 	%SequenceurTuto2.starting_beats.append(starting_beat)
 	%Tutooltip.begin_beat = starting_beat
 	%Tutooltip.show()
-	%Player.menuing = false
 	%AnimationPlayerTerrain.play("menu_to_tuto")
 
 func back_from_tuto():
@@ -40,6 +48,20 @@ func back_from_tuto():
 	await get_tree().create_tween().tween_property(%GestionnaireColonnes, "avancement_vitesse", 3, 1.0).finished
 	active = true
 	%Player.menuing = true
+
+func back_from_levels():
+	%PrompterLevel.hide()
+	get_tree().create_tween().tween_property(%GestionnaireColonnes, "avancement_vitesse", -20.0, 0.5)
+	show()
+	get_tree().create_tween().tween_property(self, "scale", Vector2(1, 1), 0.5)
+	get_tree().create_tween().tween_property(%MenuNiveaux, "scale", Vector2(0,0), 0.5)
+	await get_tree().create_timer(1.0).timeout
+	for etiquette in %MenuNiveaux.get_children():
+		etiquette.hide()
+	%MenuNiveaux.hide()
+	%MenuNiveaux.scale = Vector2(1, 1)
+	await get_tree().create_tween().tween_property(%GestionnaireColonnes, "avancement_vitesse", 3, 1.0).finished
+	active = true
 
 func menu_out():
 	active = false

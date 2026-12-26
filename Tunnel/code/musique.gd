@@ -20,7 +20,7 @@ var last_stream_pos:= 0.0
 	#play(start_at * (60.0 / bpm))
 
 func _process(delta: float) -> void:
-	print(total_beats)
+	#print(total_beats)
 	var stream_pos:= get_playback_position()
 	if last_stream_pos > stream_pos:
 		replay += 1
