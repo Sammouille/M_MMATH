@@ -40,25 +40,26 @@ func setup():
 	genere_trail = false
 
 func update_trail(delta: float, released: bool):
-	if !trail_enabled:
-		return
-	
-	
-	_update_points_lifetime(delta)
+	if get_tree():
+		if !trail_enabled:
+			return
+		
+		
+		_update_points_lifetime(delta)
 
-	if trail_enabled:
-		_try_add_point()
-	else :
-		_clear_trail()
-	
-	_last_position.z += get_tree().get_first_node_in_group("GestionnaireCol").avancement_vitesse * delta
+		if trail_enabled:
+			_try_add_point()
+		else :
+			_clear_trail()
+		
+		_last_position.z += get_tree().get_first_node_in_group("GestionnaireCol").avancement_vitesse * delta
 
-	for i in _points.size():
-		if i != _points.size()-1 or released:
-			_points[i].z = _points[i].z + get_tree().get_first_node_in_group("GestionnaireCol").avancement_vitesse * delta
-			
-			
-	_rebuild_mesh()
+		for i in _points.size():
+			if i != _points.size()-1 or released:
+				_points[i].z = _points[i].z + get_tree().get_first_node_in_group("GestionnaireCol").avancement_vitesse * delta
+				
+				
+		_rebuild_mesh()
 
 func _update_points_lifetime(delta: float):
 	var i = 0

@@ -1,5 +1,9 @@
 extends Control
 
+@export var next_level: PackedScene
+
+@onready var menu:= preload("res://Tunnel/scenes/menu_principal.tscn")
+
 @export var difficulty:= 1
 
 @export var index_level: String = "1a"
@@ -64,9 +68,12 @@ func _next_level() -> void:
 	MemoireCheckpoint.niveau_retenu = ""
 	MemoireCheckpoint.checkpoint_retenu = 0
 	MemoireCheckpoint.score_retenu = 0
+	if next_level:
+		get_tree().change_scene_to_packed(next_level)
 
 func _on_quit_pressed() -> void:
 	MemoireCheckpoint.retient = false
 	MemoireCheckpoint.niveau_retenu = ""
 	MemoireCheckpoint.checkpoint_retenu = 0
 	MemoireCheckpoint.score_retenu = 0
+	get_tree().change_scene_to_packed(menu)

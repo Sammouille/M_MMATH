@@ -2132,7 +2132,7 @@ script = ExtResource("1_3trap")
 checkpoints = Array[int]([0, 32, 135, 227, 369, 424])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauBonus"), NodePath("Jeu/SequenceurAnneauSafe")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
-index_level = "1a"
+index_level = "1b"
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
 
@@ -2650,6 +2650,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("28_cirun")
 script = ExtResource("29_vbjlh")
+index_level = "1b"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=1088778375]
 layout_mode = 1

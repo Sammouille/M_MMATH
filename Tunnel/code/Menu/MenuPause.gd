@@ -10,6 +10,8 @@ var ancien_mouse_mode
 
 var main 
 
+@onready var menu:= preload("res://Tunnel/scenes/menu_principal.tscn")
+
 @onready var menu_central = find_child("MenuCentral")
 @onready var bt_sauvegarder: Button = find_child("Sauvegarder")
 
@@ -99,3 +101,8 @@ func _input(_event: InputEvent) -> void:
 			continuer()
 		else:
 			ouvrir()
+
+
+func _on_main_menu_button_up() -> void:
+	get_tree().change_scene_to_packed(menu)
+	continuer()
