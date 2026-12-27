@@ -30,6 +30,7 @@
 [ext_resource type="Theme" uid="uid://dsyvp45p2rnsf" path="res://Tunnel/assets/tres/theme_inal.tres" id="28_g7wwp"]
 [ext_resource type="Script" uid="uid://3qbn3th850yr" path="res://Tunnel/code/end_menu.gd" id="29_rm0km"]
 [ext_resource type="Script" uid="uid://dle684xookt2r" path="res://Tunnel/code/Afterimage.gd" id="30_1fgt6"]
+[ext_resource type="PackedScene" uid="uid://cqnbrxi120ojf" path="res://Tunnel/scenes/niveaux/normal/niveau_n3.tscn" id="30_gfgfi"]
 [ext_resource type="Script" uid="uid://bvi567a755504" path="res://Tunnel/code/TunnelTrail.gd" id="31_kl5jo"]
 [ext_resource type="Script" uid="uid://cdu5uu5sciyn7" path="res://Tunnel/code/player.gd" id="32_3xv13"]
 [ext_resource type="Script" uid="uid://d3kulgi61vx7c" path="res://Tunnel/code/mesh_shield.gd" id="33_jrdbg"]
@@ -2132,7 +2133,7 @@ script = ExtResource("1_y4ctk")
 checkpoints = Array[int]([0, 32, 135, 227, 369, 424])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauBonus"), NodePath("Jeu/SequenceurAnneauSafe")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
-index_level = "1a"
+index_level = "1b"
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
 
@@ -2650,6 +2651,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("28_g7wwp")
 script = ExtResource("29_rm0km")
+next_level = ExtResource("30_gfgfi")
+index_level = "1b"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=1088778375]
 layout_mode = 1

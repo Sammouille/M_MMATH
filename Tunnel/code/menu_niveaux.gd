@@ -343,7 +343,7 @@ func highlight_deplacement(selection: int):
 		
 		if easy :
 			if config_handler.scores_facile.get("2a") > 0 or config_handler.scores.get("2a"):
-				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
+				%PrompterLevel.text = format_prompter + titles[2] + "[font_size/]
 [font_size=16] [font_size/]"
 				if config_handler.scores_facile.get("3") > 0:
 					%PrompterLevel.text += "
@@ -355,7 +355,7 @@ func highlight_deplacement(selection: int):
 				%PrompterLevel.text = format_prompter + "[color=web_gray]LOCKED"
 		else:
 			if config_handler.scores.get("2a") > 0:
-				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
+				%PrompterLevel.text = format_prompter + titles[2] + "[font_size/]
 [font_size=16] [font_size/]"
 				if config_handler.scores.get("3") > 0:
 					%PrompterLevel.text += "
@@ -378,7 +378,7 @@ func highlight_deplacement(selection: int):
 		
 		if easy :
 			if config_handler.scores_facile.get("3") > 0 or config_handler.scores.get("3"):
-				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
+				%PrompterLevel.text = format_prompter + titles[3] + "[font_size/]
 [font_size=16] [font_size/]"
 				if config_handler.scores_facile.get("2b") > 0:
 					%PrompterLevel.text += "
@@ -390,7 +390,7 @@ func highlight_deplacement(selection: int):
 				%PrompterLevel.text = format_prompter + "[color=web_gray]LOCKED"
 		else:
 			if config_handler.scores.get("3") > 0:
-				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
+				%PrompterLevel.text = format_prompter + titles[3] + "[font_size/]
 [font_size=16] [font_size/]"
 				if config_handler.scores.get("2b") > 0:
 					%PrompterLevel.text += "
@@ -413,7 +413,7 @@ func highlight_deplacement(selection: int):
 		
 		if easy :
 			if config_handler.scores_facile.get("2b") > 0 or config_handler.scores.get("2b"):
-				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
+				%PrompterLevel.text = format_prompter + titles[4] + "[font_size/]
 [font_size=16] [font_size/]"
 				if config_handler.scores_facile.get("1b") > 0:
 					%PrompterLevel.text += "
@@ -425,7 +425,7 @@ func highlight_deplacement(selection: int):
 				%PrompterLevel.text = format_prompter + "[color=web_gray]LOCKED"
 		else:
 			if config_handler.scores.get("2b") > 0:
-				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
+				%PrompterLevel.text = format_prompter + titles[4] + "[font_size/]
 [font_size=16] [font_size/]"
 				if config_handler.scores.get("1b") > 0:
 					%PrompterLevel.text += "
@@ -448,7 +448,7 @@ func highlight_deplacement(selection: int):
 		
 		if easy:
 			if config_handler.scores_facile.get("1b") > 0 or config_handler.scores.get("1b"):
-				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
+				%PrompterLevel.text = format_prompter + titles[5] + "[font_size/]
 [font_size=16] [font_size/]"
 				if config_handler.scores_one_go[0] > 0:
 					%PrompterLevel.text += "
@@ -460,7 +460,7 @@ func highlight_deplacement(selection: int):
 				%PrompterLevel.text = format_prompter + "[color=web_gray]LOCKED"
 		else:
 			if config_handler.scores.get("1b") > 0:
-				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
+				%PrompterLevel.text = format_prompter + titles[5] + "[font_size/]
 [font_size=16] [font_size/]"
 				if config_handler.score_one_go[1] > 0:
 					%PrompterLevel.text += "
