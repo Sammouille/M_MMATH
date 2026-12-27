@@ -8,6 +8,10 @@ var hard:= false
 
 @export_multiline() var titles : Array[String]
 
+@export var levels_facile: Array[PackedScene]
+@export var levels_normal: Array[PackedScene]
+@export var levels_hard: Array[PackedScene]
+
 var format_prompter:= "[font_size=30][outline_size=15]"
 
 @onready var all_labels:= [%Level1a,
@@ -38,12 +42,14 @@ var selected_formating:= "[font_size=24][outline_size=20]"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	config_handler.load_all()
 	load_labels()
 	apply_labels()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	rotation = %FollowCam.rotation.z
+	print(config_handler.scores.get("1a"))
 
 func back():
 	active = false
@@ -51,7 +57,6 @@ func back():
 	%MenuGeneral.back_from_levels()
 
 func load_labels():
-	config_handler.load_all()
 	labels_entries.set("1a","Level 1a")
 	if easy:
 		if config_handler.scores.get("1a") > 0 or config_handler.scores_facile.get("1a"):
@@ -147,7 +152,11 @@ func _on_level_1a_mouse_exited() -> void:
 
 
 func _on_level_1a_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
+	if event is InputEventMouseButton:
+		if event.pressed:
+			%GestionnaireColonnes.index_player = 4
+			%Player.aimed_repere = %GestionnaireColonnes.colonnes[4]
+			_on_gestionnaire_colonnes_deplacement_colonne(4)
 
 
 func _on_level_2a_mouse_entered() -> void:
@@ -159,7 +168,11 @@ func _on_level_2a_mouse_exited() -> void:
 
 
 func _on_level_2a_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
+	if event is InputEventMouseButton:
+		if event.pressed:
+			%GestionnaireColonnes.index_player = 3
+			%Player.aimed_repere = %GestionnaireColonnes.colonnes[3]
+			_on_gestionnaire_colonnes_deplacement_colonne(3)
 
 
 func _on_level_3_mouse_entered() -> void:
@@ -171,7 +184,11 @@ func _on_level_3_mouse_exited() -> void:
 
 
 func _on_level_3_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
+	if event is InputEventMouseButton:
+		if event.pressed:
+			%GestionnaireColonnes.index_player = 2
+			%Player.aimed_repere = %GestionnaireColonnes.colonnes[2]
+			_on_gestionnaire_colonnes_deplacement_colonne(2)
 
 
 func _on_level_2b_mouse_entered() -> void:
@@ -183,7 +200,11 @@ func _on_level_2b_mouse_exited() -> void:
 
 
 func _on_level_2b_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
+	if event is InputEventMouseButton:
+		if event.pressed:
+			%GestionnaireColonnes.index_player = 1
+			%Player.aimed_repere = %GestionnaireColonnes.colonnes[1]
+			_on_gestionnaire_colonnes_deplacement_colonne(1)
 
 
 func _on_level_1b_mouse_entered() -> void:
@@ -195,7 +216,11 @@ func _on_level_1b_mouse_exited() -> void:
 
 
 func _on_level_1b_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
+	if event is InputEventMouseButton:
+		if event.pressed:
+			%GestionnaireColonnes.index_player = 0
+			%Player.aimed_repere = %GestionnaireColonnes.colonnes[0]
+			_on_gestionnaire_colonnes_deplacement_colonne(0)
 
 
 func _on_one_go_mouse_entered() -> void:
@@ -207,7 +232,11 @@ func _on_one_go_mouse_exited() -> void:
 
 
 func _on_one_go_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
+	if event is InputEventMouseButton:
+		if event.pressed:
+			%GestionnaireColonnes.index_player = 7
+			%Player.aimed_repere = %GestionnaireColonnes.colonnes[7]
+			_on_gestionnaire_colonnes_deplacement_colonne(7)
 
 
 func _on_back_mouse_entered() -> void:
@@ -235,14 +264,9 @@ func _on_difficulty_mouse_exited() -> void:
 func _on_difficulty_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed:
-			if easy:
-				easy = false
-			elif hard:
-				hard = false
-				easy = true
-			else:
-				hard = true
-			actualiser_difficulte()
+			%GestionnaireColonnes.index_player = 5
+			%Player.aimed_repere = %GestionnaireColonnes.colonnes[5]
+			_on_gestionnaire_colonnes_deplacement_colonne(5)
 
 func highlight_deplacement(selection: int):
 	if selection == 0:
@@ -267,7 +291,7 @@ func highlight_deplacement(selection: int):
 		else:
 			if config_handler.scores.get("1a") > 0:
 				%PrompterLevel.text += "
-[font_size=30]Highscore : %d" % config_handler.scores_facile.get("1a")
+[font_size=30]Highscore : %d" % config_handler.scores.get("1a")
 			else:
 				%PrompterLevel.text += "
 [font_size=30]no highscore"
@@ -422,25 +446,25 @@ func highlight_deplacement(selection: int):
 		%Back.text = base_formating + "back"
 		%Difficulty.text = base_formating + "difficulty"
 		
-		if easy :
+		if easy:
 			if config_handler.scores_facile.get("1b") > 0 or config_handler.scores.get("1b"):
 				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
 [font_size=16] [font_size/]"
-				if config_handler.score_one_go > 0:
+				if config_handler.scores_one_go[0] > 0:
 					%PrompterLevel.text += "
-[font_size=30]Highscore : %d" % config_handler.score_one_go
+[font_size=30]Highscore : %d" % config_handler.scores_one_go[0]
 				else:
 					%PrompterLevel.text += "
 [font_size=30]no highscore"
 			else:
 				%PrompterLevel.text = format_prompter + "[color=web_gray]LOCKED"
 		else:
-			if config_handler.score_one_go > 0:
+			if config_handler.scores.get("1b") > 0:
 				%PrompterLevel.text = format_prompter + titles[1] + "[font_size/]
 [font_size=16] [font_size/]"
-				if config_handler.score_one_go > 0:
+				if config_handler.score_one_go[1] > 0:
 					%PrompterLevel.text += "
-[font_size=30]Highscore : %d" % config_handler.score_one_go
+[font_size=30]Highscore : %d" % config_handler.score_one_go[1]
 				else:
 					%PrompterLevel.text += "
 [font_size=30]no highscore"
@@ -514,8 +538,13 @@ func _on_gestionnaire_colonnes_deplacement_colonne(i_colonne: int) -> void:
 		elif i_colonne == 3:
 			highlight_deplacement(1)
 
-func lancer_niveau():
-	pass
+func lancer_niveau(index: int):
+	if easy:
+		get_tree().change_scene_to_packed(levels_facile[index])
+	elif hard:
+		get_tree().change_scene_to_packed(levels_hard[index])
+	else:
+		get_tree().change_scene_to_packed(levels_normal[index])
 
 
 func lancer_run():
@@ -525,15 +554,15 @@ func _on_player_select() -> void:
 	if active:
 		match %GestionnaireColonnes.index_player:
 			0:
-				lancer_niveau()
+				lancer_niveau(0)
 			1:
-				lancer_niveau()
+				lancer_niveau(1)
 			2:
-				lancer_niveau()
+				lancer_niveau(2)
 			3:
-				lancer_niveau()
+				lancer_niveau(3)
 			4:
-				lancer_niveau()
+				lancer_niveau(4)
 			5:
 				if easy:
 					easy = false

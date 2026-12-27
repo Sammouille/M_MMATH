@@ -1,66 +1,66 @@
-[gd_scene format=4 uid="uid://poal5ct08ndq"]
+[gd_scene format=4 uid="uid://b4e1v2m86ytub"]
 
-[ext_resource type="Script" uid="uid://sypax0g1nx8l" path="res://Tunnel/code/TunnelGame.gd" id="1_hw6w5"]
-[ext_resource type="AudioStream" uid="uid://do3r8t4f65mcj" path="res://Tunnel/assets/musique/wireframe.ogg" id="2_hw6w5"]
-[ext_resource type="Script" uid="uid://5is5rlw7apl3" path="res://Tunnel/code/musique.gd" id="3_5hl1y"]
-[ext_resource type="AudioStream" uid="uid://bvssbblak8xc7" path="res://Tunnel/assets/sons/move.ogg" id="4_i838n"]
-[ext_resource type="AudioStream" uid="uid://eaa6cma6qwqn" path="res://Tunnel/assets/sons/jump.ogg" id="5_xf8id"]
-[ext_resource type="AudioStream" uid="uid://blpiq146u6fcc" path="res://Tunnel/assets/sons/bonus.ogg" id="6_waiic"]
-[ext_resource type="AudioStream" uid="uid://br4ti1ih3pyd5" path="res://Tunnel/assets/sons/boost.ogg" id="7_571iq"]
-[ext_resource type="AudioStream" uid="uid://r10qg7qawb3t" path="res://Tunnel/assets/sons/boost_loss2.ogg" id="8_2ubye"]
-[ext_resource type="AudioStream" uid="uid://c5puiirpxvywp" path="res://Tunnel/assets/sons/mort.ogg" id="9_rowlk"]
-[ext_resource type="AudioStream" uid="uid://dmxrbx3bhcmjt" path="res://Tunnel/assets/sons/grease.ogg" id="10_ivvv1"]
-[ext_resource type="AudioStream" uid="uid://cvtrg2hnu88g1" path="res://Tunnel/assets/sons/sol2.ogg" id="11_ms7vb"]
-[ext_resource type="Script" uid="uid://bmyoq7dki11r4" path="res://Tunnel/code/sam.gd" id="12_xgahj"]
-[ext_resource type="AudioStream" uid="uid://c6tjiovmvaifg" path="res://Tunnel/assets/sons/sam/2b/mmmath2b1.wav" id="13_1le15"]
-[ext_resource type="AudioStream" uid="uid://da4j0kaae2bet" path="res://Tunnel/assets/sons/sam/2b/mmmath2b2.wav" id="14_5hl1y"]
-[ext_resource type="AudioStream" uid="uid://cli13oq6qruc1" path="res://Tunnel/assets/sons/sam/2b/mmmath2b3.wav" id="15_i838n"]
-[ext_resource type="AudioStream" uid="uid://b2g00dm1be6yo" path="res://Tunnel/assets/sons/sam/2b/mmmath2b4.wav" id="16_xf8id"]
-[ext_resource type="Script" uid="uid://u8iyeoprv647" path="res://Tunnel/code/score.gd" id="17_3n71p"]
-[ext_resource type="AudioStream" uid="uid://dwgtrmaayl0m1" path="res://Tunnel/assets/sons/sam/2b/mmmath2b5.wav" id="17_waiic"]
-[ext_resource type="PackedScene" uid="uid://cqbbeinw2h6sf" path="res://Tunnel/scenes/figure.tscn" id="18_midjv"]
-[ext_resource type="FontFile" uid="uid://dwrrnrrlioue0" path="res://Tunnel/assets/fonts/Gravity.tres" id="19_hboke"]
-[ext_resource type="Shader" uid="uid://dgo1qb0pf4n5i" path="res://Tunnel/assets/shader/fond.gdshader" id="20_2ubye"]
-[ext_resource type="Script" uid="uid://ck74378nqetwe" path="res://Tunnel/scenes/bpm.gd" id="20_6a1j3"]
-[ext_resource type="Script" uid="uid://jsocw20hsc0k" path="res://Tunnel/code/ui_vies.gd" id="21_waiic"]
-[ext_resource type="Script" uid="uid://cnofg16uqoy2h" path="res://Tunnel/code/prompter.gd" id="21_xdlkw"]
-[ext_resource type="Texture2D" uid="uid://cnjdkr65niwlv" path="res://Tunnel/assets/ui/life.png" id="22_571iq"]
-[ext_resource type="Script" uid="uid://cl6y1m65ornce" path="res://Tunnel/code/tuto.gd" id="23_hw6w5"]
-[ext_resource type="Script" uid="uid://dle684xookt2r" path="res://Tunnel/code/Afterimage.gd" id="23_nhdow"]
-[ext_resource type="Shader" uid="uid://p67f410j1s0k" path="res://Tunnel/assets/shader/kaleidoscope.gdshader" id="23_rowlk"]
-[ext_resource type="Script" uid="uid://bvi567a755504" path="res://Tunnel/code/TunnelTrail.gd" id="24_koss4"]
-[ext_resource type="Script" uid="uid://cdu5uu5sciyn7" path="res://Tunnel/code/player.gd" id="25_mmp4g"]
-[ext_resource type="Script" uid="uid://d3kulgi61vx7c" path="res://Tunnel/code/mesh_shield.gd" id="26_1le15"]
-[ext_resource type="PackedScene" uid="uid://vjtqrhyn2bil" path="res://Tunnel/scenes/plane_mesh.tscn" id="26_i4idn"]
-[ext_resource type="Script" uid="uid://5mtn3ouxu6r6" path="res://Tunnel/code/mesh_grease.gd" id="27_ur2ig"]
-[ext_resource type="Script" uid="uid://cubsqpgebd86l" path="res://Tunnel/code/follow.gd" id="28_ae2fu"]
-[ext_resource type="AnimationLibrary" uid="uid://cbe0g2j0ibar4" path="res://Tunnel/anims/player_state.res" id="29_xunxc"]
-[ext_resource type="Script" uid="uid://c51pjr8wjf8vl" path="res://Tunnel/scenes/animation_player_terrain.gd" id="33_i838n"]
-[ext_resource type="Script" uid="uid://bonnrjd6xoc78" path="res://Tunnel/code/gestionnaire_colonnes.gd" id="35_a5ml3"]
-[ext_resource type="AnimationLibrary" uid="uid://dicrhldyu67m3" path="res://Tunnel/anims/robot_pikmin/12/topologies.res" id="35_i838n"]
-[ext_resource type="Script" uid="uid://banxlhhyaaumw" path="res://Tunnel/code/sequenceur.gd" id="36_a8f3r"]
-[ext_resource type="PackedScene" uid="uid://cogvf52esw1ku" path="res://Tunnel/scenes/ennemi_haut.tscn" id="36_gcrai"]
-[ext_resource type="PackedScene" uid="uid://8wat5l281imw" path="res://Tunnel/scenes/ile_plate.tscn" id="37_vlgsm"]
-[ext_resource type="PackedScene" uid="uid://cigpaeky366pq" path="res://Tunnel/scenes/ile_petite.tscn" id="38_7io4f"]
-[ext_resource type="PackedScene" uid="uid://dp802awe3ajie" path="res://Tunnel/scenes/ile8DOUBLE.tscn" id="38_fplte"]
-[ext_resource type="PackedScene" uid="uid://3jmp12d808vw" path="res://Tunnel/scenes/ile.tscn" id="39_gx8p3"]
-[ext_resource type="PackedScene" uid="uid://dhc26w7wg12v8" path="res://Tunnel/scenes/ile_plate_petite.tscn" id="40_e2cq8"]
-[ext_resource type="PackedScene" uid="uid://qcr3sob1vb1a" path="res://Tunnel/scenes/ennemi_base.tscn" id="41_2vod5"]
-[ext_resource type="PackedScene" uid="uid://db5b1u5b63h1p" path="res://Tunnel/scenes/ennemi_base_rapide.tscn" id="41_6dmrq"]
-[ext_resource type="PackedScene" uid="uid://c17lh7ye2sb5s" path="res://Tunnel/scenes/ennemi_haut_rapide.tscn" id="42_e2cq8"]
-[ext_resource type="Script" uid="uid://cnbadoaun8yky" path="res://Tunnel/code/sequenceur_anneau.gd" id="45_310pw"]
-[ext_resource type="PackedScene" uid="uid://x8j1vynwtcvk" path="res://Tunnel/scenes/anneau.tscn" id="46_hslt1"]
-[ext_resource type="PackedScene" uid="uid://q0io0vyqpwsa" path="res://Tunnel/scenes/anneau_bonus.tscn" id="47_qdvbw"]
-[ext_resource type="Script" uid="uid://biuucr54np1o4" path="res://Tunnel/code/generateur_décor.gd" id="48_0ncnf"]
-[ext_resource type="PackedScene" uid="uid://b820b2bjxjh38" path="res://Tunnel/scenes/anneau_safe.tscn" id="48_1le15"]
-[ext_resource type="PackedScene" uid="uid://ds8vbsxqjaaqb" path="res://Tunnel/scenes/anneau_bonus_haut.tscn" id="48_i838n"]
-[ext_resource type="PackedScene" uid="uid://cvtobefov1fcv" path="res://Tunnel/scenes/ile_decor.tscn" id="49_5xglp"]
-[ext_resource type="Theme" uid="uid://dsyvp45p2rnsf" path="res://Tunnel/assets/tres/theme_inal.tres" id="50_5e2mp"]
-[ext_resource type="PackedScene" uid="uid://drih274nqnw8s" path="res://Tunnel/scenes/anneau_safe_haut.tscn" id="50_xf8id"]
-[ext_resource type="Script" uid="uid://3qbn3th850yr" path="res://Tunnel/code/end_menu.gd" id="51_y34rn"]
+[ext_resource type="Script" uid="uid://sypax0g1nx8l" path="res://Tunnel/code/TunnelGame.gd" id="1_1imwe"]
+[ext_resource type="AudioStream" uid="uid://do3r8t4f65mcj" path="res://Tunnel/assets/musique/wireframe.ogg" id="2_43rnj"]
+[ext_resource type="Script" uid="uid://5is5rlw7apl3" path="res://Tunnel/code/musique.gd" id="3_ckard"]
+[ext_resource type="AudioStream" uid="uid://bvssbblak8xc7" path="res://Tunnel/assets/sons/move.ogg" id="4_t1qmr"]
+[ext_resource type="AudioStream" uid="uid://eaa6cma6qwqn" path="res://Tunnel/assets/sons/jump.ogg" id="5_2umcc"]
+[ext_resource type="AudioStream" uid="uid://blpiq146u6fcc" path="res://Tunnel/assets/sons/bonus.ogg" id="6_2vnh5"]
+[ext_resource type="AudioStream" uid="uid://br4ti1ih3pyd5" path="res://Tunnel/assets/sons/boost.ogg" id="7_l6fqr"]
+[ext_resource type="AudioStream" uid="uid://r10qg7qawb3t" path="res://Tunnel/assets/sons/boost_loss2.ogg" id="8_hx5x5"]
+[ext_resource type="AudioStream" uid="uid://c5puiirpxvywp" path="res://Tunnel/assets/sons/mort.ogg" id="9_vlwjr"]
+[ext_resource type="AudioStream" uid="uid://dmxrbx3bhcmjt" path="res://Tunnel/assets/sons/grease.ogg" id="10_sppyw"]
+[ext_resource type="AudioStream" uid="uid://cvtrg2hnu88g1" path="res://Tunnel/assets/sons/sol2.ogg" id="11_ha6wm"]
+[ext_resource type="Script" uid="uid://bmyoq7dki11r4" path="res://Tunnel/code/sam.gd" id="12_0djjb"]
+[ext_resource type="AudioStream" uid="uid://c6tjiovmvaifg" path="res://Tunnel/assets/sons/sam/2b/mmmath2b1.wav" id="13_br8yk"]
+[ext_resource type="AudioStream" uid="uid://da4j0kaae2bet" path="res://Tunnel/assets/sons/sam/2b/mmmath2b2.wav" id="14_am0wh"]
+[ext_resource type="AudioStream" uid="uid://cli13oq6qruc1" path="res://Tunnel/assets/sons/sam/2b/mmmath2b3.wav" id="15_kp6mw"]
+[ext_resource type="AudioStream" uid="uid://b2g00dm1be6yo" path="res://Tunnel/assets/sons/sam/2b/mmmath2b4.wav" id="16_ghxny"]
+[ext_resource type="AudioStream" uid="uid://dwgtrmaayl0m1" path="res://Tunnel/assets/sons/sam/2b/mmmath2b5.wav" id="17_psyq6"]
+[ext_resource type="Script" uid="uid://jsocw20hsc0k" path="res://Tunnel/code/ui_vies.gd" id="18_i5fsc"]
+[ext_resource type="Texture2D" uid="uid://cnjdkr65niwlv" path="res://Tunnel/assets/ui/life.png" id="19_xge73"]
+[ext_resource type="Shader" uid="uid://dgo1qb0pf4n5i" path="res://Tunnel/assets/shader/fond.gdshader" id="20_hfs33"]
+[ext_resource type="Script" uid="uid://cnofg16uqoy2h" path="res://Tunnel/code/prompter.gd" id="21_gvn7q"]
+[ext_resource type="FontFile" uid="uid://dwrrnrrlioue0" path="res://Tunnel/assets/fonts/Gravity.tres" id="22_437yg"]
+[ext_resource type="Shader" uid="uid://p67f410j1s0k" path="res://Tunnel/assets/shader/kaleidoscope.gdshader" id="23_8ibo0"]
+[ext_resource type="Script" uid="uid://u8iyeoprv647" path="res://Tunnel/code/score.gd" id="24_wkpvw"]
+[ext_resource type="PackedScene" uid="uid://cqbbeinw2h6sf" path="res://Tunnel/scenes/figure.tscn" id="25_ro311"]
+[ext_resource type="Script" uid="uid://ck74378nqetwe" path="res://Tunnel/code/bpm.gd" id="26_fnii3"]
+[ext_resource type="Script" uid="uid://cl6y1m65ornce" path="res://Tunnel/code/tuto.gd" id="27_muhax"]
+[ext_resource type="Theme" uid="uid://dsyvp45p2rnsf" path="res://Tunnel/assets/tres/theme_inal.tres" id="28_y5a80"]
+[ext_resource type="Script" uid="uid://3qbn3th850yr" path="res://Tunnel/code/end_menu.gd" id="29_tpgfq"]
+[ext_resource type="Script" uid="uid://dle684xookt2r" path="res://Tunnel/code/Afterimage.gd" id="30_3neh8"]
+[ext_resource type="Script" uid="uid://bvi567a755504" path="res://Tunnel/code/TunnelTrail.gd" id="31_he4jg"]
+[ext_resource type="Script" uid="uid://cdu5uu5sciyn7" path="res://Tunnel/code/player.gd" id="32_xe8fb"]
+[ext_resource type="Script" uid="uid://d3kulgi61vx7c" path="res://Tunnel/code/mesh_shield.gd" id="33_uditf"]
+[ext_resource type="PackedScene" uid="uid://vjtqrhyn2bil" path="res://Tunnel/scenes/plane_mesh.tscn" id="34_6d3qp"]
+[ext_resource type="Script" uid="uid://5mtn3ouxu6r6" path="res://Tunnel/code/mesh_grease.gd" id="35_5ekw7"]
+[ext_resource type="AnimationLibrary" uid="uid://cbe0g2j0ibar4" path="res://Tunnel/anims/player_state.res" id="36_enh44"]
+[ext_resource type="Script" uid="uid://cubsqpgebd86l" path="res://Tunnel/code/follow.gd" id="37_8ns0g"]
+[ext_resource type="AnimationLibrary" uid="uid://dicrhldyu67m3" path="res://Tunnel/anims/robot_pikmin/12/topologies.res" id="38_dv8p8"]
+[ext_resource type="Script" uid="uid://c51pjr8wjf8vl" path="res://Tunnel/code/animation_player_terrain.gd" id="39_i4uik"]
+[ext_resource type="Script" uid="uid://bonnrjd6xoc78" path="res://Tunnel/code/gestionnaire_colonnes.gd" id="40_a1p8n"]
+[ext_resource type="Script" uid="uid://banxlhhyaaumw" path="res://Tunnel/code/sequenceur.gd" id="41_xfve0"]
+[ext_resource type="PackedScene" uid="uid://8wat5l281imw" path="res://Tunnel/scenes/ile_plate.tscn" id="42_obdue"]
+[ext_resource type="PackedScene" uid="uid://cigpaeky366pq" path="res://Tunnel/scenes/ile_petite.tscn" id="43_2gosb"]
+[ext_resource type="PackedScene" uid="uid://dp802awe3ajie" path="res://Tunnel/scenes/ile8DOUBLE.tscn" id="44_isqus"]
+[ext_resource type="PackedScene" uid="uid://cogvf52esw1ku" path="res://Tunnel/scenes/ennemi_haut.tscn" id="45_0tigk"]
+[ext_resource type="PackedScene" uid="uid://3jmp12d808vw" path="res://Tunnel/scenes/ile.tscn" id="46_pkok4"]
+[ext_resource type="PackedScene" uid="uid://dhc26w7wg12v8" path="res://Tunnel/scenes/ile_plate_petite.tscn" id="47_iti15"]
+[ext_resource type="PackedScene" uid="uid://qcr3sob1vb1a" path="res://Tunnel/scenes/ennemi_base.tscn" id="48_q7dpf"]
+[ext_resource type="PackedScene" uid="uid://db5b1u5b63h1p" path="res://Tunnel/scenes/ennemi_base_rapide.tscn" id="49_8dasw"]
+[ext_resource type="PackedScene" uid="uid://c17lh7ye2sb5s" path="res://Tunnel/scenes/ennemi_haut_rapide.tscn" id="50_tmsxk"]
+[ext_resource type="Script" uid="uid://cnbadoaun8yky" path="res://Tunnel/code/sequenceur_anneau.gd" id="51_36taq"]
+[ext_resource type="PackedScene" uid="uid://x8j1vynwtcvk" path="res://Tunnel/scenes/anneau.tscn" id="52_bb4k4"]
+[ext_resource type="PackedScene" uid="uid://q0io0vyqpwsa" path="res://Tunnel/scenes/anneau_bonus.tscn" id="53_25t5q"]
+[ext_resource type="PackedScene" uid="uid://ds8vbsxqjaaqb" path="res://Tunnel/scenes/anneau_bonus_haut.tscn" id="54_pxmu1"]
+[ext_resource type="PackedScene" uid="uid://b820b2bjxjh38" path="res://Tunnel/scenes/anneau_safe.tscn" id="55_ukwam"]
+[ext_resource type="PackedScene" uid="uid://drih274nqnw8s" path="res://Tunnel/scenes/anneau_safe_haut.tscn" id="56_heiv8"]
+[ext_resource type="Script" uid="uid://biuucr54np1o4" path="res://Tunnel/code/generateur_décor.gd" id="57_uubk4"]
+[ext_resource type="PackedScene" uid="uid://cvtobefov1fcv" path="res://Tunnel/scenes/ile_decor.tscn" id="58_b3c2n"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ivvv1"]
-shader = ExtResource("20_2ubye")
+shader = ExtResource("20_hfs33")
 shader_parameter/color_speed = 0.3
 shader_parameter/brightness = 0.003
 shader_parameter/complexity = 4.0
@@ -316,7 +316,7 @@ _data = {
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kh3qw"]
-shader = ExtResource("23_rowlk")
+shader = ExtResource("23_8ibo0")
 shader_parameter/segments = 4.0
 shader_parameter/segmentReflect = true
 shader_parameter/polarOffset = Vector2(-4, 0)
@@ -327,6 +327,91 @@ shader_parameter/sourceAngle = 0.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kmatr"]
 viewport_path = NodePath("JeuAvecKaleo")
+
+[sub_resource type="Animation" id="Animation_eky6i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Annouce:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-44, 49)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Annouce:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["[center][outline_color=black][color=deep_pink][outline_size=5][font_size=16]+1 try"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Annouce:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ydae1"]
+resource_name = "one_more"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Annouce:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 2.9333334, 3),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-44, 49), Vector2(63, 49), Vector2(63, 49), Vector2(-44, 49)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Annouce:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["[center][outline_color=black][color=deep_pink][outline_size=5][font_size=16]+1 try", "[center][outline_color=black][color=deep_pink][outline_size=5][font_size=16][wave amp=50.0 freq=4.0 connected=1]+1 try"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Annouce:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2.0333333, 2.8666666),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rowlk"]
+_data = {
+&"RESET": SubResource("Animation_eky6i"),
+&"one_more": SubResource("Animation_ydae1")
+}
 
 [sub_resource type="Gradient" id="Gradient_uilal"]
 offsets = PackedFloat32Array(0, 0.16949153, 0.3457627, 0.62711865, 0.8, 1)
@@ -3147,7 +3232,7 @@ colors = PackedColorArray(0.94509804, 0.4509804, 0, 0.39215687, 0.28235295, 0.62
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_rartr"]
 
 [node name="Node3D" type="Node3D" unique_id=1916558742 node_paths=PackedStringArray("sequenceurs_anneau", "anim_terrain")]
-script = ExtResource("1_hw6w5")
+script = ExtResource("1_1imwe")
 checkpoints = Array[int]([0, 69, 108, 159, 242, 301])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauBonus"), NodePath("Jeu/SequenceurAnneauSafe")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
@@ -3157,10 +3242,10 @@ index_level = "2a"
 
 [node name="Musique" type="AudioStreamPlayer" parent="Son" unique_id=349189595 groups=["musique"]]
 unique_name_in_owner = true
-stream = ExtResource("2_hw6w5")
+stream = ExtResource("2_43rnj")
 volume_db = -5.0
 bus = &"musique"
-script = ExtResource("3_5hl1y")
+script = ExtResource("3_ckard")
 bpm = 146.0
 
 [node name="MusiqueEDITOR" type="AudioStreamPlayer" parent="Son" unique_id=1146033820]
@@ -3170,49 +3255,49 @@ bus = &"musique"
 
 [node name="Deplacement" type="AudioStreamPlayer" parent="Son" unique_id=1453653028]
 unique_name_in_owner = true
-stream = ExtResource("4_i838n")
+stream = ExtResource("4_t1qmr")
 volume_db = -10.0
 max_polyphony = 3
 bus = &"sfx"
 
 [node name="Saut" type="AudioStreamPlayer" parent="Son" unique_id=883554571]
 unique_name_in_owner = true
-stream = ExtResource("5_xf8id")
+stream = ExtResource("5_2umcc")
 volume_db = -8.0
 bus = &"sfx"
 
 [node name="Bonus" type="AudioStreamPlayer" parent="Son" unique_id=1498625953]
 unique_name_in_owner = true
-stream = ExtResource("6_waiic")
+stream = ExtResource("6_2vnh5")
 volume_db = -8.0
 bus = &"sfx"
 
 [node name="Boost" type="AudioStreamPlayer" parent="Son" unique_id=900646860]
 unique_name_in_owner = true
-stream = ExtResource("7_571iq")
+stream = ExtResource("7_l6fqr")
 volume_db = -8.0
 bus = &"sfx"
 
 [node name="BoostLoss" type="AudioStreamPlayer" parent="Son" unique_id=60997317]
 unique_name_in_owner = true
-stream = ExtResource("8_2ubye")
+stream = ExtResource("8_hx5x5")
 bus = &"sfx"
 
 [node name="Mort" type="AudioStreamPlayer" parent="Son" unique_id=1049314275]
 unique_name_in_owner = true
-stream = ExtResource("9_rowlk")
+stream = ExtResource("9_vlwjr")
 volume_db = -6.0
 bus = &"sfx"
 
 [node name="SonGrease" type="AudioStreamPlayer" parent="Son" unique_id=1522820747]
 unique_name_in_owner = true
-stream = ExtResource("10_ivvv1")
+stream = ExtResource("10_sppyw")
 volume_db = -7.0
 bus = &"sfx"
 
 [node name="Sol" type="AudioStreamPlayer" parent="Son" unique_id=961934407]
 unique_name_in_owner = true
-stream = ExtResource("11_ms7vb")
+stream = ExtResource("11_ha6wm")
 volume_db = -14.0
 bus = &"sfx"
 
@@ -3220,8 +3305,8 @@ bus = &"sfx"
 unique_name_in_owner = true
 volume_db = -4.4
 bus = &"voices"
-script = ExtResource("12_xgahj")
-pistes = Array[AudioStream]([ExtResource("13_1le15"), ExtResource("14_5hl1y"), ExtResource("15_i838n"), ExtResource("16_xf8id"), ExtResource("17_waiic")])
+script = ExtResource("12_0djjb")
+pistes = Array[AudioStream]([ExtResource("13_br8yk"), ExtResource("14_am0wh"), ExtResource("15_kp6mw"), ExtResource("16_ghxny"), ExtResource("17_psyq6")])
 
 [node name="Vies" type="Control" parent="Son" unique_id=2110618690]
 unique_name_in_owner = true
@@ -3232,7 +3317,7 @@ anchor_right = 1.0
 offset_left = -748.0
 offset_bottom = 106.0
 grow_horizontal = 0
-script = ExtResource("21_waiic")
+script = ExtResource("18_i5fsc")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Son/Vies" unique_id=2021768037]
 layout_mode = 1
@@ -3251,7 +3336,7 @@ visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 8
-texture = ExtResource("22_571iq")
+texture = ExtResource("19_xge73")
 expand_mode = 1
 stretch_mode = 4
 
@@ -3313,7 +3398,7 @@ offset_bottom = -353.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("21_xdlkw")
+script = ExtResource("21_gvn7q")
 label = NodePath("RichTextLabel")
 lines = Array[String](["REMEMBER WHAT YOU'RE HERE FOR : YOUR WILL TO GIVE IT ALL TO SPREAD TO WORD.", "YOU SEE NOW THE REPEATING CYCLE THAT SPOILED HUMANITY FOR TOO LONG, GOING WITH THE URGE TO TURN IT INTO AN ASCENDING SPIRAL", "DEMAND THE IMPOSSIBLE, STAND UP AGAINST SELFPROCLAIMED DEMIURGE AT ALL COST", "DO YOUR BEST TO SHOW OTHERS WHAT YOU'VE WITNESSED : COLD STEEL GNAWING ON ALL MANKIND", "SHOUT ABOUT THIS HIDEOUS MACHINERY, FUELED BY SILENCE AND CONTENTMENT"])
 formating = "[center][font_size=30][rainbow freq=5.0 sat=0.5 val=0.9 speed=0.3][outline_color=black][outline_size=25]"
@@ -3329,7 +3414,7 @@ offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_separation = 30
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][font_size=35][rainbow freq=5.0 sat=0.5 val=0.9 speed=0.3][outline_color=black][outline_size=25]I FLY WITH NO DIRECTION, SEEKING THE ENDLESS HORIZON"
 scroll_active = false
@@ -3406,12 +3491,23 @@ anchor_bottom = 1.0
 offset_right = 124.0
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("17_3n71p")
-scene_figure = ExtResource("18_midjv")
+script = ExtResource("24_wkpvw")
+scene_figure = ExtResource("25_ro311")
 timer_grease = NodePath("TimerGrease")
 freq_glide = 0.55
 end_beat = 447
 label = NodePath("Score")
+
+[node name="Annouce" type="RichTextLabel" parent="Score" unique_id=1545888598]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -44.0
+offset_top = 49.0
+offset_right = 170.99994
+offset_bottom = 89.0
+bbcode_enabled = true
+text = "[center][outline_color=black][color=deep_pink][outline_size=5][font_size=16]+1 try"
+vertical_alignment = 1
 
 [node name="Mod" type="RichTextLabel" parent="Score" unique_id=325218926]
 unique_name_in_owner = true
@@ -3426,7 +3522,7 @@ offset_bottom = -440.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_separation = 20
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 scroll_active = false
 vertical_alignment = 1
@@ -3442,7 +3538,7 @@ offset_bottom = -538.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_separation = 20
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][outline_color=black][outline_size=10][font_size=20]Score
 00000"
@@ -3461,6 +3557,10 @@ grow_horizontal = 2
 [node name="TimerGrease" type="Timer" parent="Score" unique_id=1467527710]
 wait_time = 2.4
 
+[node name="AnimationPlayerVie" type="AnimationPlayer" parent="Score" unique_id=1709255277]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_rowlk")
+
 [node name="BeatCount" type="Control" parent="." unique_id=2125533032 node_paths=PackedStringArray("label", "label_line")]
 unique_name_in_owner = true
 layout_mode = 3
@@ -3472,7 +3572,7 @@ offset_left = -213.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("20_6a1j3")
+script = ExtResource("26_fnii3")
 label = NodePath("RichTextLabel")
 label_line = NodePath("RichTextLabel2")
 
@@ -3487,7 +3587,7 @@ offset_bottom = -390.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_separation = 8
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][outline_color=black][outline_size=10]Beat
 0
@@ -3505,7 +3605,7 @@ offset_bottom = -132.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_separation = 8
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][outline_color=black][outline_size=10]Line
 0
@@ -3520,7 +3620,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("23_hw6w5")
+script = ExtResource("27_muhax")
 
 [node name="DepG" type="Control" parent="InputTel" unique_id=1073943059]
 top_level = true
@@ -3544,7 +3644,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][font_size=25][outline_color=black][outline_size=15]Press D or left stick or left trigger to move left
 "
@@ -3576,7 +3676,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][font_size=25][outline_color=black][outline_size=15]Press D or left stick or right trigger to move right
 "
@@ -3609,7 +3709,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][font_size=25][outline_color=black][outline_size=15]Hold to glide"
 scroll_active = false
@@ -3629,7 +3729,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][font_size=25][outline_color=black][outline_size=15]press space or A to jump
 "
@@ -3652,7 +3752,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][font_size=25][outline_color=black][outline_size=15]Fly through rings to get bonus score"
 scroll_active = false
@@ -3674,7 +3774,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center][font_size=25][outline_color=black][outline_size=15]Flying through multiple rings grant a shield"
 scroll_active = false
@@ -3696,8 +3796,8 @@ offset_right = 325.0
 offset_bottom = 135.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("50_5e2mp")
-script = ExtResource("51_y34rn")
+theme = ExtResource("28_y5a80")
+script = ExtResource("29_tpgfq")
 index_level = "2a"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=593284491]
@@ -3727,9 +3827,9 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("50_5e2mp")
+theme = ExtResource("28_y5a80")
 theme_override_constants/line_separation = 20
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 text = "[center]Game over !
 Score : 00000"
@@ -3740,9 +3840,9 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("50_5e2mp")
+theme = ExtResource("28_y5a80")
 theme_override_constants/line_separation = 20
-theme_override_fonts/normal_font = ExtResource("19_hboke")
+theme_override_fonts/normal_font = ExtResource("22_437yg")
 bbcode_enabled = true
 vertical_alignment = 1
 
@@ -3757,8 +3857,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("50_5e2mp")
-theme_override_fonts/font = ExtResource("19_hboke")
+theme = ExtResource("28_y5a80")
+theme_override_fonts/font = ExtResource("22_437yg")
 disabled = true
 text = "next level"
 
@@ -3767,8 +3867,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("50_5e2mp")
-theme_override_fonts/font = ExtResource("19_hboke")
+theme = ExtResource("28_y5a80")
+theme_override_fonts/font = ExtResource("22_437yg")
 text = "continue"
 
 [node name="Quit" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=456465385]
@@ -3776,8 +3876,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("50_5e2mp")
-theme_override_fonts/font = ExtResource("19_hboke")
+theme = ExtResource("28_y5a80")
+theme_override_fonts/font = ExtResource("22_437yg")
 text = "Quit"
 
 [node name="Jeu" type="SubViewport" parent="." unique_id=2005371214]
@@ -3787,7 +3887,7 @@ size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="AfterImage" type="Node3D" parent="Jeu" unique_id=1683556760 node_paths=PackedStringArray("meshes")]
-script = ExtResource("23_nhdow")
+script = ExtResource("30_3neh8")
 frames_between_ghosts = 6
 ghost_lifetime = 0.0
 gradient = SubResource("Gradient_uilal")
@@ -3812,7 +3912,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
 [node name="trail_l" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=931856344 node_paths=PackedStringArray("cible")]
 material_override = SubResource("StandardMaterial3D_4nqf8")
 skeleton = NodePath("../../..")
-script = ExtResource("24_koss4")
+script = ExtResource("31_he4jg")
 cible = NodePath("../../Player/plane_mesh/marker_trail_l")
 resolution_cylindre = 4
 trail_width_start = 0.01
@@ -3823,7 +3923,7 @@ trail_precision = 0.5
 [node name="trail_r" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=1687691351 node_paths=PackedStringArray("cible")]
 material_override = SubResource("StandardMaterial3D_4nqf8")
 skeleton = NodePath("../../..")
-script = ExtResource("24_koss4")
+script = ExtResource("31_he4jg")
 cible = NodePath("../../Player/plane_mesh/marker_trail_r")
 resolution_cylindre = 4
 trail_width_start = 0.01
@@ -3834,7 +3934,7 @@ trail_precision = 0.5
 [node name="trail_boost" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=1148851857 node_paths=PackedStringArray("cible")]
 material_override = SubResource("StandardMaterial3D_oswye")
 skeleton = NodePath("../../..")
-script = ExtResource("24_koss4")
+script = ExtResource("31_he4jg")
 cible = NodePath("../../Player/plane_mesh/marker_boost")
 resolution_cylindre = 4
 trail_width_start = 0.05
@@ -3845,7 +3945,7 @@ trail_precision = 0.5
 [node name="trail_boost_l" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=903308078 node_paths=PackedStringArray("cible")]
 material_override = SubResource("StandardMaterial3D_fv56i")
 skeleton = NodePath("../../..")
-script = ExtResource("24_koss4")
+script = ExtResource("31_he4jg")
 cible = NodePath("../../Player/plane_mesh/marker_boost_l")
 resolution_cylindre = 4
 trail_width_start = 0.01
@@ -3856,7 +3956,7 @@ trail_precision = 0.5
 [node name="trail_boost_r" type="MeshInstance3D" parent="Jeu/boite_trails" unique_id=1163611614 node_paths=PackedStringArray("cible")]
 material_override = SubResource("StandardMaterial3D_rpoyg")
 skeleton = NodePath("../../..")
-script = ExtResource("24_koss4")
+script = ExtResource("31_he4jg")
 cible = NodePath("../../Player/plane_mesh/marker_boost_r")
 resolution_cylindre = 4
 trail_width_start = 0.01
@@ -3869,7 +3969,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
 collision_layer = 3
 collision_mask = 3
-script = ExtResource("25_mmp4g")
+script = ExtResource("32_xe8fb")
 vitesse_lat_base = 12.0
 max_vitesse_lat = 48.4
 gravite = 2.6
@@ -3883,9 +3983,9 @@ after_image = NodePath("../AfterImage")
 unique_name_in_owner = true
 transform = Transform3D(7.54979e-08, 1, 0, -1, 7.54979e-08, 0, 0, 0, 1, 0, 0.069271564, -0.0319452)
 mesh = SubResource("SphereMesh_t1mb2")
-script = ExtResource("26_1le15")
+script = ExtResource("33_uditf")
 
-[node name="plane_mesh" parent="Jeu/Player" unique_id=1691899356 instance=ExtResource("26_i4idn")]
+[node name="plane_mesh" parent="Jeu/Player" unique_id=1691899356 instance=ExtResource("34_6d3qp")]
 unique_name_in_owner = true
 transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.014875174, 0)
 
@@ -3904,16 +4004,16 @@ transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, -2.9928927, -
 [node name="marker_boost_r" type="Marker3D" parent="Jeu/Player/plane_mesh" unique_id=888190380]
 transform = Transform3D(27.168007, 0, 0, 0, 14.710211, 0, 0, 0, 5, 3.030079, -0.14806843, 1.2361379)
 
-[node name="plane_mesh2" parent="Jeu/Player" unique_id=1229543547 instance=ExtResource("26_i4idn")]
+[node name="plane_mesh2" parent="Jeu/Player" unique_id=1229543547 instance=ExtResource("34_6d3qp")]
 transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.017863512, 0)
 
-[node name="plane_mesh3" parent="Jeu/Player" unique_id=1483581810 instance=ExtResource("26_i4idn")]
+[node name="plane_mesh3" parent="Jeu/Player" unique_id=1483581810 instance=ExtResource("34_6d3qp")]
 transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0, -0.01187253, 0)
 
-[node name="plane_mesh4" parent="Jeu/Player" unique_id=474001434 instance=ExtResource("26_i4idn")]
+[node name="plane_mesh4" parent="Jeu/Player" unique_id=474001434 instance=ExtResource("34_6d3qp")]
 transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, 0.0033038259, -0.014875174, 0)
 
-[node name="plane_mesh5" parent="Jeu/Player" unique_id=108730496 instance=ExtResource("26_i4idn")]
+[node name="plane_mesh5" parent="Jeu/Player" unique_id=108730496 instance=ExtResource("34_6d3qp")]
 transform = Transform3D(0.086, 0, 0, 0, 0.10999999, 0, 0, 0, 0.2, -0.0033069253, -0.014875174, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Jeu/Player" unique_id=8308425]
@@ -3930,7 +4030,7 @@ shape = SubResource("CapsuleShape3D_hw6w5")
 [node name="MeshGrease" type="MeshInstance3D" parent="Jeu/Player" unique_id=903078955]
 transform = Transform3D(0.15, 0, 0, 0, 0.191, 0, 0, 0, 0.4, 0, 0, -0.00348261)
 mesh = SubResource("ArrayMesh_81cow")
-script = ExtResource("27_ur2ig")
+script = ExtResource("35_5ekw7")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Jeu/Player" unique_id=350355078]
 unique_name_in_owner = true
@@ -3940,11 +4040,11 @@ libraries/ = SubResource("AnimationLibrary_5hl1y")
 unique_name_in_owner = true
 root_node = NodePath("../MeshGrease")
 libraries/ = SubResource("AnimationLibrary_2ubye")
-libraries/player_state = ExtResource("29_xunxc")
+libraries/player_state = ExtResource("36_enh44")
 
 [node name="FollowCam" type="Node3D" parent="Jeu" unique_id=2058510983 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
-script = ExtResource("28_ae2fu")
+script = ExtResource("37_8ns0g")
 player = NodePath("../Player")
 
 [node name="Camera3D" type="Camera3D" parent="Jeu/FollowCam" unique_id=294541281]
@@ -3956,8 +4056,8 @@ near = 0.3
 [node name="AnimationPlayerTerrain" type="AnimationPlayer" parent="Jeu" unique_id=1692614164]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_xf8id")
-libraries/topologies = ExtResource("35_i838n")
-script = ExtResource("33_i838n")
+libraries/topologies = ExtResource("38_dv8p8")
+script = ExtResource("39_i4uik")
 transitions = {
 57: "rond_to_triangle",
 118: "triangle_to_hexa",
@@ -3970,7 +4070,7 @@ checkpoints_figures = Array[String](["RESET", "triangle", "triangle", "hexa", "r
 [node name="GestionnaireColonnes" type="Node3D" parent="Jeu" unique_id=640287839 node_paths=PackedStringArray("colonnes") groups=["GestionnaireCol"]]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3500293, 0)
-script = ExtResource("35_a5ml3")
+script = ExtResource("40_a1p8n")
 colonnes = [NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Matrice0/Repere0"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Matrice1/Repere1"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Matrice2/Repere2"), NodePath("Matrice6/Matrice5/Matrice4/Matrice3/Repere3"), NodePath("Matrice6/Matrice5/Matrice4/Repere4"), NodePath("Matrice6/Matrice5/Repere5"), NodePath("Matrice6/Repere6"), NodePath("Matrice6/Matrice7/Repere7"), NodePath("Matrice6/Matrice7/Matrice8/Repere8"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Repere9"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Repere10"), NodePath("Matrice6/Matrice7/Matrice8/Matrice9/Matrice10/Matrice11/Repere11")]
 liste_vitesses = Array[float]([4.4, 5.7, 6.6, 7.7, 8.6, 9.5])
 
@@ -4158,9 +4258,9 @@ transform = Transform3D(1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -4.37113
 mesh = SubResource("QuadMesh_571iq")
 
 [node name="SequenceurSpiraleDroite" type="Node" parent="Jeu" unique_id=728103349]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("38_7io4f")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("43_2gosb")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1, 4, 7, 10),
 2: PackedInt64Array(8, 5, 2, 11),
@@ -4169,9 +4269,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([16])
 
 [node name="SequenceurSpiraleGauche" type="Node" parent="Jeu" unique_id=900084975]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("38_7io4f")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("43_2gosb")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(8, 5, 2, 11),
 2: PackedInt64Array(1, 4, 7, 10),
@@ -4180,9 +4280,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([8, 24])
 
 [node name="SequenceurSpiraleGaucheRemplie" type="Node" parent="Jeu" unique_id=18551797]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("38_7io4f")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("43_2gosb")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(8, 5, 2, 11),
 1: PackedInt64Array(8, 5, 2, 11),
@@ -4194,9 +4294,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([1])
 
 [node name="SequenceurSpirapideD" type="Node" parent="Jeu" unique_id=606878977]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("38_7io4f")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("43_2gosb")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(0, 6, 3, 9),
 1: PackedInt64Array(1, 4, 7, 10),
@@ -4205,9 +4305,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([40, 43])
 
 [node name="SequenceurSpirapideG" type="Node" parent="Jeu" unique_id=795226115]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("38_7io4f")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("43_2gosb")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(0, 3, 6, 9),
 1: PackedInt64Array(8, 2, 5, 11),
@@ -4216,9 +4316,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([31, 34])
 
 [node name="SequenceurSpiraccentuation" type="Node" parent="Jeu" unique_id=13551076]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("38_7io4f")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("43_2gosb")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(0, 3, 6, 9),
 1: PackedInt64Array(0, 3, 6, 9),
@@ -4227,9 +4327,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([13, 21, 29, 37, 46])
 
 [node name="SequenceurIlesTriangle" type="Node" parent="Jeu" unique_id=610188337]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("38_fplte")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("44_isqus")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(67, 11),
 4: PackedInt64Array(63, 7),
@@ -4238,9 +4338,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([58, 70, 256, 268, 280])
 
 [node name="SequenceurIlesTriangle2" type="Node" parent="Jeu" unique_id=371698070]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("39_gx8p3")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("46_pkok4")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(22, 0),
 1: PackedInt64Array(26, 4),
@@ -4249,9 +4349,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([82, 86, 90, 94, 290, 294, 298])
 
 [node name="SequenceurIlesTriangle3" type="Node" parent="Jeu" unique_id=56935380]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("40_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("47_iti15")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(67, 11),
 2: PackedInt64Array(63, 7),
@@ -4260,9 +4360,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([100, 106, 112, 118])
 
 [node name="SequenceurIlesSolo11" type="Node" parent="Jeu" unique_id=298582936]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("40_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("47_iti15")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(0, 11),
 1: PackedInt64Array(0, 11, 5, 6),
@@ -4301,9 +4401,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([128])
 
 [node name="SequenceurIlesSolo12" type="Node" parent="Jeu" unique_id=276842702]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("38_7io4f")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("43_2gosb")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(0, 11),
 1: PackedInt64Array(0, 11, 5, 6),
@@ -4383,9 +4483,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([160])
 
 [node name="SequenceurIlesRandoms" type="Node" parent="Jeu" unique_id=432728501]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("38_7io4f")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("43_2gosb")
 array_sequences = Array[Dictionary]([{
 0: 25,
 1: 0,
@@ -4398,9 +4498,9 @@ starting_beats = Array[int]([220, 248])
 ending_beats = Array[int]([224])
 
 [node name="SequenceurIlesTriangle3Double" type="Node" parent="Jeu" unique_id=1037687740]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("38_fplte")
-scene_haut = ExtResource("40_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("44_isqus")
+scene_haut = ExtResource("47_iti15")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1067, 1011),
 3: PackedInt64Array(1063, 1007),
@@ -4409,9 +4509,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([310, 319, 328, 337])
 
 [node name="SequenceurIlesBandeCarre1" type="Node" parent="Jeu" unique_id=945818083]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("40_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("47_iti15")
 array_sequences = Array[Dictionary]([{
 0: 20,
 1: 20,
@@ -4450,9 +4550,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([353])
 
 [node name="SequenceurIlesBandeCarre2" type="Node" parent="Jeu" unique_id=1055814335]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("40_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("47_iti15")
 array_sequences = Array[Dictionary]([{
 0: 20,
 1: 20,
@@ -4525,9 +4625,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([384])
 
 [node name="SequenceurIlesBandeCarre31" type="Node" parent="Jeu" unique_id=2029946804]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("38_fplte")
-scene_haut = ExtResource("40_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("44_isqus")
+scene_haut = ExtResource("47_iti15")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(3, 9),
 1: PackedInt64Array(3, 9),
@@ -4558,9 +4658,9 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([417])
 
 [node name="SequenceurIlesBandeCarre32" type="Node" parent="Jeu" unique_id=439439340]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("37_vlgsm")
-scene_haut = ExtResource("40_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("42_obdue")
+scene_haut = ExtResource("47_iti15")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(4, 2, 8, 10),
 1: PackedInt64Array(4, 2, 8, 10),
@@ -4591,8 +4691,8 @@ array_sequences = Array[Dictionary]([{
 starting_beats = Array[int]([417])
 
 [node name="SequenceurEnnemiMur" type="Node" parent="Jeu" unique_id=895210650 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_2vod5")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("48_q7dpf")
 array_sequences = Array[Dictionary]([{
 0: 444
 }])
@@ -4601,9 +4701,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([51, 54, 55, 56, 57, 70, 74, 78])
 
 [node name="SequenceurEnnemiMurRapide" type="Node" parent="Jeu" unique_id=149776225 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: 444
 }])
@@ -4612,9 +4712,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([166, 178, 184, 190, 263, 266, 267, 270, 271, 277, 281, 285, 289, 353])
 
 [node name="SequenceurEnnemiMurHautRapide" type="Node" parent="Jeu" unique_id=1080508543 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: 644
 }])
@@ -4623,9 +4723,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([278, 282, 286, 290])
 
 [node name="SequenceurEnnemiMurHautRapideCarre" type="Node" parent="Jeu" unique_id=1313384366 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1205, 1206, 1208, 1209, 1211, 1200, 1202, 1203)
 }])
@@ -4634,9 +4734,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiHautSpiraleCarre" type="Node" parent="Jeu" unique_id=526649318 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1200, 1204, 1208),
 2: PackedInt64Array(1210, 1203, 1207),
@@ -4647,9 +4747,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([442])
 
 [node name="SequenceurEnnemiHaut3SpiraleCarre2" type="Node" parent="Jeu" unique_id=263692164 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1200, 1204, 1208),
 2: PackedInt64Array(1202, 1205, 1209),
@@ -4660,9 +4760,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([420, 426, 432])
 
 [node name="SequenceurEnnemiHaut2SpiraleCarre3" type="Node" parent="Jeu" unique_id=1468466107 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1200, 1206),
 2: PackedInt64Array(1202, 1208),
@@ -4674,9 +4774,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([364, 372, 380, 388, 396])
 
 [node name="SequenceurEnnemiTriangle" type="Node" parent="Jeu" unique_id=1990698442 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_2vod5")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("48_q7dpf")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(205, 206, 201, 202, 210, 209),
 3: PackedInt64Array(204, 211, 208)
@@ -4686,9 +4786,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([82, 88, 94, 290, 296])
 
 [node name="SequenceurEnnemiCarreAngle10" type="Node" parent="Jeu" unique_id=1650232439 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1010, 1011),
 1: PackedInt64Array(1009, 1000),
@@ -4699,9 +4799,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([364, 373, 379])
 
 [node name="SequenceurEnnemiCarreAngle7" type="Node" parent="Jeu" unique_id=1896534326 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1007, 1008),
 1: PackedInt64Array(1006, 1009),
@@ -4712,9 +4812,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([361, 377])
 
 [node name="SequenceurEnnemiCarreAngle4" type="Node" parent="Jeu" unique_id=554123210 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1004, 1005),
 1: PackedInt64Array(1003, 1006),
@@ -4725,9 +4825,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([366, 373, 378])
 
 [node name="SequenceurEnnemiCarreAngle1" type="Node" parent="Jeu" unique_id=1137811243 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1001, 1002),
 1: PackedInt64Array(1000, 1003),
@@ -4738,9 +4838,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([381])
 
 [node name="SequenceurEnnemiCarreFin1" type="Node" parent="Jeu" unique_id=2040472559 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1023, 1029)
 }])
@@ -4749,9 +4849,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([427, 433, 442])
 
 [node name="SequenceurEnnemiCarreFin2" type="Node" parent="Jeu" unique_id=235456004 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("36_gcrai")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("45_0tigk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1020, 1026)
 }])
@@ -4760,9 +4860,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([438])
 
 [node name="SequenceurEnnemiCarreAngleH10" type="Node" parent="Jeu" unique_id=1306612732 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1211),
 1: PackedInt64Array(1209, 1200),
@@ -4773,9 +4873,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([412])
 
 [node name="SequenceurEnnemiCarreAngleH7" type="Node" parent="Jeu" unique_id=1838267866 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1207),
 1: PackedInt64Array(1206, 1209),
@@ -4786,9 +4886,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([416])
 
 [node name="SequenceurEnnemiCarreAngleH4" type="Node" parent="Jeu" unique_id=1309325554 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1204),
 1: PackedInt64Array(1203, 1206),
@@ -4799,9 +4899,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([408])
 
 [node name="SequenceurEnnemiCarreAngleH1" type="Node" parent="Jeu" unique_id=1848156040 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1201),
 1: PackedInt64Array(1200, 1203),
@@ -4812,9 +4912,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([404])
 
 [node name="SequenceurEnnemiSpiraleHaut" type="Node" parent="Jeu" unique_id=170319923 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(200, 204, 208),
 1: PackedInt64Array(201, 205, 209),
@@ -4825,9 +4925,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([106, 112, 109, 103, 115, 103])
 
 [node name="SequenceurEnnemiSpiraleHautHexa" type="Node" parent="Jeu" unique_id=1097493087 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(200, 204, 208),
 1: PackedInt64Array(202, 206, 210)
@@ -4837,9 +4937,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([134, 137, 140, 143, 146, 149, 152, 155, 158])
 
 [node name="SequenceurEnnemiSpiraleBas" type="Node" parent="Jeu" unique_id=753511639 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(0, 4, 8),
 1: PackedInt64Array(1, 5, 9),
@@ -4851,9 +4951,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([120, 124, 128, 198, 202, 206, 210, 214, 218, 222, 226, 230, 234, 238, 242])
 
 [node name="SequenceurEnnemiSpiraleBas2" type="Node" parent="Jeu" unique_id=2056530217 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(1000, 1006),
 2: PackedInt64Array(1002, 1008),
@@ -4867,9 +4967,9 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([321, 333, 345])
 
 [node name="SequenceurEnnemiDoubleSpiraleHaut" type="Node" parent="Jeu" unique_id=1710811608 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("41_6dmrq")
-scene_haut = ExtResource("42_e2cq8")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("49_8dasw")
+scene_haut = ExtResource("50_tmsxk")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(200, 206),
 1: PackedInt64Array(211, 205),
@@ -4883,7 +4983,7 @@ after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([202, 208, 214, 220, 226, 232, 238, 244])
 
 [node name="AfterImageEnnemis" type="Node3D" parent="Jeu" unique_id=416968996]
-script = ExtResource("23_nhdow")
+script = ExtResource("30_3neh8")
 frames_between_ghosts = 8
 ghost_lifetime = 0.2
 gradient = SubResource("Gradient_7p2io")
@@ -4892,7 +4992,7 @@ prog_couleur = 0.8
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImageEnnemis" unique_id=1759069764]
 
 [node name="AfterImageEnnemisHaut" type="Node3D" parent="Jeu" unique_id=655615077]
-script = ExtResource("23_nhdow")
+script = ExtResource("30_3neh8")
 frames_between_ghosts = 10
 ghost_lifetime = 0.2
 gradient = SubResource("Gradient_pcpd0")
@@ -4901,22 +5001,22 @@ prog_couleur = 0.8
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImageEnnemisHaut" unique_id=196538321]
 
 [node name="SequenceurAnneau" type="Node3D" parent="Jeu" unique_id=64068312 node_paths=PackedStringArray("after_image")]
-script = ExtResource("45_310pw")
-scene_seq = ExtResource("46_hslt1")
+script = ExtResource("51_36taq")
+scene_seq = ExtResource("52_bb4k4")
 beat_anneaux = Array[int]([69, 108, 160, 242, 301])
 after_image = NodePath("../AfterImageAnneaux")
 
 [node name="AfterImageAnneaux" type="Node3D" parent="Jeu" unique_id=2061930232]
-script = ExtResource("23_nhdow")
+script = ExtResource("30_3neh8")
 frames_between_ghosts = 6
 gradient = SubResource("Gradient_j2mm2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImageAnneaux" unique_id=1190748186]
 
 [node name="SequenceurAnneauBonus" type="Node" parent="Jeu" unique_id=1368983467 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("47_qdvbw")
-scene_haut = ExtResource("48_i838n")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("53_25t5q")
+scene_haut = ExtResource("54_pxmu1")
 array_sequences = Array[Dictionary]([{
 33: PackedInt64Array(2, 8),
 42: PackedInt64Array(10, 4),
@@ -4975,9 +5075,9 @@ after_image_bas = NodePath("../AfterImageAB")
 starting_beats = Array[int]([1])
 
 [node name="SequenceurAnneauSafe" type="Node" parent="Jeu" unique_id=1657559675 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
-script = ExtResource("36_a8f3r")
-scene_seq = ExtResource("48_1le15")
-scene_haut = ExtResource("50_xf8id")
+script = ExtResource("41_xfve0")
+scene_seq = ExtResource("55_ukwam")
+scene_haut = ExtResource("56_heiv8")
 array_sequences = Array[Dictionary]([{
 30: PackedInt64Array(7, 1),
 39: PackedInt64Array(5, 11),
@@ -5081,7 +5181,7 @@ after_image_bas = NodePath("../AfterImageAB")
 starting_beats = Array[int]([1])
 
 [node name="AfterImageAB" type="Node3D" parent="Jeu" unique_id=2104395526]
-script = ExtResource("23_nhdow")
+script = ExtResource("30_3neh8")
 frames_between_ghosts = 10
 ghost_lifetime = 0.3
 gradient = SubResource("Gradient_uilal")
@@ -5090,8 +5190,8 @@ prog_couleur = 0.8
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Jeu/AfterImageAB" unique_id=982785119]
 
 [node name="GenerateurDécor" type="Node" parent="Jeu" unique_id=153111249]
-script = ExtResource("48_0ncnf")
-scene_seq = ExtResource("49_5xglp")
+script = ExtResource("57_uubk4")
+scene_seq = ExtResource("58_b3c2n")
 bruit_generation = SubResource("FastNoiseLite_rartr")
 taille_colonnes = 9
 pas_gen = 131.2

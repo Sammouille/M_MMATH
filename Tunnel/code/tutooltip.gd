@@ -32,11 +32,11 @@ func _on_musique_on_beat(beat: int) -> void:
 			%Takeoff.hide()
 		elif referential_beat == 48:
 			%Glide.show()
-		elif referential_beat == 56:
+		elif referential_beat == 55:
 			%Glide.hide()
-		elif referential_beat == 58:
+		elif referential_beat == 56:
 			%Orange.show()
-		elif referential_beat == 60:
+		elif referential_beat == 58:
 			%Under.show()
 		elif referential_beat == 68:
 			%Orange.hide()

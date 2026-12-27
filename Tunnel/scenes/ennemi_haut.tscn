@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cogvf52esw1ku"]
 
-[ext_resource type="Script" uid="uid://b2nq57ku2yyk3" path="res://Tunnel/scenes/ennemi_base.gd" id="1_sv8gh"]
+[ext_resource type="Script" uid="uid://b2nq57ku2yyk3" path="res://Tunnel/code/ennemi_base.gd" id="1_sv8gh"]
 [ext_resource type="Material" uid="uid://dr8cdyndtso8v" path="res://Tunnel/assets/materials/flying ennemy.tres" id="2_p22t7"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_3g5bo"]

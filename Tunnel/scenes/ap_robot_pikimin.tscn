@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ba70pnmmj4gdc"]
 
-[ext_resource type="Animation" uid="uid://f6p08jar87k" path="res://Tunnel/anims/robot_pikmin/12/RESET.res" id="1_5v675"]
-[ext_resource type="Script" uid="uid://lrhqgcttijcw" path="res://Tunnel/scenes/animation_player_oupi_goupi.gd" id="1_l7532"]
+[ext_resource type="Animation" uid="uid://f6p08jar87k" path="res://Tunnel/anims/robot_pikmin/RESET.res" id="1_5v675"]
+[ext_resource type="Script" uid="uid://lrhqgcttijcw" path="res://Tunnel/code/animation_player_oupi_goupi.gd" id="1_l7532"]
 [ext_resource type="Animation" uid="uid://bceepxicjdhra" path="res://Tunnel/anims/robot_pikmin/12/carre_to_trapeze.res" id="2_h8yej"]
 [ext_resource type="Animation" uid="uid://q8iihqkre7nw" path="res://Tunnel/anims/robot_pikmin/12/cercle_to_carre.res" id="3_ksgn8"]
 [ext_resource type="Animation" uid="uid://b0vfo1is3w6ae" path="res://Tunnel/anims/robot_pikmin/12/intro oupi_goupi.res" id="4_wiix1"]

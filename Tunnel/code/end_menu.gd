@@ -1,5 +1,6 @@
 extends Control
 
+@export var difficulty:= 1
 
 @export var index_level: String = "1a"
 
@@ -20,7 +21,7 @@ func show_menu(_finished: bool, final_score: int):
 		%ScoreFinal.text = "[center]Flight succeed !
 Score : %0*d" % [5,int(final_score)]
 		config_handler.load_all()
-		if config_handler.new_score(index_level, final_score):
+		if config_handler.new_score(index_level, final_score, difficulty):
 			%Comparator.text = text_highscore
 		else:
 			%Comparator.text = "[center]Highscore : %0*d" % [5,int(config_handler.scores.get(index_level))]

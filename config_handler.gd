@@ -14,7 +14,8 @@ var music_volume: float = 0.0
 
 var scores:= {"1a": 0, "2a": 0, "3": 0, "2b": 0, "1b": 0}
 var scores_facile:= {"1a": 0, "2a": 0, "3": 0, "2b": 0, "1b": 0}
-var score_one_go:= 0
+var scores_hard:= {"1a": 0, "2a": 0, "3": 0, "2b": 0, "1b": 0}
+var scores_one_go:= [0,0,0]
 
 func init_all():
 	config.set_value("VIDEO", "max_fps", max_fps)
@@ -26,7 +27,8 @@ func init_all():
 	config.set_value("AUDIO", "music", music_volume)
 	config.set_value("GAME", "highscores", scores)
 	config.set_value("GAME", "easy_highscores", scores_facile)
-	config.set_value("GAME", "one_go_highscore", score_one_go)
+	config.set_value("GAME", "hard_highscores", scores_hard)
+	config.set_value("GAME", "one_go_highscore", scores_one_go)
 	config.save(path)
 
 func save_config():
@@ -42,7 +44,8 @@ func save_config():
 func save_score():
 	config.set_value("GAME", "highscores", scores)
 	config.set_value("GAME", "easy_highscores", scores_facile)
-	config.set_value("GAME", "one_go_highscore", score_one_go)
+	config.set_value("GAME", "hard_highscores", scores_hard)
+	config.set_value("GAME", "one_go_highscore", scores_one_go)
 	config.save(path)
 
 func load_all():
@@ -58,7 +61,8 @@ func load_all():
 		music_volume = config.get_value("AUDIO", "music")
 		scores = config.get_value("GAME", "highscores")
 		scores_facile = config.get_value("GAME", "easy_highscores")
-		score_one_go = config.get_value("GAME", "one_go_highscore")
+		scores_hard = config.get_value("GAME", "hard_highscores")
+		scores_one_go = config.get_value("GAME", "one_go_highscore")
 
 func apply_config():
 	Engine.max_fps = max_fps
@@ -88,16 +92,8 @@ func apply_config():
 		2:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 
-func new_score(level: String, score: int, easy:= false):
-	if !easy:
-		if scores.has(level):
-			if scores.get(level) < score:
-				scores.set(level, score)
-				save_score()
-				return true
-			else:
-				return false
-	else:
+func new_score(level: String, score: int, difficulty):
+	if difficulty == 0:
 		if scores_facile.has(level):
 			if scores_facile.get(level) < score:
 				scores_facile.set(level, score)
@@ -105,10 +101,28 @@ func new_score(level: String, score: int, easy:= false):
 				return true
 			else:
 				return false
+	elif difficulty == 1:
+		if scores.has(level):
+			if scores.get(level) < score:
+				scores.set(level, score)
+				save_score()
+				return true
+			else:
+				return false
+	elif difficulty == 2:
+		if scores_hard.has(level):
+			if scores_hard.get(level) < score:
+				scores_hard.set(level, score)
+				save_score()
+				return true
+			else:
+				return false
 
-func new_one_go_score(score: int):
-	if score_one_go < score:
-		score_one_go = score
+#score_one_go
+
+func new_one_go_score(score: int, difficulty: int):
+	if scores_one_go[difficulty] < score:
+		scores_one_go[difficulty] = score
 		save_score()
 		return true
 	else:
