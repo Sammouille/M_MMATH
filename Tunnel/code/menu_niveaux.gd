@@ -8,9 +8,27 @@ var hard:= false
 
 @export_multiline() var titles : Array[String]
 
-@export var levels_facile: Array[PackedScene]
-@export var levels_normal: Array[PackedScene]
-@export var levels_hard: Array[PackedScene]
+var levels_facile: Array[PackedScene] = [
+	preload("res://Tunnel/scenes/niveaux/easy/niveau_e1a.tscn"),
+	preload("res://Tunnel/scenes/niveaux/easy/niveau_e2a.tscn"),
+	preload("res://Tunnel/scenes/niveaux/easy/niveau_e3.tscn"),
+	preload("res://Tunnel/scenes/niveaux/easy/niveau_e2b.tscn"),
+	preload("res://Tunnel/scenes/niveaux/easy/niveau_e1b.tscn")
+]
+var levels_normal: Array[PackedScene]= [
+	preload("res://Tunnel/scenes/niveaux/normal/niveau_n1a.tscn"),
+	preload("res://Tunnel/scenes/niveaux/normal/niveau_n2a.tscn"),
+	preload("res://Tunnel/scenes/niveaux/normal/niveau_n3.tscn"),
+	preload("res://Tunnel/scenes/niveaux/normal/niveau_n2b.tscn"),
+	preload("res://Tunnel/scenes/niveaux/normal/niveau_n1b.tscn")
+]
+var levels_hard: Array[PackedScene]= [
+	preload("res://Tunnel/scenes/niveaux/hard/niveau_h1a.tscn"),
+	preload("res://Tunnel/scenes/niveaux/hard/niveau_h2a.tscn"),
+	preload("res://Tunnel/scenes/niveaux/hard/niveau_h3.tscn"),
+	preload("res://Tunnel/scenes/niveaux/hard/niveau_h2b.tscn"),
+	preload("res://Tunnel/scenes/niveaux/hard/niveau_h1b.tscn")
+]
 
 var format_prompter:= "[font_size=30][outline_size=15]"
 

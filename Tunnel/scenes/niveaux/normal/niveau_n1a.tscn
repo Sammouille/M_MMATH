@@ -30,7 +30,6 @@
 [ext_resource type="Theme" uid="uid://dsyvp45p2rnsf" path="res://Tunnel/assets/tres/theme_inal.tres" id="28_g1b3b"]
 [ext_resource type="Script" uid="uid://3qbn3th850yr" path="res://Tunnel/code/end_menu.gd" id="29_finev"]
 [ext_resource type="Script" uid="uid://dle684xookt2r" path="res://Tunnel/code/Afterimage.gd" id="30_1cu2k"]
-[ext_resource type="PackedScene" uid="uid://ckgsd5jhswygi" path="res://Tunnel/scenes/niveaux/normal/niveau_n1b.tscn" id="30_okn8y"]
 [ext_resource type="Script" uid="uid://bvi567a755504" path="res://Tunnel/code/TunnelTrail.gd" id="31_uhegj"]
 [ext_resource type="Script" uid="uid://cdu5uu5sciyn7" path="res://Tunnel/code/player.gd" id="32_bj7c4"]
 [ext_resource type="Script" uid="uid://d3kulgi61vx7c" path="res://Tunnel/code/mesh_shield.gd" id="33_0r8gr"]
@@ -2128,7 +2127,7 @@ colors = PackedColorArray(0.94509804, 0.4509804, 0, 0.39215687, 0.28235295, 0.62
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_rartr"]
 
-[node name="Node3D" type="Node3D" unique_id=1916558742 node_paths=PackedStringArray("sequenceurs_anneau", "anim_terrain")]
+[node name="Node3D2" type="Node3D" unique_id=1916558742 node_paths=PackedStringArray("sequenceurs_anneau", "anim_terrain")]
 script = ExtResource("1_a3i77")
 checkpoints = Array[int]([0, 32, 135, 227, 369, 424])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauBonus"), NodePath("Jeu/SequenceurAnneauSafe")]
@@ -2651,7 +2650,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("28_g1b3b")
 script = ExtResource("29_finev")
-next_level = ExtResource("30_okn8y")
+next_level_path = "res://Tunnel/scenes/niveaux/normal/niveau_n2a.tscn"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=1088778375]
 layout_mode = 1

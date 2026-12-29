@@ -2650,6 +2650,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("28_knut8")
 script = ExtResource("29_ic1pc")
+next_level_path = "res://Tunnel/scenes/niveaux/hard/niveau_h2a.tscn"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=1088778375]
 layout_mode = 1

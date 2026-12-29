@@ -2710,6 +2710,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("27_xe67d")
 script = ExtResource("28_cn7ns")
+next_level_path = "res://Tunnel/scenes/niveaux/easy/niveau_e2b.tscn"
 index_level = "3"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=1636546897]

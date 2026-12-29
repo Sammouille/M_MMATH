@@ -26,6 +26,9 @@ func _ready():
 	load_checkpoint()
 	
 
+
+
+
 func load_checkpoint():
 	var start_at = checkpoints[index_checkpoint]
 	if start_at != 0:
