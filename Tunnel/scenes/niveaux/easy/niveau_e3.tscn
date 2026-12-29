@@ -25,7 +25,6 @@
 [ext_resource type="Script" uid="uid://u8iyeoprv647" path="res://Tunnel/code/score.gd" id="23_pjfdc"]
 [ext_resource type="PackedScene" uid="uid://cqbbeinw2h6sf" path="res://Tunnel/scenes/figure.tscn" id="24_jxehx"]
 [ext_resource type="Script" uid="uid://ck74378nqetwe" path="res://Tunnel/code/bpm.gd" id="25_nlyc1"]
-[ext_resource type="Script" uid="uid://cpm6w3tanpljx" path="res://Tunnel/code/input_tel.gd" id="26_gwomk"]
 [ext_resource type="Theme" uid="uid://dsyvp45p2rnsf" path="res://Tunnel/assets/tres/theme_inal.tres" id="27_xe67d"]
 [ext_resource type="Script" uid="uid://3qbn3th850yr" path="res://Tunnel/code/end_menu.gd" id="28_cn7ns"]
 [ext_resource type="Script" uid="uid://dle684xookt2r" path="res://Tunnel/code/Afterimage.gd" id="29_arekc"]
@@ -2408,7 +2407,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("18_now3g")
 label = NodePath("RichTextLabel")
-lines = Array[String](["THIS LITTLE FELLOW IS A SURVIVOR, BRING THEM TO SAFETY AND SPREAD THE TRUTH", "WAR IS A SLAUGHTER OF PEOPLE NOT KNOWING EACH OTHER SET UP BY INDIVIDUALS KNOWING EACH OTHER", "O DAMNED BE THE WAR, WARMONGERS, DESTRUCTION MACHINES AND KILLER TOOLS !", "LET THE DEATHBRINGERS KNOW THEY'VE FAILED : THEIR TOLLING BELL IS RINGING, OUR DRUMS ARE BEATING"])
+lines = Array[String](["THIS LITTLE FELLOW IS A SURVIVOR, BRING THEM TO SAFETY AND SPREAD THE TRUTH", "WAR IS A SLAUGHTER OF PEOPLE NOT KNOWING EACH OTHER SET UP BY INDIVIDUALS KNOWING EACH OTHER", "O DAMNED BE THE WAR, WARMONGERS, DESTRUCTION MACHINES AND KILLER TOOLS !", "LET THE DEATHBRINGERS KNOW THEY'VE FAILED : THEIR DEATH KNELL IS RINGING, OUR DRUMS ARE BEATING"])
 formating = "[center][font_size=30][rainbow freq=5.0 sat=0.5 val=0.9 speed=0.3][outline_color=black][outline_size=25]"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="JeuAvecKaleo/Prompter" unique_id=312777364]
@@ -2434,6 +2433,7 @@ libraries/ = SubResource("AnimationLibrary_q6e1v")
 autoplay = &"RESET"
 
 [node name="Kaleo" type="TextureRect" parent="." unique_id=605529205]
+visible = false
 material = SubResource("ShaderMaterial_r0wuj")
 anchors_preset = 15
 anchor_right = 1.0
@@ -2445,7 +2445,6 @@ offset_transform_position = Vector2(324, 0)
 texture = SubResource("ViewportTexture_kmatr")
 
 [node name="NormalKaleo" type="TextureRect" parent="." unique_id=496673853]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -2602,6 +2601,7 @@ libraries/ = SubResource("AnimationLibrary_otr73")
 
 [node name="BeatCount" type="Control" parent="." unique_id=2125533032 node_paths=PackedStringArray("label", "label_line")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 11
 anchor_left = 1.0
@@ -2650,47 +2650,6 @@ text = "[center][outline_color=black][outline_size=10]Line
 0
 "
 scroll_active = false
-
-[node name="InputTel" type="Control" parent="." unique_id=768163489]
-z_index = 5
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("26_gwomk")
-
-[node name="DepG" type="Control" parent="InputTel" unique_id=1073943059]
-top_level = true
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 365.0
-grow_vertical = 2
-
-[node name="DepD" type="Control" parent="InputTel" unique_id=691586127]
-top_level = true
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -362.0
-grow_horizontal = 0
-grow_vertical = 2
-
-[node name="Saut" type="Control" parent="InputTel" unique_id=657876836]
-top_level = true
-layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -190.0
-offset_right = 193.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="EndMenu" type="Control" parent="." unique_id=1068790917]
 unique_name_in_owner = true
@@ -3583,12 +3542,8 @@ array_sequences = Array[Dictionary]([{
 
 [connection signal="on_beat" from="Son/Musique" to="Score" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="BeatCount" method="_on_musique_on_beat"]
-[connection signal="on_beat" from="Son/Musique" to="InputTel" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="Jeu/AnimationPlayerTerrain" method="_on_musique_on_beat"]
 [connection signal="timeout" from="Score/TimerGrease" to="Score" method="_on_timer_grease_timeout"]
-[connection signal="gui_input" from="InputTel/DepG" to="InputTel" method="_on_dep_g_gui_input"]
-[connection signal="gui_input" from="InputTel/DepD" to="InputTel" method="_on_dep_d_gui_input"]
-[connection signal="gui_input" from="InputTel/Saut" to="InputTel" method="_on_saut_gui_input"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Quit" to="EndMenu" method="_on_quit_pressed"]

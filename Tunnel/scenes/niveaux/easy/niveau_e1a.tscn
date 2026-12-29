@@ -12,11 +12,11 @@
 [ext_resource type="AudioStream" uid="uid://dmxrbx3bhcmjt" path="res://Tunnel/assets/sons/grease.ogg" id="10_sag5v"]
 [ext_resource type="AudioStream" uid="uid://cvtrg2hnu88g1" path="res://Tunnel/assets/sons/sol2.ogg" id="11_27u7q"]
 [ext_resource type="Script" uid="uid://bmyoq7dki11r4" path="res://Tunnel/code/sam.gd" id="12_0rp30"]
-[ext_resource type="AudioStream" uid="uid://emwfqpkqs3cl" path="res://Tunnel/assets/sons/sam/1b/mmmath1b1.wav" id="13_1sgrp"]
-[ext_resource type="AudioStream" uid="uid://bmjiv1dl8167j" path="res://Tunnel/assets/sons/sam/1b/mmmath1b2.wav" id="14_gs35h"]
-[ext_resource type="AudioStream" uid="uid://dy1q81a0c2k7u" path="res://Tunnel/assets/sons/sam/1b/mmmath1b3.wav" id="15_fg80k"]
-[ext_resource type="AudioStream" uid="uid://dmiobn6rsaajj" path="res://Tunnel/assets/sons/sam/1b/mmmath1b4.wav" id="16_gr5xf"]
-[ext_resource type="AudioStream" uid="uid://c4twmih50h58i" path="res://Tunnel/assets/sons/sam/1b/mmmath1b5.wav" id="17_ny1wb"]
+[ext_resource type="AudioStream" uid="uid://bnctpim7ho8ee" path="res://Tunnel/assets/sons/sam/1a/mmmath1a1.wav" id="13_wail6"]
+[ext_resource type="AudioStream" uid="uid://dr1vor42knuf6" path="res://Tunnel/assets/sons/sam/1a/mmmath1a2.wav" id="14_parhj"]
+[ext_resource type="AudioStream" uid="uid://dpsukl1r85iwc" path="res://Tunnel/assets/sons/sam/1a/mmmath1a3.wav" id="15_5f7h3"]
+[ext_resource type="AudioStream" uid="uid://r7l7g87571db" path="res://Tunnel/assets/sons/sam/1a/mmmath1a4.wav" id="16_8iql2"]
+[ext_resource type="AudioStream" uid="uid://dnfxjesld18rg" path="res://Tunnel/assets/sons/sam/1a/mmmath1a5.wav" id="17_1sxp8"]
 [ext_resource type="Shader" uid="uid://dgo1qb0pf4n5i" path="res://Tunnel/assets/shader/fond.gdshader" id="18_ntw81"]
 [ext_resource type="Script" uid="uid://cnofg16uqoy2h" path="res://Tunnel/code/prompter.gd" id="19_o3xlh"]
 [ext_resource type="FontFile" uid="uid://dwrrnrrlioue0" path="res://Tunnel/assets/fonts/Gravity.tres" id="20_u78u5"]
@@ -26,7 +26,6 @@
 [ext_resource type="Script" uid="uid://u8iyeoprv647" path="res://Tunnel/code/score.gd" id="24_757fh"]
 [ext_resource type="PackedScene" uid="uid://cqbbeinw2h6sf" path="res://Tunnel/scenes/figure.tscn" id="25_cv4kx"]
 [ext_resource type="Script" uid="uid://ck74378nqetwe" path="res://Tunnel/code/bpm.gd" id="26_bc57f"]
-[ext_resource type="Script" uid="uid://cpm6w3tanpljx" path="res://Tunnel/code/input_tel.gd" id="27_sjlot"]
 [ext_resource type="Theme" uid="uid://dsyvp45p2rnsf" path="res://Tunnel/assets/tres/theme_inal.tres" id="28_6q0aa"]
 [ext_resource type="Script" uid="uid://3qbn3th850yr" path="res://Tunnel/code/end_menu.gd" id="29_wvq3x"]
 [ext_resource type="Script" uid="uid://dle684xookt2r" path="res://Tunnel/code/Afterimage.gd" id="30_0t4wk"]
@@ -2203,7 +2202,7 @@ unique_name_in_owner = true
 volume_db = -4.4
 bus = &"voices"
 script = ExtResource("12_0rp30")
-pistes = Array[AudioStream]([ExtResource("13_1sgrp"), ExtResource("14_gs35h"), ExtResource("15_fg80k"), ExtResource("16_gr5xf"), ExtResource("17_ny1wb")])
+pistes = Array[AudioStream]([ExtResource("13_wail6"), ExtResource("14_parhj"), ExtResource("15_5f7h3"), ExtResource("16_8iql2"), ExtResource("17_1sxp8")])
 
 [node name="InstanceFond" type="SubViewport" parent="." unique_id=331336836]
 size = Vector2i(500, 500)
@@ -2222,6 +2221,7 @@ color = Color(1, 1, 1, 0.27058825)
 size = Vector2i(1152, 648)
 
 [node name="FondKaleo" type="TextureRect" parent="JeuAvecKaleo" unique_id=846851242]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -2264,7 +2264,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("19_o3xlh")
 label = NodePath("RichTextLabel")
-lines = Array[String](["THANKS FOR YOUR DEDICATION, THIS JOURNEY IS COMING TO AN END", "NOW, AN EVERLASTING STRUGGLE AWAITS FOR YOU TO JOIN UP ALONGSIDE PAST AND FUTURE SIBLINGS IN MANKIND", "EVERY MOVE YOU MAKE CAN BE A PEBBLE IN GEARS OF EXPLOITATION. BREAK THIS GODDAMN PATTERN !", "WHAT IS LIFE IF YOU CAN'T CONNECT WITH OTHER ONES ? BREAKING THIS ASSEMBLY TOGETHER AS A LANDSLIDE.", "NEVER LOSE YOUR FLAME, ONCE MERGED WITH OTHER'S THEY CAN FORGE THE WORLD."])
+lines = Array[String](["THE JOURNEY IS AWAITING, SPRING YOUR WINGS WIDE OPEN", "A LIFE CAN BE QUICKLY SUMMED UP, SO RECKON YOUR PATH, STAY FOCUSED AND DON'T LOSE TIME", "EVERY MOVE YOU MAKE IS A GRAIN OF SAND IN THE HOURGLASS YOU'RE ALLOWED", "WHAT IS LIFE IF YOU CAN'T LOVE YOUR PEOPLE ?", "NEVER FORGET THE DANCING FLAME IN IRISES OF ANYONE HOLDING A SIGHT OF A BETTER WORLD"])
 formating = "[center][font_size=30][rainbow freq=5.0 sat=0.5 val=0.9 speed=0.3][outline_color=black][outline_size=25]"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="JeuAvecKaleo/Prompter" unique_id=1916484154]
@@ -2290,6 +2290,7 @@ libraries/ = SubResource("AnimationLibrary_jqh4q")
 autoplay = &"RESET"
 
 [node name="Kaleo" type="TextureRect" parent="." unique_id=701516196]
+visible = false
 material = SubResource("ShaderMaterial_m4ia2")
 anchors_preset = 15
 anchor_right = 1.0
@@ -2301,7 +2302,6 @@ offset_transform_position = Vector2(324, 0)
 texture = SubResource("ViewportTexture_woycb")
 
 [node name="NormalKaleo" type="TextureRect" parent="." unique_id=274972300]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -2459,6 +2459,7 @@ libraries/ = SubResource("AnimationLibrary_woycb")
 
 [node name="BeatCount" type="Control" parent="." unique_id=2125533032 node_paths=PackedStringArray("label", "label_line")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 11
 anchor_left = 1.0
@@ -2507,130 +2508,6 @@ text = "[center][outline_color=black][font_size=20][outline_size=10][color=light
 0
 "
 scroll_active = false
-
-[node name="InputTel" type="Control" parent="." unique_id=768163489]
-z_index = 5
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("27_sjlot")
-
-[node name="DepG" type="Control" parent="InputTel" unique_id=1073943059]
-top_level = true
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 365.0
-grow_vertical = 2
-
-[node name="TutoGauche" type="RichTextLabel" parent="InputTel/DepG" unique_id=1743548522]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -83.0
-offset_bottom = 109.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("20_u78u5")
-bbcode_enabled = true
-text = "[center][font_size=25][outline_color=black][outline_size=15]Press D or left stick or left trigger to move left
-"
-scroll_active = false
-vertical_alignment = 1
-
-[node name="DepD" type="Control" parent="InputTel" unique_id=691586127]
-top_level = true
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -362.0
-grow_horizontal = 0
-grow_vertical = 2
-
-[node name="TutoDroit" type="RichTextLabel" parent="InputTel/DepD" unique_id=1697877755]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -83.0
-offset_bottom = 107.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("20_u78u5")
-bbcode_enabled = true
-text = "[center][font_size=25][outline_color=black][outline_size=15]Press D or left stick or right trigger to move right
-"
-scroll_active = false
-vertical_alignment = 1
-
-[node name="Saut" type="Control" parent="InputTel" unique_id=657876836]
-top_level = true
-layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -190.0
-offset_right = 193.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TutoPlane" type="RichTextLabel" parent="InputTel/Saut" unique_id=1400537155]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -78.5
-offset_bottom = 101.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("20_u78u5")
-bbcode_enabled = true
-text = "[center][font_size=25][outline_color=black][outline_size=15]Hold to glide"
-scroll_active = false
-vertical_alignment = 1
-
-[node name="TutoSaut" type="RichTextLabel" parent="InputTel/Saut" unique_id=1977712599]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -83.0
-offset_bottom = 105.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("20_u78u5")
-bbcode_enabled = true
-text = "[center][font_size=25][outline_color=black][outline_size=15]press space or A to jump
-"
-scroll_active = false
-vertical_alignment = 1
 
 [node name="EndMenu" type="Control" parent="." unique_id=1615717669]
 unique_name_in_owner = true
@@ -3553,12 +3430,8 @@ array_sequences = Array[Dictionary]([{
 
 [connection signal="on_beat" from="Son/Musique" to="Score" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="BeatCount" method="_on_musique_on_beat"]
-[connection signal="on_beat" from="Son/Musique" to="InputTel" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="Jeu/AnimationPlayerTerrain" method="_on_musique_on_beat"]
 [connection signal="timeout" from="Score/TimerGrease" to="Score" method="_on_timer_grease_timeout"]
-[connection signal="gui_input" from="InputTel/DepG" to="InputTel" method="_on_dep_g_gui_input"]
-[connection signal="gui_input" from="InputTel/DepD" to="InputTel" method="_on_dep_d_gui_input"]
-[connection signal="gui_input" from="InputTel/Saut" to="InputTel" method="_on_saut_gui_input"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Quit" to="EndMenu" method="_on_quit_pressed"]
