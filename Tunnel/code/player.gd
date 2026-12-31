@@ -4,10 +4,16 @@ var is_moving:= false
 var in_air:= false
 var is_jumping:= false
 var is_planing:= false
+var is_flexing:= false
 
 var invincible:= false
 
 var aimed_repere: Node3D
+
+@export var base_limite_deplacement:= 0.2
+@export var decre_limite:= 0.1
+var index_limite:= 0.0
+@onready var seuil_limite:= base_limite_deplacement
 
 @export var vitesse_lat_base:= 24.0
 @export var max_vitesse_lat:= 58.4
@@ -38,12 +44,16 @@ var alive:= true
 
 signal touche_sol
 
+signal figure_faite
+
 func _ready() -> void:
 	aimed_repere = %GestionnaireColonnes.p_get_current_track()
 
 func _physics_process(delta: float) -> void:
 	if alive:
-		if Input.is_action_just_pressed("gauche"):
+		if Input.is_action_just_pressed("gauche") and !is_flexing:
+			index_limite = 0.0
+			seuil_limite = base_limite_deplacement
 			aimed_repere = %GestionnaireColonnes.p_get_last_track()
 			is_moving = true
 			%Deplacement.play()
@@ -52,17 +62,25 @@ func _physics_process(delta: float) -> void:
 			else:
 				%AnimationPlayer.play("dash_sol_g")
 			
-		elif Input.is_action_pressed("gauche"):
+		elif Input.is_action_pressed("gauche")and !is_flexing:
+			index_limite += 1.0 * delta
+			seuil_limite -= delta * decre_limite
+			if seuil_limite < 0.0:
+				seuil_limite = 0.0
 			if vitesse_lat < max_vitesse_lat:
 				vitesse_lat += delta * acceleration_lat
 			if !is_moving:
-				aimed_repere = %GestionnaireColonnes.p_get_last_track()
-				is_moving = true
-				if in_air or is_jumping:
-					%AnimationPlayer.play("dash_air_g")
-				else:
-					%AnimationPlayer.play("dash_sol_g")
-		elif Input.is_action_just_pressed("droite"):
+				if index_limite > seuil_limite:
+					index_limite = 0.0
+					aimed_repere = %GestionnaireColonnes.p_get_last_track()
+					is_moving = true
+					if in_air or is_jumping:
+						%AnimationPlayer.play("dash_air_g")
+					else:
+						%AnimationPlayer.play("dash_sol_g")
+		elif Input.is_action_just_pressed("droite")and !is_flexing:
+			index_limite = 0.0
+			seuil_limite = base_limite_deplacement
 			%Deplacement.play()
 			aimed_repere = %GestionnaireColonnes.p_get_next_track()
 			is_moving = true
@@ -71,20 +89,26 @@ func _physics_process(delta: float) -> void:
 			else:
 				%AnimationPlayer.play("dash_sol_d")
 			
-		elif Input.is_action_pressed("droite"):
+		elif Input.is_action_pressed("droite")and !is_flexing:
+			index_limite += 1.0 * delta
+			seuil_limite -= delta * decre_limite
+			if seuil_limite < 0.0:
+				seuil_limite = 0.0
 			if vitesse_lat < max_vitesse_lat:
 				vitesse_lat += delta * acceleration_lat
 			if !is_moving:
-				aimed_repere = %GestionnaireColonnes.p_get_next_track()
-				is_moving = true
-				if in_air or is_jumping:
-					%AnimationPlayer.play("dash_air_d")
-				else:
-					%AnimationPlayer.play("dash_sol_d")
+				if index_limite > seuil_limite:
+					index_limite = 0.0
+					aimed_repere = %GestionnaireColonnes.p_get_next_track()
+					is_moving = true
+					if in_air or is_jumping:
+						%AnimationPlayer.play("dash_air_d")
+					else:
+						%AnimationPlayer.play("dash_sol_d")
 		else:
 			vitesse_lat = vitesse_lat_base
 		
-		if Input.is_action_just_pressed("jump") and !is_jumping and !in_air:
+		if Input.is_action_just_pressed("jump") and !is_jumping and !in_air and !is_flexing:
 			%Saut.play()
 			is_jumping = true
 			i_glide = 1
@@ -106,20 +130,24 @@ func _physics_process(delta: float) -> void:
 			if !air_trails.is_empty():
 				for trail in air_trails:
 					trail.genere_trail = false
+		
+		if Input.is_action_just_pressed("figure") and !is_moving:
+			%AnimationPlayer.play("figure")
+			is_flexing = true
+			
 	
-	
-	if !air_trails.is_empty():
-		for trail in air_trails:
-			trail.update_trail(delta, !is_planing)
-	
-	if !first_boost.is_empty():
-		for trail in first_boost:
-			trail.update_trail(delta, false)
-	
-	if !second_boost.is_empty():
-		for trail in second_boost:
-			trail.update_trail(delta, false)
-	
+		if !air_trails.is_empty():
+			for trail in air_trails:
+				trail.update_trail(delta, !is_planing)
+		
+		if !first_boost.is_empty():
+			for trail in first_boost:
+				trail.update_trail(delta, false)
+		
+		if !second_boost.is_empty():
+			for trail in second_boost:
+				trail.update_trail(delta, false)
+		
 	if position_repere != aimed_repere.global_position or global_basis != aimed_repere.global_basis.orthonormalized():
 		if position_repere != aimed_repere.global_position:
 			position_repere = position_repere.slerp(aimed_repere.global_position, vitesse_lat * delta)
@@ -128,8 +156,10 @@ func _physics_process(delta: float) -> void:
 	
 		if (position_repere - aimed_repere.global_position).length() < 0.1:
 			position_repere = aimed_repere.global_position
+			is_moving = false
 		if global_basis.is_equal_approx(aimed_repere.global_basis.orthonormalized()):
-			global_basis = aimed_repere.basis
+			global_basis = aimed_repere.global_basis
+			is_moving = false
 	else:
 		is_moving = false
 	
@@ -214,3 +244,9 @@ func _on_area_entered(area: Area3D) -> void:
 			
 	elif agent_met is AnneauBonus and !invincible:
 		%Score.bonus_modificateur(agent_met.gain)
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "figure":
+		is_flexing = false
+		figure_faite.emit()
