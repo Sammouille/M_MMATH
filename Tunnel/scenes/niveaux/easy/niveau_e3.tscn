@@ -2275,6 +2275,7 @@ script = ExtResource("1_hwpbm")
 checkpoints = Array[int]([0, 53, 165, 201, 266])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauBonus")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
+index_checkpoint = 4
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
 
@@ -2472,6 +2473,8 @@ modulate = Color(1, 1, 0, 0.50980395)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 1052.0
+offset_bottom = 558.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(576, 324)
@@ -2670,6 +2673,7 @@ grow_vertical = 2
 theme = ExtResource("27_xe67d")
 script = ExtResource("28_cn7ns")
 next_level_path = "res://Tunnel/scenes/niveaux/easy/niveau_e2b.tscn"
+difficulty = 0
 index_level = "3"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=1636546897]
@@ -2751,6 +2755,16 @@ size_flags_horizontal = 4
 theme = ExtResource("27_xe67d")
 theme_override_fonts/font = ExtResource("19_dsynl")
 text = "Quit"
+
+[node name="Retry" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1088913614]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("27_xe67d")
+theme_override_fonts/font = ExtResource("19_dsynl")
+disabled = true
+text = "retry"
 
 [node name="Jeu" type="SubViewport" parent="." unique_id=669789553]
 transparent_bg = true
@@ -3266,7 +3280,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([91, 99, 100, 101, 113, 116, 126, 127, 129, 132, 133, 147, 151, 152, 167])
+starting_beats = Array[int]([91, 99, 100, 101, 113, 116, 126, 127])
 
 [node name="SequenceurEnnemiRefrain" type="Node" parent="Jeu" unique_id=1136119777 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("45_h1bvh")
@@ -3294,7 +3308,7 @@ array_sequences = Array[Dictionary]([{
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
 starting_beats = Array[int]([153])
-ending_beats = Array[int]([0])
+ending_beats = Array[int]([159])
 
 [node name="SequenceurEnnemiCuvette" type="Node" parent="Jeu" unique_id=1637164076 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("45_h1bvh")
@@ -3338,7 +3352,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([174])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiRefrain2H" type="Node" parent="Jeu" unique_id=32150789 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("45_h1bvh")
@@ -3362,7 +3376,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([186])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiChilly" type="Node" parent="Jeu" unique_id=108875276 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("45_h1bvh")
@@ -3418,7 +3432,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([244])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiFin" type="Node" parent="Jeu" unique_id=1336890576 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("45_h1bvh")
@@ -3431,7 +3445,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([286, 290, 294, 298])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiFin2" type="Node" parent="Jeu" unique_id=473370591 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("45_h1bvh")
@@ -3547,6 +3561,7 @@ array_sequences = Array[Dictionary]([{
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Quit" to="EndMenu" method="_on_quit_pressed"]
+[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Retry" to="EndMenu" method="_on_retry_pressed"]
 [connection signal="area_entered" from="Jeu/Player" to="Jeu/Player" method="_on_area_entered"]
 [connection signal="area_entered" from="Jeu/Player/Grease" to="Jeu/Player/MeshGrease" method="_on_grease_area_entered"]
 [connection signal="deplacement_colonne" from="Jeu/GestionnaireColonnes" to="BeatCount" method="_on_gestionnaire_colonnes_deplacement_colonne"]

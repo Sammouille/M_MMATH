@@ -2129,7 +2129,7 @@ colors = PackedColorArray(0.94509804, 0.4509804, 0, 0.39215687, 0.28235295, 0.62
 [node name="Node3D" type="Node3D" unique_id=1916558742 node_paths=PackedStringArray("sequenceurs_anneau", "anim_terrain")]
 script = ExtResource("1_s1awa")
 checkpoints = Array[int]([0, 32, 135, 227, 369, 424])
-sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauBonus"), NodePath("Jeu/SequenceurAnneauSafe")]
+sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauSafe")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
 index_level = "1b"
 
@@ -2221,6 +2221,7 @@ color = Color(1, 1, 1, 0.27058825)
 size = Vector2i(1152, 648)
 
 [node name="FondKaleo" type="TextureRect" parent="JeuAvecKaleo" unique_id=846851242]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -2526,6 +2527,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("28_yu57r")
 script = ExtResource("29_ovmsw")
+difficulty = 0
 index_level = "1b"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=1088778375]
@@ -2607,6 +2609,16 @@ size_flags_horizontal = 4
 theme = ExtResource("28_yu57r")
 theme_override_fonts/font = ExtResource("20_1vva8")
 text = "Quit"
+
+[node name="Retry" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1331125090]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("28_yu57r")
+theme_override_fonts/font = ExtResource("20_1vva8")
+disabled = true
+text = "retry"
 
 [node name="Jeu" type="SubViewport" parent="." unique_id=1103152566]
 transparent_bg = true
@@ -3308,10 +3320,9 @@ gradient = SubResource("Gradient_j2mm2")
 [node name="SequenceurAnneauBonus" type="Node" parent="Jeu" unique_id=1368983467 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("40_mer6f")
 scene_seq = ExtResource("50_8essv")
-array_sequences = Array[Dictionary]([{}])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")
-starting_beats = Array[int]([1])
+starting_beats = Array[int]([])
 
 [node name="SequenceurAnneauSafe" type="Node" parent="Jeu" unique_id=1114438649 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("40_mer6f")
@@ -3434,6 +3445,7 @@ array_sequences = Array[Dictionary]([{
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Quit" to="EndMenu" method="_on_quit_pressed"]
+[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Retry" to="EndMenu" method="_on_retry_pressed"]
 [connection signal="area_entered" from="Jeu/Player" to="Jeu/Player" method="_on_area_entered"]
 [connection signal="area_entered" from="Jeu/Player/Grease" to="Jeu/Player/MeshGrease" method="_on_grease_area_entered"]
 [connection signal="deplacement_colonne" from="Jeu/GestionnaireColonnes" to="BeatCount" method="_on_gestionnaire_colonnes_deplacement_colonne"]

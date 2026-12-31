@@ -2609,6 +2609,16 @@ theme = ExtResource("28_g1b3b")
 theme_override_fonts/font = ExtResource("20_in44e")
 text = "Quit"
 
+[node name="Retry" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=408343734]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("28_g1b3b")
+theme_override_fonts/font = ExtResource("20_in44e")
+disabled = true
+text = "retry"
+
 [node name="Jeu" type="SubViewport" parent="." unique_id=1103152566]
 transparent_bg = true
 scaling_3d_scale = 0.8
@@ -3435,6 +3445,7 @@ array_sequences = Array[Dictionary]([{
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Quit" to="EndMenu" method="_on_quit_pressed"]
+[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Retry" to="EndMenu" method="_on_retry_pressed"]
 [connection signal="area_entered" from="Jeu/Player" to="Jeu/Player" method="_on_area_entered"]
 [connection signal="area_entered" from="Jeu/Player/Grease" to="Jeu/Player/MeshGrease" method="_on_grease_area_entered"]
 [connection signal="deplacement_colonne" from="Jeu/GestionnaireColonnes" to="BeatCount" method="_on_gestionnaire_colonnes_deplacement_colonne"]

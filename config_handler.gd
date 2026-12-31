@@ -17,6 +17,8 @@ var scores_facile:= {"1a": 0, "2a": 0, "3": 0, "2b": 0, "1b": 0}
 var scores_hard:= {"1a": 0, "2a": 0, "3": 0, "2b": 0, "1b": 0}
 var scores_one_go:= [0,0,0]
 
+var last_difficulty:= 0
+
 func init_all():
 	config.set_value("VIDEO", "max_fps", max_fps)
 	config.set_value("VIDEO", "window_mode", window_mode)
@@ -29,6 +31,7 @@ func init_all():
 	config.set_value("GAME", "easy_highscores", scores_facile)
 	config.set_value("GAME", "hard_highscores", scores_hard)
 	config.set_value("GAME", "one_go_highscore", scores_one_go)
+	config.set_value("GAME", "last_difficulty", last_difficulty)
 	config.save(path)
 
 func save_config():
@@ -127,3 +130,10 @@ func new_one_go_score(score: int, difficulty: int):
 		return true
 	else:
 		return false
+
+func set_difficulty(difficulty: int):
+	last_difficulty = difficulty
+	config.set_value("GAME", "last_difficulty", last_difficulty)
+	config.save(path)
+	
+	

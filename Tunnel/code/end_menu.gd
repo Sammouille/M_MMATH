@@ -2,7 +2,7 @@ extends Control
 
 @export var next_level_path: String
 
-@onready var menu:= preload("res://Tunnel/scenes/menu_principal.tscn")
+var menu:= "res://Tunnel/scenes/menu_principal.tscn"
 
 @export var difficulty:= 1
 
@@ -30,9 +30,10 @@ Score : %0*d" % [5,int(final_score)]
 		else:
 			%Comparator.text = "[center]Highscore : %0*d" % [5,int(config_handler.scores.get(index_level))]
 		%Comparator.show()
-		%NextLevel.disabled = false
+		%NextLevel.show()
 		%NextLevel.grab_focus()
-		%Continue.disabled = true
+		%Continue.hide()
+		%Retry.hide()
 	
 	# Cas spécial pour dernier niçveau ?
 	#elif index_level > 4:
@@ -41,18 +42,26 @@ Score : %0*d" % [5,int(final_score)]
 	elif MemoireCheckpoint.vies > 0:
 		%ScoreFinal.text = "[center]Plane crashed !
 Remaining tries :  %d" % int(MemoireCheckpoint.vies)
-		%NextLevel.disabled = true
-		%Continue.disabled = false
+		%NextLevel.hide()
+		%Continue.show()
 		%Continue.grab_focus()
+		%Retry.hide()
 	
 	else:
 		%ScoreFinal.text = "[center]Game over !
 Score : %0*d" % [5,int(final_score)]
-		%NextLevel.disabled = true
-		%Continue.disabled = true
-		%Quit.grab_focus()
+		%NextLevel.hide()
+		%Continue.hide()
+		%Retry.show()
+		%Retry.grab_focus()
 	
 	show()
+	for i in $Panel/MarginContainer/VBoxContainer/HBoxContainer.get_children():
+		i.disabled = true
+	await get_tree().create_timer(0.5).timeout
+	for i in $Panel/MarginContainer/VBoxContainer/HBoxContainer.get_children():
+		i.disabled = false
+	
 
 
 func _continue():
@@ -68,6 +77,7 @@ func _next_level() -> void:
 	MemoireCheckpoint.niveau_retenu = ""
 	MemoireCheckpoint.checkpoint_retenu = 0
 	MemoireCheckpoint.score_retenu = 0
+	MemoireCheckpoint._nouvelle_instance()
 	if next_level_path:
 		get_tree().change_scene_to_file(next_level_path)
 
@@ -76,4 +86,14 @@ func _on_quit_pressed() -> void:
 	MemoireCheckpoint.niveau_retenu = ""
 	MemoireCheckpoint.checkpoint_retenu = 0
 	MemoireCheckpoint.score_retenu = 0
-	get_tree().change_scene_to_packed(menu)
+	get_tree().change_scene_to_file(menu)
+
+
+func _on_retry_pressed() -> void:
+	MemoireCheckpoint.retient = false
+	MemoireCheckpoint.niveau_retenu = ""
+	MemoireCheckpoint.checkpoint_retenu = 0
+	MemoireCheckpoint.score_retenu = 0
+	MemoireCheckpoint._nouvelle_instance()
+	get_tree().reload_current_scene()
+	

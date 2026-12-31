@@ -33,26 +33,11 @@
 [ext_resource type="PackedScene" uid="uid://cvtobefov1fcv" path="res://Tunnel/scenes/ile_decor.tscn" id="31_7fev1"]
 [ext_resource type="Script" uid="uid://dp5xyt3cqnryn" path="res://Tunnel/code/menu_general.gd" id="32_bo8x1"]
 [ext_resource type="Script" uid="uid://iof20n8lmtlq" path="res://Tunnel/code/menu_niveaux.gd" id="33_q4ylt"]
-[ext_resource type="PackedScene" uid="uid://4s3ps4m51vvy" path="res://Tunnel/scenes/niveaux/easy/niveau_e1a.tscn" id="34_3k8sh"]
 [ext_resource type="Script" uid="uid://banxlhhyaaumw" path="res://Tunnel/code/sequenceur.gd" id="34_3kvua"]
-[ext_resource type="PackedScene" uid="uid://djavassvy4a7h" path="res://Tunnel/scenes/niveaux/easy/niveau_e2a.tscn" id="35_oa5er"]
 [ext_resource type="PackedScene" uid="uid://8wat5l281imw" path="res://Tunnel/scenes/ile_plate.tscn" id="35_ri480"]
 [ext_resource type="PackedScene" uid="uid://dhc26w7wg12v8" path="res://Tunnel/scenes/ile_plate_petite.tscn" id="36_hyb3f"]
-[ext_resource type="PackedScene" uid="uid://buvyyh8g0ma1v" path="res://Tunnel/scenes/niveaux/easy/niveau_e3.tscn" id="36_jb32t"]
 [ext_resource type="PackedScene" uid="uid://dp802awe3ajie" path="res://Tunnel/scenes/ile8DOUBLE.tscn" id="37_66pqb"]
-[ext_resource type="PackedScene" uid="uid://bbsb4dem5ff37" path="res://Tunnel/scenes/niveaux/easy/niveau_e2b.tscn" id="37_i0rwi"]
-[ext_resource type="PackedScene" uid="uid://d2rjfv0psdl1p" path="res://Tunnel/scenes/niveaux/easy/niveau_e1b.tscn" id="38_b0fhs"]
 [ext_resource type="Script" uid="uid://bc1efyn0lhhhq" path="res://Tunnel/code/tutooltip.gd" id="38_rklm5"]
-[ext_resource type="PackedScene" uid="uid://b02b44bo45qk8" path="res://Tunnel/scenes/niveaux/normal/niveau_n1a.tscn" id="39_nid0n"]
-[ext_resource type="PackedScene" uid="uid://b4e1v2m86ytub" path="res://Tunnel/scenes/niveaux/normal/niveau_n2a.tscn" id="40_2kaoi"]
-[ext_resource type="PackedScene" uid="uid://cqnbrxi120ojf" path="res://Tunnel/scenes/niveaux/normal/niveau_n3.tscn" id="41_mnqvp"]
-[ext_resource type="PackedScene" uid="uid://b7trepnpq727b" path="res://Tunnel/scenes/niveaux/normal/niveau_n2b.tscn" id="42_qo105"]
-[ext_resource type="PackedScene" uid="uid://ckgsd5jhswygi" path="res://Tunnel/scenes/niveaux/normal/niveau_n1b.tscn" id="43_pqg0n"]
-[ext_resource type="PackedScene" uid="uid://d3af13qkhv4to" path="res://Tunnel/scenes/niveaux/hard/niveau_h1a.tscn" id="44_ubdha"]
-[ext_resource type="PackedScene" uid="uid://bd4v7d56iyet8" path="res://Tunnel/scenes/niveaux/hard/niveau_h2a.tscn" id="45_4ll06"]
-[ext_resource type="PackedScene" uid="uid://wk4wfp3n68al" path="res://Tunnel/scenes/niveaux/hard/niveau_h3.tscn" id="46_hmvfl"]
-[ext_resource type="PackedScene" uid="uid://dl1s24ywp1obf" path="res://Tunnel/scenes/niveaux/hard/niveau_h2b.tscn" id="47_ihifk"]
-[ext_resource type="PackedScene" uid="uid://cl422m2oa0xdt" path="res://Tunnel/scenes/niveaux/hard/niveau_h1b.tscn" id="48_cn734"]
 
 [sub_resource type="Gradient" id="Gradient_uilal"]
 offsets = PackedFloat32Array(0, 0.16949153, 0.3457627, 0.62711865, 0.8, 1)
@@ -2065,10 +2050,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("33_q4ylt")
-titles = Array[String](["An odd feeble signal...", "To the radio tower !", "An sos send from a city under attack", "To the radio tower, again !", "Back to safety for the survivor", "There and back again"])
-levels_facile = Array[PackedScene]([ExtResource("34_3k8sh"), ExtResource("35_oa5er"), ExtResource("36_jb32t"), ExtResource("37_i0rwi"), ExtResource("38_b0fhs")])
-levels_normal = Array[PackedScene]([ExtResource("39_nid0n"), ExtResource("40_2kaoi"), ExtResource("41_mnqvp"), ExtResource("42_qo105"), ExtResource("43_pqg0n")])
-levels_hard = Array[PackedScene]([ExtResource("44_ubdha"), ExtResource("45_4ll06"), ExtResource("46_hmvfl"), ExtResource("47_ihifk"), ExtResource("48_cn734")])
+titles = Array[String](["An odd feeble signal...", "To the radio tower !", "An sos send from a city under attack", "To the radio tower, again !", "Survivor in safety", "There and back again"])
 
 [node name="Level1a" type="RichTextLabel" parent="MenuNiveaux" unique_id=318878858]
 unique_name_in_owner = true

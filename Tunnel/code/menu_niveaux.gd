@@ -2,7 +2,7 @@ extends Control
 
 var active:= false
 
-var easy:= false
+var easy:= true
 
 var hard:= false
 
@@ -63,11 +63,48 @@ func _ready() -> void:
 	config_handler.load_all()
 	load_labels()
 	apply_labels()
+	if config_handler.last_difficulty == 0:
+		easy = true
+		hard = false
+	elif config_handler.last_difficulty == 1:
+		easy = false
+		hard = false
+	elif config_handler.last_difficulty == 2:
+		easy = false
+		hard = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	rotation = %FollowCam.rotation.z
-	print(config_handler.scores.get("1a"))
+	
+	if %GestionnaireColonnes.index_player == 5:
+		if Input.is_action_just_pressed("ui_down"):
+				if easy:
+					easy = false
+					config_handler.set_difficulty(1)
+				elif hard:
+					hard = false
+					easy = true
+					config_handler.set_difficulty(0)
+				else:
+					hard = true
+					config_handler.set_difficulty(2)
+				actualiser_difficulte()
+		elif Input.is_action_just_pressed("ui_up"):
+				if hard:
+					easy = false
+					hard = false
+					config_handler.set_difficulty(1)
+				elif easy:
+					easy = false
+					hard = true
+					config_handler.set_difficulty(2)
+				else:
+					hard = false
+					easy = true
+					config_handler.set_difficulty(0)
+				actualiser_difficulte()
+			
 
 func back():
 	active = false
@@ -572,23 +609,26 @@ func _on_player_select() -> void:
 	if active:
 		match %GestionnaireColonnes.index_player:
 			0:
-				lancer_niveau(0)
+				lancer_niveau(4)
 			1:
-				lancer_niveau(1)
+				lancer_niveau(3)
 			2:
 				lancer_niveau(2)
 			3:
-				lancer_niveau(3)
+				lancer_niveau(1)
 			4:
-				lancer_niveau(4)
+				lancer_niveau(0)
 			5:
 				if easy:
 					easy = false
+					config_handler.set_difficulty(1)
 				elif hard:
 					hard = false
 					easy = true
+					config_handler.set_difficulty(0)
 				else:
 					hard = true
+					config_handler.set_difficulty(2)
 				actualiser_difficulte()
 			6:
 				back()
