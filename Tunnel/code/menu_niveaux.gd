@@ -112,8 +112,8 @@ func back():
 	%MenuGeneral.back_from_levels()
 
 func load_labels():
-	labels_entries.set("1a","Level 1a")
 	if easy:
+		labels_entries.set("1a","Level 1a")
 		if config_handler.scores.get("1a") > 0 or config_handler.scores_facile.get("1a"):
 			labels_entries.set("2a","Level 2a")
 		else:
@@ -133,9 +133,32 @@ func load_labels():
 			labels_entries.set("1b","Level 1b")
 		else:
 			labels_entries.set("1b","[color=web_gray]Level 1b")
+			
+	elif hard:
+		if config_handler.scores.get("1b"):
+			labels_entries.set("1a","Level 1a")
+		if config_handler.scores_hard.get("1a") > 0:
+			labels_entries.set("2a","Level 2a")
+		else:
+			labels_entries.set("2a","[color=web_gray]Level 2a")
 		
+		if config_handler.scores_hard.get("2a") > 0:
+			labels_entries.set("3","Level 3")
+		else:
+			labels_entries.set("3","[color=web_gray]Level 3")
+		
+		if config_handler.scores_hard.get("3") > 0:
+			labels_entries.set("2b","Level 2b")
+		else:
+			labels_entries.set("2b","[color=web_gray]Level 2b")
+		
+		if config_handler.scores_hard.get("2b") > 0:
+			labels_entries.set("1b","Level 1b")
+		else:
+			labels_entries.set("1b","[color=web_gray]Level 1b")
 		
 	else:
+		labels_entries.set("1a","Level 1a")
 		if config_handler.scores.get("1a") > 0:
 			labels_entries.set("2a","Level 2a")
 		else:

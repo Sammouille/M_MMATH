@@ -15,9 +15,9 @@ var aimed_repere: Node3D
 var index_limite:= 0.0
 @onready var seuil_limite:= base_limite_deplacement
 
-@export var vitesse_lat_base:= 24.0
-@export var max_vitesse_lat:= 58.4
-@export var acceleration_lat:= 33.3
+var vitesse_lat_base:= 10.0
+var max_vitesse_lat:= 20.0
+var acceleration_lat:= 8.0
 
 @onready var vitesse_lat:= vitesse_lat_base
 
