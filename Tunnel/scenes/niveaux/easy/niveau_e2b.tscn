@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bbsb4dem5ff37"]
+[gd_scene format=4 uid="uid://ct5y4gxe11nmj"]
 
 [ext_resource type="Script" uid="uid://sypax0g1nx8l" path="res://Tunnel/code/TunnelGame.gd" id="1_efvi1"]
 [ext_resource type="AudioStream" uid="uid://do3r8t4f65mcj" path="res://Tunnel/assets/musique/wireframe.ogg" id="2_aomox"]
@@ -3230,12 +3230,12 @@ colors = PackedColorArray(0.94509804, 0.4509804, 0, 0.39215687, 0.28235295, 0.62
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_rartr"]
 
-[node name="Node3D2" type="Node3D" unique_id=1916558742 node_paths=PackedStringArray("sequenceurs_anneau", "anim_terrain")]
+[node name="Node3D" type="Node3D" unique_id=1916558742 node_paths=PackedStringArray("sequenceurs_anneau", "anim_terrain")]
 script = ExtResource("1_efvi1")
 checkpoints = Array[int]([0, 69, 108, 159, 242, 301])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauSafe")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
-index_level = "2b"
+index_level = "2a"
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
 
@@ -3426,6 +3426,7 @@ libraries/ = SubResource("AnimationLibrary_xgahj")
 autoplay = &"RESET"
 
 [node name="Kaleo" type="TextureRect" parent="." unique_id=778206297]
+visible = false
 material = SubResource("ShaderMaterial_kh3qw")
 anchors_preset = 15
 anchor_right = 1.0
@@ -3437,7 +3438,6 @@ offset_transform_position = Vector2(324, 0)
 texture = SubResource("ViewportTexture_kmatr")
 
 [node name="NormalKaleo" type="TextureRect" parent="." unique_id=108233830]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -3633,7 +3633,7 @@ theme = ExtResource("28_p6l71")
 script = ExtResource("29_0om6a")
 next_level_path = "res://Tunnel/scenes/niveaux/easy/niveau_e3.tscn"
 difficulty = 0
-index_level = "2b"
+index_level = "2a"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=593284491]
 layout_mode = 1
@@ -3715,7 +3715,7 @@ theme = ExtResource("28_p6l71")
 theme_override_fonts/font = ExtResource("22_ittyh")
 text = "Quit"
 
-[node name="Retry" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1561492876]
+[node name="Retry" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=71231101]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
@@ -3815,8 +3815,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("32_vrpri")
-vitesse_lat_base = 12.0
-max_vitesse_lat = 48.4
 gravite = 2.6
 ascension = 4.4
 air_trails = [NodePath("../boite_trails/trail_l"), NodePath("../boite_trails/trail_r")]
@@ -4191,7 +4189,7 @@ array_sequences = Array[Dictionary]([{
 1: PackedInt64Array(26, 4),
 2: PackedInt64Array(30, 8)
 }])
-starting_beats = Array[int]([82, 86, 90, 94, 290, 294, 298])
+starting_beats = Array[int]([82, 86, 90, 94, 294, 298])
 
 [node name="SequenceurIlesTriangle3" type="Node" parent="Jeu" unique_id=56935380]
 script = ExtResource("41_k0n8w")
@@ -4543,7 +4541,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([51, 54, 55, 56, 57, 70, 74, 78])
+starting_beats = Array[int]([54, 55, 56, 57])
 
 [node name="SequenceurEnnemiMurRapide" type="Node" parent="Jeu" unique_id=149776225 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4554,7 +4552,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([166, 178, 184, 190, 263, 266, 267, 270, 271, 277, 281, 285, 289, 353])
+starting_beats = Array[int]([166, 178, 190, 263, 267, 271, 277, 281, 285, 289])
 
 [node name="SequenceurEnnemiMurHautRapide" type="Node" parent="Jeu" unique_id=1080508543 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4565,7 +4563,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([278, 282, 286, 290])
+starting_beats = Array[int]([286])
 
 [node name="SequenceurEnnemiMurHautRapideCarre" type="Node" parent="Jeu" unique_id=1313384366 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4589,7 +4587,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([442])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiHaut3SpiraleCarre2" type="Node" parent="Jeu" unique_id=263692164 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4602,7 +4600,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([420, 426, 432])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiHaut2SpiraleCarre3" type="Node" parent="Jeu" unique_id=1468466107 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4616,7 +4614,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([364, 372, 380, 388, 396])
+starting_beats = Array[int]([364, 372, 380])
 
 [node name="SequenceurEnnemiTriangle" type="Node" parent="Jeu" unique_id=1990698442 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4628,7 +4626,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([82, 88, 94, 290, 296])
+starting_beats = Array[int]([296])
 
 [node name="SequenceurEnnemiCarreAngle10" type="Node" parent="Jeu" unique_id=1650232439 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4641,7 +4639,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([364, 373, 379])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiCarreAngle7" type="Node" parent="Jeu" unique_id=1896534326 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4654,7 +4652,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([361, 377])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiCarreAngle4" type="Node" parent="Jeu" unique_id=554123210 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4667,7 +4665,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([366, 373, 378])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiCarreAngle1" type="Node" parent="Jeu" unique_id=1137811243 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4680,7 +4678,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([381])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiCarreFin1" type="Node" parent="Jeu" unique_id=2040472559 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4691,7 +4689,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([427, 433, 442])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiCarreFin2" type="Node" parent="Jeu" unique_id=235456004 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4702,7 +4700,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([438])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiCarreAngleH10" type="Node" parent="Jeu" unique_id=1306612732 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4767,7 +4765,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([106, 112, 109, 103, 115, 103])
+starting_beats = Array[int]([])
 
 [node name="SequenceurEnnemiSpiraleHautHexa" type="Node" parent="Jeu" unique_id=1097493087 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4779,7 +4777,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([134, 137, 140, 143, 146, 149, 152, 155, 158])
+starting_beats = Array[int]([134, 137, 140])
 
 [node name="SequenceurEnnemiSpiraleBas" type="Node" parent="Jeu" unique_id=753511639 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4793,7 +4791,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([120, 124, 128, 198, 202, 206, 210, 214, 218, 222, 226, 230, 234, 238, 242])
+starting_beats = Array[int]([128, 222, 226, 230, 234, 238, 242])
 
 [node name="SequenceurEnnemiSpiraleBas2" type="Node" parent="Jeu" unique_id=2056530217 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("41_k0n8w")
@@ -4825,7 +4823,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([202, 208, 214, 220, 226, 232, 238, 244])
+starting_beats = Array[int]([226, 232, 238, 244])
 
 [node name="AfterImageEnnemis" type="Node3D" parent="Jeu" unique_id=416968996]
 script = ExtResource("30_81o6p")
@@ -4926,9 +4924,9 @@ scene_haut = ExtResource("56_kv5lv")
 array_sequences = Array[Dictionary]([{
 30: PackedInt64Array(7, 1),
 39: PackedInt64Array(5, 11),
-49: 201,
-67: 205,
-71: 201,
+49: 1,
+67: 5,
+71: 1,
 78: 5,
 82: 206,
 87: 210,
@@ -4952,7 +4950,7 @@ array_sequences = Array[Dictionary]([{
 169: PackedInt64Array(5, 11),
 171: PackedInt64Array(3, 8),
 176: PackedInt64Array(202, 208),
-182: PackedInt64Array(1204, 1210),
+182: PackedInt64Array(1004, 1010),
 228: 2,
 234: 8,
 240: 2,
@@ -4964,7 +4962,7 @@ array_sequences = Array[Dictionary]([{
 280: 1,
 284: 9,
 288: 5,
-291: 209,
+291: 1009,
 297: 10,
 299: 1,
 309: 1001,
@@ -5019,7 +5017,7 @@ array_sequences = Array[Dictionary]([{
 216: 1003,
 219: 1203,
 225: 1003,
-379: 1208
+379: 1008
 }])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")

@@ -2149,7 +2149,6 @@ vertical_alignment = 1
 
 [node name="Back" type="RichTextLabel" parent="MenuNiveaux" unique_id=109552047]
 unique_name_in_owner = true
-visible = false
 layout_mode = 0
 offset_left = 243.0
 offset_top = 249.99997

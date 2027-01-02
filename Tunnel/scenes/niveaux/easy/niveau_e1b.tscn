@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://d2rjfv0psdl1p"]
+[gd_scene format=4 uid="uid://btuayq6esfwkk"]
 
 [ext_resource type="Script" uid="uid://sypax0g1nx8l" path="res://Tunnel/code/TunnelGame.gd" id="1_s1awa"]
 [ext_resource type="AudioStream" uid="uid://cf6ivnapwg5og" path="res://Tunnel/assets/musique/musique_fran.ogg" id="2_obwpp"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://cnofg16uqoy2h" path="res://Tunnel/code/prompter.gd" id="19_8of1c"]
 [ext_resource type="FontFile" uid="uid://dwrrnrrlioue0" path="res://Tunnel/assets/fonts/Gravity.tres" id="20_1vva8"]
 [ext_resource type="Shader" uid="uid://p67f410j1s0k" path="res://Tunnel/assets/shader/kaleidoscope.gdshader" id="21_xkdis"]
+[ext_resource type="Script" uid="uid://urbq0nxlf5r" path="res://Tunnel/scenes/niveaux/easy/tuto.gd" id="22_fgryr"]
 [ext_resource type="Script" uid="uid://jsocw20hsc0k" path="res://Tunnel/code/ui_vies.gd" id="22_mjf7b"]
 [ext_resource type="Texture2D" uid="uid://cnjdkr65niwlv" path="res://Tunnel/assets/ui/life.png" id="23_jd4rd"]
 [ext_resource type="Script" uid="uid://u8iyeoprv647" path="res://Tunnel/code/score.gd" id="24_ipinb"]
@@ -1043,13 +1044,90 @@ tracks/5/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0, 0, 0.7853982), Vector3(0, 0, 0.7853982), Vector3(0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_klyo1"]
+resource_name = "figure"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshGrease:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, -0.5, 2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 3.0970922), Vector3(0, 0, 6.2831855)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("plane_mesh:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(2, -0.5, 1),
+"update": 0,
+"values": [Vector3(0, 0, 6.2831855), Vector3(0, 0, 3.0970922), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("plane_mesh2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.30003333),
+"transitions": PackedFloat32Array(1, -0.5, 2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 3.2148964), Vector3(0, 0, 6.2831855)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("plane_mesh3:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.3),
+"transitions": PackedFloat32Array(2, -0.5, 1),
+"update": 0,
+"values": [Vector3(0, 0, 6.2831855), Vector3(0, 0, 2.628466), Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("plane_mesh4:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.30003333),
+"transitions": PackedFloat32Array(1, -0.5, 2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 3.2148964), Vector3(0, 0, 6.2831855)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("plane_mesh5:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(2, -0.5, 1),
+"update": 0,
+"values": [Vector3(0, 0, 6.2831855), Vector3(0, 0, 2.7454028), Vector3(0, 0, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0p16k"]
 _data = {
 &"RESET": SubResource("Animation_uqj8h"),
 &"dash_air_d": SubResource("Animation_6dmrq"),
 &"dash_air_g": SubResource("Animation_e2cq8"),
 &"dash_sol_d": SubResource("Animation_hw6w5"),
-&"dash_sol_g": SubResource("Animation_1le15")
+&"dash_sol_g": SubResource("Animation_1le15"),
+&"figure": SubResource("Animation_klyo1")
 }
 
 [sub_resource type="Animation" id="Animation_xf8id"]
@@ -2131,7 +2209,8 @@ script = ExtResource("1_s1awa")
 checkpoints = Array[int]([0, 32, 135, 227, 369, 424])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauSafe")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
-index_level = "1b"
+index_checkpoint = 1
+index_level = "1a"
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
 
@@ -2290,6 +2369,7 @@ libraries/ = SubResource("AnimationLibrary_jqh4q")
 autoplay = &"RESET"
 
 [node name="Kaleo" type="TextureRect" parent="." unique_id=701516196]
+visible = false
 material = SubResource("ShaderMaterial_m4ia2")
 anchors_preset = 15
 anchor_right = 1.0
@@ -2301,7 +2381,6 @@ offset_transform_position = Vector2(324, 0)
 texture = SubResource("ViewportTexture_woycb")
 
 [node name="NormalKaleo" type="TextureRect" parent="." unique_id=274972300]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -2346,6 +2425,76 @@ grow_vertical = 2
 pivot_offset = Vector2(576, 324)
 offset_transform_position = Vector2(324, 0)
 texture = SubResource("ViewportTexture_u6j8u")
+
+[node name="Tuto" type="Control" parent="." unique_id=148731139 node_paths=PackedStringArray("labels")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("22_fgryr")
+labels = [NodePath("RichTextLabel"), NodePath("RichTextLabel4"), NodePath("RichTextLabel3"), NodePath("RichTextLabel2")]
+timing = Array[int]([71, 83, 78, 90, 85, 99, 92, 106])
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Tuto" unique_id=460872210]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 106.0
+offset_bottom = 193.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15]Collect rings to get bonus score"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Tuto" unique_id=502312784]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 483.0
+offset_right = -8.0
+offset_bottom = 615.0
+grow_horizontal = 2
+theme_override_constants/line_separation = 20
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15]Getting multiple ones in a row
+ grants a shield"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Tuto" unique_id=1472360414]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 106.0
+offset_bottom = 193.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15][color=yellow]Yellow[/color] rings are in the air"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="Tuto" unique_id=1441010931]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 483.0
+offset_right = -8.0
+offset_bottom = 615.0
+grow_horizontal = 2
+theme_override_constants/line_separation = 20
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15][color=green]Green[/color] rings are on the ground"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Vies" type="Control" parent="." unique_id=1607646622]
 unique_name_in_owner = true
@@ -2527,8 +2676,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("28_yu57r")
 script = ExtResource("29_ovmsw")
+next_level_path = "res://Tunnel/scenes/niveaux/easy/niveau_e2a.tscn"
 difficulty = 0
-index_level = "1b"
 
 [node name="Panel" type="Panel" parent="EndMenu" unique_id=1088778375]
 layout_mode = 1
@@ -2592,6 +2741,16 @@ theme_override_fonts/font = ExtResource("20_1vva8")
 disabled = true
 text = "next level"
 
+[node name="Retry" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=618134653]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("28_yu57r")
+theme_override_fonts/font = ExtResource("20_1vva8")
+disabled = true
+text = "retry"
+
 [node name="Continue" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=837514569]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 30)
@@ -2609,16 +2768,6 @@ size_flags_horizontal = 4
 theme = ExtResource("28_yu57r")
 theme_override_fonts/font = ExtResource("20_1vva8")
 text = "Quit"
-
-[node name="Retry" type="Button" parent="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1331125090]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("28_yu57r")
-theme_override_fonts/font = ExtResource("20_1vva8")
-disabled = true
-text = "retry"
 
 [node name="Jeu" type="SubViewport" parent="." unique_id=1103152566]
 transparent_bg = true
@@ -2705,8 +2854,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48936462, -1.6000292, 0)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("32_sdw2d")
-vitesse_lat_base = 12.0
-max_vitesse_lat = 48.4
 gravite = 2.2
 ascension = 4.4
 max_hauteur = 1.1
@@ -3006,12 +3153,12 @@ scene_seq = ExtResource("43_1u3tx")
 scene_haut = ExtResource("42_1f7ph")
 array_sequences = Array[Dictionary]([{
 0: PackedInt64Array(-22),
-3: PackedInt64Array(-26),
-7: PackedInt64Array(0, 1, 2, 5, 6, 7),
+3: PackedInt64Array(-24),
+7: PackedInt64Array(0, 1, 4, 5, 6, 7),
 11: PackedInt64Array(-4),
-14: PackedInt64Array(-20),
-18: PackedInt64Array(-6),
-21: PackedInt64Array(-24)
+14: PackedInt64Array(-23),
+18: PackedInt64Array(-5),
+21: PackedInt64Array(-26)
 }])
 starting_beats = Array[int]([120])
 
@@ -3156,8 +3303,8 @@ ending_beats = Array[int]([539])
 script = ExtResource("40_mer6f")
 scene_seq = ExtResource("46_4j7ku")
 array_sequences = Array[Dictionary]([{
-0: PackedInt64Array(22),
-7: PackedInt64Array(25),
+0: PackedInt64Array(1, 3),
+7: PackedInt64Array(4, 6),
 14: PackedInt64Array(3, 4)
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
@@ -3262,7 +3409,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([85, 93, 94, 95, 99, 100, 107, 113, 117, 384, 399, 412, 416, 319, 445, 438, 440, 452, 453, 454, 474, 480, 481, 494, 516, 517, 521, 522, 523, 528, 529, 530])
+starting_beats = Array[int]([85, 93, 94, 95, 99, 100, 107, 113, 117, 412, 416, 319, 445, 452, 453, 454, 474, 480, 481, 494, 516, 517, 522, 523, 529, 530])
 
 [node name="SequenceurEnnemiMur2" type="Node" parent="Jeu" unique_id=732480292 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("40_mer6f")
@@ -3273,7 +3420,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([101, 106, 109, 115, 334, 457, 486, 488, 495, 508, 509, 501, 502, 503])
+starting_beats = Array[int]([116, 334, 486, 488, 508, 509, 501, 502, 503])
 
 [node name="SequenceurEnnemiMur2Carre" type="Node" parent="Jeu" unique_id=1090303499 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("40_mer6f")
@@ -3284,7 +3431,7 @@ array_sequences = Array[Dictionary]([{
 }])
 after_image_haut = NodePath("../AfterImageEnnemisHaut")
 after_image_bas = NodePath("../AfterImageEnnemis")
-starting_beats = Array[int]([381, 407, 447])
+starting_beats = Array[int]([])
 
 [node name="AfterImageEnnemis" type="Node3D" parent="Jeu" unique_id=416968996]
 script = ExtResource("30_ia2dc")
@@ -3320,9 +3467,10 @@ gradient = SubResource("Gradient_j2mm2")
 [node name="SequenceurAnneauBonus" type="Node" parent="Jeu" unique_id=1368983467 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("40_mer6f")
 scene_seq = ExtResource("50_8essv")
+array_sequences = Array[Dictionary]([{}])
 after_image_haut = NodePath("../AfterImageAB")
 after_image_bas = NodePath("../AfterImageAB")
-starting_beats = Array[int]([])
+starting_beats = Array[int]([1])
 
 [node name="SequenceurAnneauSafe" type="Node" parent="Jeu" unique_id=1114438649 node_paths=PackedStringArray("after_image_haut", "after_image_bas")]
 script = ExtResource("40_mer6f")
@@ -3337,9 +3485,9 @@ array_sequences = Array[Dictionary]([{
 103: 1007,
 111: 1200,
 119: 1002,
-126: 1004,
-133: 1000,
-140: 1004,
+126: 1003,
+133: 1003,
+140: 1006,
 202: 1000,
 209: 1006,
 216: 1002,
@@ -3434,18 +3582,17 @@ scene_seq = ExtResource("54_xscg7")
 bruit_generation = SubResource("FastNoiseLite_rartr")
 taille_colonnes = 8
 pas_gen = 131.2
-array_sequences = Array[Dictionary]([{
-428: 44
-}])
 
+[connection signal="on_beat" from="Son/Musique" to="Tuto" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="Score" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="BeatCount" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="Jeu/AnimationPlayerTerrain" method="_on_musique_on_beat"]
 [connection signal="timeout" from="Score/TimerGrease" to="Score" method="_on_timer_grease_timeout"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
+[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Retry" to="EndMenu" method="_on_retry_pressed"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Quit" to="EndMenu" method="_on_quit_pressed"]
-[connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Retry" to="EndMenu" method="_on_retry_pressed"]
 [connection signal="area_entered" from="Jeu/Player" to="Jeu/Player" method="_on_area_entered"]
 [connection signal="area_entered" from="Jeu/Player/Grease" to="Jeu/Player/MeshGrease" method="_on_grease_area_entered"]
+[connection signal="animation_finished" from="Jeu/Player/AnimationPlayer" to="Jeu/Player" method="_on_animation_player_animation_finished"]
 [connection signal="deplacement_colonne" from="Jeu/GestionnaireColonnes" to="BeatCount" method="_on_gestionnaire_colonnes_deplacement_colonne"]

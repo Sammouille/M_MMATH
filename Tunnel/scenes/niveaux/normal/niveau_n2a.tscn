@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://cnofg16uqoy2h" path="res://Tunnel/code/prompter.gd" id="21_gvn7q"]
 [ext_resource type="FontFile" uid="uid://dwrrnrrlioue0" path="res://Tunnel/assets/fonts/Gravity.tres" id="22_437yg"]
 [ext_resource type="Shader" uid="uid://p67f410j1s0k" path="res://Tunnel/assets/shader/kaleidoscope.gdshader" id="23_8ibo0"]
+[ext_resource type="Script" uid="uid://urbq0nxlf5r" path="res://Tunnel/scenes/niveaux/easy/tuto.gd" id="24_jwpgh"]
 [ext_resource type="Script" uid="uid://u8iyeoprv647" path="res://Tunnel/code/score.gd" id="24_wkpvw"]
 [ext_resource type="PackedScene" uid="uid://cqbbeinw2h6sf" path="res://Tunnel/scenes/figure.tscn" id="25_ro311"]
 [ext_resource type="Script" uid="uid://ck74378nqetwe" path="res://Tunnel/code/bpm.gd" id="26_fnii3"]
@@ -3483,6 +3484,77 @@ pivot_offset = Vector2(576, 324)
 offset_transform_position = Vector2(324, 0)
 texture = SubResource("ViewportTexture_kmatr")
 
+[node name="Tuto" type="Control" parent="." unique_id=562504317 node_paths=PackedStringArray("labels")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("24_jwpgh")
+labels = [NodePath("RichTextLabel"), NodePath("RichTextLabel4"), NodePath("RichTextLabel3"), NodePath("RichTextLabel2")]
+timing = Array[int]([28, 38, 32, 40, 52, 64, 56, 68])
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Tuto" unique_id=1223745020]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 106.0
+offset_bottom = 228.0
+grow_horizontal = 2
+theme_override_constants/line_separation = 20
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15]Some rings are harder, they require 
+determination and dexterity"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Tuto" unique_id=582558190]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 483.0
+offset_right = -8.0
+offset_bottom = 615.0
+grow_horizontal = 2
+theme_override_constants/line_separation = 20
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15]These are not meant for a safe trip, processe with humility"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Tuto" unique_id=831271217]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 106.0
+offset_bottom = 193.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15]Those are [color=hot_pink]pink[/color] when are in the air"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="Tuto" unique_id=842164589]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 483.0
+offset_right = -8.0
+offset_bottom = 615.0
+grow_horizontal = 2
+theme_override_constants/line_separation = 20
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15]Those are [color=medium_purple]purple[/color] when on the ground"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Score" type="Control" parent="." unique_id=1954406681 node_paths=PackedStringArray("timer_grease", "label") groups=["Score"]]
 unique_name_in_owner = true
 layout_mode = 3
@@ -3814,8 +3886,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6000292, 0)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("32_xe8fb")
-vitesse_lat_base = 12.0
-max_vitesse_lat = 48.4
 gravite = 2.6
 ascension = 4.4
 air_trails = [NodePath("../boite_trails/trail_l"), NodePath("../boite_trails/trail_r")]
@@ -5046,6 +5116,7 @@ array_sequences = Array[Dictionary]([{
 [connection signal="on_beat" from="Son/Musique" to="Score" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="BeatCount" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="Jeu/AnimationPlayerTerrain" method="_on_musique_on_beat"]
+[connection signal="on_beat" from="Son/Musique" to="Tuto" method="_on_musique_on_beat"]
 [connection signal="timeout" from="Score/TimerGrease" to="Score" method="_on_timer_grease_timeout"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Continue" to="EndMenu" method="_continue"]

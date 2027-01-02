@@ -22,6 +22,7 @@
 [ext_resource type="FontFile" uid="uid://dwrrnrrlioue0" path="res://Tunnel/assets/fonts/Gravity.tres" id="20_u78u5"]
 [ext_resource type="Shader" uid="uid://p67f410j1s0k" path="res://Tunnel/assets/shader/kaleidoscope.gdshader" id="21_2lb0l"]
 [ext_resource type="Script" uid="uid://jsocw20hsc0k" path="res://Tunnel/code/ui_vies.gd" id="22_80oww"]
+[ext_resource type="Script" uid="uid://urbq0nxlf5r" path="res://Tunnel/scenes/niveaux/easy/tuto.gd" id="22_wail6"]
 [ext_resource type="Texture2D" uid="uid://cnjdkr65niwlv" path="res://Tunnel/assets/ui/life.png" id="23_aa014"]
 [ext_resource type="Script" uid="uid://u8iyeoprv647" path="res://Tunnel/code/score.gd" id="24_757fh"]
 [ext_resource type="PackedScene" uid="uid://cqbbeinw2h6sf" path="res://Tunnel/scenes/figure.tscn" id="25_cv4kx"]
@@ -2208,6 +2209,7 @@ script = ExtResource("1_da6m3")
 checkpoints = Array[int]([0, 32, 135, 227, 369, 424])
 sequenceurs_anneau = [NodePath("Jeu/SequenceurAnneauSafe")]
 anim_terrain = NodePath("Jeu/AnimationPlayerTerrain")
+index_checkpoint = 1
 index_level = "1a"
 
 [node name="Son" type="Node" parent="." unique_id=476690527]
@@ -2424,6 +2426,76 @@ pivot_offset = Vector2(576, 324)
 offset_transform_position = Vector2(324, 0)
 texture = SubResource("ViewportTexture_u6j8u")
 
+[node name="Tuto" type="Control" parent="." unique_id=148731139 node_paths=PackedStringArray("labels")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("22_wail6")
+labels = [NodePath("RichTextLabel"), NodePath("RichTextLabel4"), NodePath("RichTextLabel3"), NodePath("RichTextLabel2")]
+timing = Array[int]([71, 83, 78, 90, 85, 99, 92, 106])
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Tuto" unique_id=460872210]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 106.0
+offset_bottom = 193.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15]Collect rings to get bonus score"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Tuto" unique_id=502312784]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 483.0
+offset_right = -8.0
+offset_bottom = 615.0
+grow_horizontal = 2
+theme_override_constants/line_separation = 20
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15]Getting multiple ones in a row
+ grants a shield"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Tuto" unique_id=1472360414]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 106.0
+offset_bottom = 193.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15][color=yellow]Yellow[/color] rings are in the air"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="Tuto" unique_id=1441010931]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 483.0
+offset_right = -8.0
+offset_bottom = 615.0
+grow_horizontal = 2
+theme_override_constants/line_separation = 20
+bbcode_enabled = true
+text = "[font_size=30][outline_size=15][color=green]Green[/color] rings are on the ground"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Vies" type="Control" parent="." unique_id=1607646622]
 unique_name_in_owner = true
 layout_mode = 3
@@ -2536,7 +2608,6 @@ libraries/ = SubResource("AnimationLibrary_woycb")
 
 [node name="BeatCount" type="Control" parent="." unique_id=2125533032 node_paths=PackedStringArray("label", "label_line")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 3
 anchors_preset = 11
 anchor_left = 1.0
@@ -3514,6 +3585,7 @@ pas_gen = 131.2
 [connection signal="on_beat" from="Son/Musique" to="Score" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="BeatCount" method="_on_musique_on_beat"]
 [connection signal="on_beat" from="Son/Musique" to="Jeu/AnimationPlayerTerrain" method="_on_musique_on_beat"]
+[connection signal="on_beat" from="Son/Musique" to="Tuto" method="_on_musique_on_beat"]
 [connection signal="timeout" from="Score/TimerGrease" to="Score" method="_on_timer_grease_timeout"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/NextLevel" to="EndMenu" method="_next_level"]
 [connection signal="pressed" from="EndMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Retry" to="EndMenu" method="_on_retry_pressed"]
